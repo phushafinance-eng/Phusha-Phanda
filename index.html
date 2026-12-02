@@ -212,12 +212,35 @@ Monthly Payment: <b id="monthlyShow" style="color:#0B1D2A;font-size:19px">MK 383
 
 <!-- POPUPS -->
 <div class="popup" id="joinPop"><div class="pop"><span class="close" onclick="document.getElementById('joinPop').style.display='none'">×</span>
-<h3>Join Phusha-Phanda SACCO</h3><p>Fill this, then send on WhatsApp.</p>
-<label>Full Name</label><input id="fName" placeholder="e.g. Grace Banda">
-<label>Phone / WhatsApp</label><input id="fPhone" placeholder="0990 000 000">
-<label>Business Name</label><input id="fBiz" placeholder="e.g. Grace Boutique">
-<label>Loan You Want</label><select id="fLoan"><option>Business Loan</option><option>Personal Loan</option><option>School Fees Loan</option></select>
-<label>Amount Needed (MK)</label><input id="fAmt" placeholder="e.g. 2000000">
+<h3>Join Phusha-Phanda SACCO</h3><p>Fill this, then send on WhatsApp. Documents are a MUST.</p>
+<label>Full Name *</label><input id="fName" placeholder="e.g. Grace Banda">
+<label>Phone / WhatsApp *</label><input id="fPhone" placeholder="0990 000 000">
+<label>Location *</label><input id="fLoc" placeholder="e.g. Blantyre, Limbe, Chichiri">
+<label>National ID Number *</label><input id="fID" placeholder="e.g. 12345678 - MUST">
+<label>Business Name (if business)</label><input id="fBiz" placeholder="e.g. Grace Boutique">
+<label>Loan You Want *</label><select id="fLoan" onchange="toggleDocs()"><option>Business Loan</option><option>Personal Loan</option><option>School Fees Loan</option><option>Payday Loan - Civil Servant</option></select>
+<label>Amount Needed (MK) *</label><input id="fAmt" placeholder="e.g. 2000000">
+
+<div id="docBiz" style="background:#fef9c3;border-radius:12px;padding:12px;margin:10px 0;font-size:13px">
+<b>📄 BUSINESS LOAN - REQUIRED:</b><br>
+✔ National ID<br>✔ Business Registration / Business Licence<br>✔ Location<br>
+<label style="margin-top:8px;display:block">Business Registration Number *</label>
+<input id="fReg" placeholder="e.g. BRN / Licence Number">
+</div>
+
+<div id="docPay" style="background:#dbeafe;border-radius:12px;padding:12px;margin:10px 0;font-size:13px;display:none">
+<b>📄 PAYDAY LOAN - REQUIRED:</b><br>
+✔ National ID<br>✔ Payslip / Proof of Employment<br>✔ Location<br>
+<label style="margin-top:8px;display:block">Where Do You Work? *</label>
+<input id="fWork" placeholder="e.g. Ministry of Health, Blantyre">
+<label style="margin-top:8px;display:block">Payslip / Proof - Tick to confirm you have it *</label>
+<select id="fPay"><option>Yes, I have my Payslip</option><option>I will send it on WhatsApp</option></select>
+</div>
+
+<div style="background:#f1f5f9;border-radius:12px;padding:12px;font-size:13px">
+<b>📎 After sending:</b> Please send photos of your National ID + Business Licence / Payslip on WhatsApp <b>0990 061 603</b> to complete your application.
+</div>
+
 <button class="btn" style="width:100%;margin-top:10px" onclick="sendWA()">SEND ON WHATSAPP →</button>
 </div></div>
 <div class="popup" id="whyPop"><div class="pop"><span class="close" onclick="document.getElementById('whyPop').style.display='none'">×</span>
