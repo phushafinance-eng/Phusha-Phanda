@@ -73,7 +73,7 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-r
 <div class="bank"><i style="background:#7b2fd6">ECO</i><div><b>EcoBank</b><br>Phusha Phanda SACCO<br><small>Ask Account No on WhatsApp 0990 061 603</small></div></div>
 <button class="btn" onclick="wa('Hello Phusha Phanda, I want bank details')">Get Bank Details on WhatsApp</button></div>
 <div class="card"><h3>Why Join Phusha Phanda?</h3><div class="box">✅ Registered SACCO in Malawi</div><div class="box">✅ Quick Approval via Your Phone</div><div class="box">✅ Approval in 24 Hours</div><div class="box">✅ Only 15% Interest - All Loans</div></div>
-</div><div id="apply" class="page"><div class="card"><h3>💰 Loan Application</h3>
+</div>v<div id="apply" class="page"><div class="card"><h3>💰 Loan Application</h3>
 <p><b>Malawi's Online Smart SACCO Bank | Registered SACCO</b><br>Loans: K500,000 - K10,000,000 | Interest: 15% | Approval: 24 Hours</p>
 <input id="a-name" placeholder="Full Name">
 <input id="a-phone" placeholder="Phone e.g 0990061603">
@@ -88,3 +88,88 @@ input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-r
 <div id="save" class="page"><div class="card"><h3>💵 Save Money - Phusha Phanda</h3><p>Save securely. Deposit to any of our bank accounts, then send proof on WhatsApp.</p>
 <div class="bank"><i style="background:#1a7a3a">NB</i><div><b>National Bank</b><br>Phusha Phanda SACCO<br><small>Ask Account No: 0990 061 603</small></div></div>
 <div class="bank"><i style="background:#1e5fd6">NBS</i><div><b>NBS Bank</b><br>Phusha Phanda SACCO<br><small>Ask Account No: 0990 061 603</small></div></div>
+<div class="bank"><i style="background:#d42a2a">SB</i><div><b>Standard Bank</b><br>Phusha Phanda SACCO<br><small>Ask Account No: 0990 061 603</small></div></div>
+<div class="bank"><i style="background:#7b2fd6">ECO</i><div><b>EcoBank</b><br>Phusha Phanda SACCO<br><small>Ask Account No: 0990 061 603</small></div></div>
+<button class="btn" onclick="wa('Hello Phusha Phanda, I want to save money. Send me bank details.')">Save via WhatsApp</button></div></div>
+<div id="signup" class="page"><div class="card"><h3>📝 Member Sign Up - Join Phusha Phanda</h3>
+<p style="font-size:13px;color:#666">Malawi's Online Smart SACCO Bank • Registered SACCO</p>
+<input id="s-name" placeholder="Full Name"><input id="s-phone" placeholder="Phone Number"><input id="s-pass" type="password" placeholder="Create Password"><input id="s-id" placeholder="National ID Number * Required">
+<label>Upload National ID Photo</label><input id="s-idphoto" type="file" accept="image/*">
+<button class="btn" onclick="signup()">Create Account</button><p id="s-msg"></p>
+<p style="text-align:center">Already a member? <a href="#" onclick="go('login');return false;">Login Here</a></p></div></div>
+<div id="login" class="page"><div class="card"><h3>🔐 Member Login</h3>
+<input id="l-phone" placeholder="Phone Number"><input id="l-pass" type="password" placeholder="Password">
+<button class="btn" onclick="login()">Login</button><p id="l-msg"></p>
+<p style="text-align:center">No account? <a href="#" onclick="go('signup');return false;">Sign Up Here</a></p></div></div>
+<div id="dash" class="page"><div class="card"><h3 id="d-welcome">Member Dashboard</h3>
+<div class="box"><b>Total Savings:</b> <span id="d-savings">K 0</span></div>
+<div class="box"><b>Loan Balance:</b> <span id="d-loan">K 0</span><br><small>Next Payment: <span id="d-next">-</span></small></div>
+<div class="box"><b>National ID:</b> <span id="d-id">-</span></div>
+<div class="box"><b>Member Status:</b> Active ✅ Registered Member</div>
+<button class="btn" onclick="go('apply')">Apply for Loan</button>
+<button class="btn btnY" onclick="go('save')">Add Savings</button>
+<button class="btn" onclick="logout()">Logout</button></div></div>
+<script>
+var WA='265990061603';
+function go(id){
+var pages=['home','apply','save','signup','login','dash'];
+for(var i=0;i<pages.length;i++){var e=document.getElementById(pages[i]);if(e)e.classList.remove('show');}
+var t=document.getElementById(id);if(t)t.classList.add('show');
+var menus=['home','apply','save','signup','login','dash'];
+for(var j=0;j<menus.length;j++){var m=document.getElementById('m-'+menus[j]);if(m)m.classList.remove('active');}
+var am=document.getElementById('m-'+id);if(am)am.classList.add('active');
+window.scrollTo(0,0);
+}
+function wa(msg){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));}
+function calc(){
+var a=parseFloat(document.getElementById('amt').value)||0;
+var m=parseInt(document.getElementById('months').value)||12;
+var total=Math.round(a*1.15);var monthly=Math.round(total/m);
+document.getElementById('out').innerText='K '+monthly.toLocaleString();
+document.getElementById('out2').innerText='K '+total.toLocaleString();
+}
+function pick(t){document.getElementById('a-type').value=t;checkB();go('apply');}
+function checkB(){
+var t=document.getElementById('a-type').value;
+var need=(t==='Business Loan'||t==='SME Loan');
+document.getElementById('biz-box').style.display=need?'block':'none';
+}
+function applyWA(){
+var n=document.getElementById('a-name').value;var p=document.getElementById('a-phone').value;var id=document.getElementById('a-nid').value;var t=document.getElementById('a-type').value;var a=parseInt(document.getElementById('a-amount').value)||0;var inc=document.getElementById('a-income').value;
+var idF=document.getElementById('a-idphoto').files.length;var bizF=document.getElementById('a-bizphoto').files.length;
+if(!n||!p||!a||!id){alert('Fill Name, Phone, National ID and Amount');return;}
+if(a<500000||a>10000000){alert('Loan must be K500,000 - K10,000,000');return;}
+if(!idF){alert('Upload your National ID photo');return;}
+if((t==='Business Loan'||t==='SME Loan')&&!bizF){alert('Business / SME Loan needs Business License upload');return;}
+document.getElementById('a-msg').innerText='Opening WhatsApp... Attach ID photo in WhatsApp!';
+var msg='NEW LOAN APPLICATION - Phusha Phanda SACCO\nName: '+n+'\nPhone: '+p+'\nNational ID: '+id+'\nLoan: '+t+'\nAmount: K'+a+'\nIncome: K'+inc+'\nInterest: 15%\nID Photo: I will attach it here.'+((t==='Business Loan'||t==='SME Loan')?'\nBusiness License: I will attach it.':'');
+wa(msg);
+}
+function signup(){
+var n=document.getElementById('s-name').value;var p=document.getElementById('s-phone').value;var pw=document.getElementById('s-pass').value;var nid=document.getElementById('s-id').value;
+if(!n||!p||!pw||!nid){alert('Fill Name, Phone, Password and National ID');return;}
+localStorage.setItem('pp_member_'+p,JSON.stringify({name:n,phone:p,pass:pw,nid:nid,savings:20000,loan:0}));
+localStorage.setItem('pp_current',p);
+document.getElementById('s-msg').innerText='Account created! Now login.';
+wa('NEW MEMBER SIGNUP - Phusha Phanda SACCO\nName: '+n+'\nPhone: '+p+'\nNational ID: '+nid+'\nID Photo: I will attach it.');
+go('login');
+}
+function login(){
+var p=document.getElementById('l-phone').value;var pw=document.getElementById('l-pass').value;
+var u=JSON.parse(localStorage.getItem('pp_member_'+p)||'null');
+if(!u||u.pass!==pw){document.getElementById('l-msg').innerText='Wrong phone or password. Please Sign Up first.';return;}
+localStorage.setItem('pp_current',p);loadDash();go('dash');
+}
+function loadDash(){
+var p=localStorage.getItem('pp_current');
+var u=JSON.parse(localStorage.getItem('pp_member_'+p)||'null');
+if(!u){go('login');return;}
+document.getElementById('d-welcome').innerText='Welcome, '+(u.name||'Member');
+document.getElementById('d-savings').innerText='K '+(u.savings||0).toLocaleString();
+document.getElementById('d-loan').innerText='K '+(u.loan||0).toLocaleString();
+document.getElementById('d-id').innerText=u.nid||'-';
+document.getElementById('d-next').innerText=u.loan?'K '+Math.round(u.loan*1.15/12).toLocaleString():'No loan';
+}
+function logout(){localStorage.removeItem('pp_current');go('home');}
+checkB();calc();
+</script></body></html>
