@@ -23,4 +23,36 @@ label{font-weight:bold;font-size:13px}
 <header><h2>Phusha Phanda SACCO</h2><p>Save. Borrow. Grow. Together.</p></header>
 <nav>
 <button onclick="show('home')">Home</button>
-<button onclick="show('apply
+<button onclick="show('apply')">Apply</button>
+<button onclick="show('signup')">Sign Up</button>
+<button onclick="show('login')">Login</button>
+<button onclick="show('dash')">Dashboard</button>
+</nav>
+<div id="home">
+<div class="card"><h3>Welcome to Phusha Phanda</h3><p>Loans K50,000 to K2,000,000. Quick approval via WhatsApp.</p>
+<button onclick="show('signup')">Join SACCO</button> <button onclick="show('apply')">Apply for Loan</button></div>
+<div class="card"><h3>Our Loans</h3><div class="loan-grid">
+<div onclick="pickLoan('SME Loan')">SME Loan</div>
+<div onclick="pickLoan('Civil Servant Loan')">Civil Servant</div>
+<div onclick="pickLoan('Youth Loan')">Youth Loan</div>
+<div onclick="pickLoan('Business Loan')">Business Loan</div>
+<div onclick="pickLoan('School Fees Loan')">School Fees</div>
+<div onclick="pickLoan('Personal Loan')">Personal Loan</div>
+</div></div>
+<div class="card"><h3>Loan Calculator</h3>
+<input id="amt" type="number" placeholder="Loan Amount e.g 500000" oninput="calc()">
+<select id="months" onchange="calc()"><option value="6">6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select>
+<p>Monthly Repayment: <b id="out">K 0</b></p></div>
+</div><div id="apply" class="hidden"><div class="card"><h3>Loan Application Form</h3>
+<input id="a-name" placeholder="Full Name">
+<input id="a-phone" placeholder="Phone e.g 0999000000">
+<input id="a-nid" placeholder="National ID Number * Required">
+<select id="a-type" onchange="checkBusiness()"><option>SME Loan</option><option>Civil Servant Loan</option><option>Youth Loan</option><option>Business Loan</option><option>School Fees Loan</option><option>Personal Loan</option></select>
+<input id="a-amount" type="number" placeholder="Amount Needed">
+<input id="a-income" type="number" placeholder="Monthly Income">
+<label>Upload National ID Photo * Required</label>
+<input id="a-idphoto" type="file" accept="image/*">
+<div id="biz-box" class="hidden">
+<label>Upload Business License * Required for Business / SME Loan</label>
+<input id="a-bizphoto" type="file" accept="image/*">
+</
