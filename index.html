@@ -3,36 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phusha Phanda SACCO — QuickCheck</title>
+<title>Phusha Phanda SACCO — Instant Loan</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial}
-body{background:#f2f4f8;color:#111;padding-bottom:96px}
+body{background:#f7f8fa;color:#111;padding-bottom:96px}
 header{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-.logo{font-weight:900;font-size:19px;line-height:1}.logo span{color:#0066b3}.logo small{font-size:9px;letter-spacing:2px;color:#64748b}
+.logo{font-weight:900;font-size:19px;line-height:1}.logo span{color:#0a7a42}.logo small{font-size:9px;letter-spacing:2px;color:#64748b}
 .btn{border:none;cursor:pointer;padding:14px 20px;border-radius:999px;font-weight:800;font-size:15px}
-.btn-dark{background:#111;color:#fff}.btn-blue{background:#0066b3;color:#fff;box-shadow:0 8px 20px rgba(0,102,179,.3)}.btn-green{background:#25D366;color:#fff}.btn-white{background:#fff;color:#111}
+.btn-dark{background:#111;color:#fff}.btn-green{background:#0a7a42;color:#fff;box-shadow:0 8px 20px rgba(10,122,66,.3)}.btn-wa{background:#25D366;color:#fff}.btn-white{background:#fff;color:#111}
 .btn:active{transform:scale(.97)}
 .wrap{max-width:1080px;margin:auto;padding:14px}
 .hero{background:#fff;border-radius:24px;padding:26px 22px;box-shadow:0 6px 20px rgba(0,0,0,.05)}
-.hero h1{font-size:32px;line-height:1.15}.hero h1 span{color:#0066b3}
+.hero h1{font-size:32px;line-height:1.15}.hero h1 span{color:#0a7a42}
 .hero p{color:#475569;margin:10px 0;line-height:1.6}
 .card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.05);margin:14px 0}
-.bankcard{background:linear-gradient(135deg,#0066b3,#004a82);color:#fff;padding:22px;border-radius:20px}
+.bankcard{background:linear-gradient(135deg,#0a7a42,#065f32);color:#fff;padding:22px;border-radius:20px}
 .chip{width:48px;height:34px;background:#fde68a;border-radius:8px;margin:12px 0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .stat{background:#f8fafc;border:1px solid #eef2f7;border-radius:16px;padding:14px;text-align:center}
 .stat b{font-size:20px;display:block}
 input,select{width:100%;padding:14px;margin:8px 0;border:2px solid #e2e8f0;border-radius:12px;font-size:15px}
-input[type=range]{padding:0;accent-color:#0066b3}
+input[type=range]{padding:0;accent-color:#0a7a42}
 .pay{background:#fff;border:2px solid #f1f5f9;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
-.pay:hover{border-color:#0066b3}
+.pay:hover{border-color:#0a7a42}
 .pay img{width:92px;height:54px;object-fit:contain;margin-bottom:6px}
 .loan{border:2px solid #eef2f7;border-radius:18px;padding:18px;cursor:pointer;background:#fff}
-.loan.active{border-color:#0066b3;background:#eff6ff}
-.calc{background:#111;color:#fff;border-radius:20px;padding:22px}
-.progress{height:9px;background:#334155;border-radius:999px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:#0066b3;width:10%}
+.loan.active{border-color:#0a7a42;background:#f0fdf4}
+.calc{background:#111;color:#fff;border-radius:22px;padding:22px}
+.calc2{background:#0a7a42;color:#fff;border-radius:22px;padding:22px}
+.progress{height:10px;background:#334155;border-radius:999px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#22c55e;width:10%}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;box-shadow:0 -4px 16px rgba(0,0,0,.08);z-index:60}
 .bottom button{border:none;background:none;font-weight:800;font-size:13px;cursor:pointer;padding:8px 12px;border-radius:999px;color:#111}
 .bottom button.active{background:#111;color:#fff}
@@ -41,16 +42,19 @@ input[type=range]{padding:0;accent-color:#0066b3}
 .sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px;max-height:92vh;overflow:auto}
 .close{float:right;font-size:26px;border:none;background:none;cursor:pointer}
 .pill{display:inline-block;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
-.green{background:#dcfce7;color:#166534}.bluebg{background:#dbeafe;color:#1e40af}
+.green{background:#dcfce7;color:#166534}.lightgreen{background:#f0fdf4;color:#166534}
 label{font-weight:700;font-size:13px;color:#334155}
 .float-wa{position:fixed;right:16px;bottom:90px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;font-size:26px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px rgba(0,0,0,.25)}
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:200;display:none;font-weight:700}
-.ticker{background:#0066b3;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;font-size:13px;font-weight:600}
+.ticker{background:#0a7a42;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;font-size:13px;font-weight:600}
 .ticker span{display:inline-block;animation:scroll 38s linear infinite}
 @keyframes scroll{from{transform:translateX(10%)}to{transform:translateX(-100%)}}
-.checkBox{border:2px solid #dbeafe;background:#eff6ff;border-radius:18px;padding:18px;margin-top:14px}
 .step{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
-.stepNum{width:30px;height:30px;border-radius:50%;background:#0066b3;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.stepNum{width:30px;height:30px;border-radius:50%;background:#0a7a42;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.faq{border:1px solid #eef2f7;border-radius:14px;padding:14px;margin:8px 0;cursor:pointer}
+.faq b{display:flex;justify-content:space-between}
+.faq p{display:none;color:#64748b;margin-top:8px;line-height:1.6}
+.faq.open p{display:block}
 .result{display:none;border-radius:18px;padding:18px;margin-top:14px}
 .result.yes{background:#dcfce7;border:2px solid #22c55e}
 .result.no{background:#fee2e2;border:2px solid #ef4444}
@@ -59,64 +63,82 @@ label{font-weight:700;font-size:13px;color:#334155}
 </head>
 <body>
 
-<div class="ticker"><span>PHUSHA PHANDA SACCO • QUICKCHECK &nbsp; • &nbsp; CHECK IN 60 SECONDS &nbsp; • &nbsp; GET A STRAIGHT YES OR NO &nbsp; • &nbsp; NO PAPERWORK &nbsp; • &nbsp; DEPOSIT K100,000 TO JOIN &nbsp; • &nbsp;</span></div>
+<div class="ticker"><span>PHUSHA PHANDA SACCO • INSTANT LOAN &nbsp; • &nbsp; BORROWING REINVENTED &nbsp; • &nbsp; AVAILABLE IMMEDIATELY WHEN YOU JOIN &nbsp; • &nbsp; NO FEES • NO HIDDEN COSTS &nbsp; • &nbsp; APPROVED WITHIN 24 HOURS &nbsp; • &nbsp;</span></div>
 
 <header>
 <div class="logo">PHUSHA <span>PHANDA</span><small>SACCO • VERIFIED ✓</small></div>
-<div style="display:flex;gap:8px"><button class="btn btn-dark" onclick="openM('login')">Log In</button><button class="btn btn-blue" onclick="openM('signup')">Join</button></div>
+<div style="display:flex;gap:8px"><button class="btn btn-dark" onclick="openM('login')">Log In</button><button class="btn btn-green" onclick="openM('signup')">Join + Apply</button></div>
 </header>
 
 <div class="wrap">
 
-<!-- QUICKCHECK HERO - LIKE CAPITAL ONE -->
+<!-- TRANSAVE STYLE HERO -->
 <div class="hero">
-<span class="pill bluebg">✓ QUICKCHECK • FREE • 60 SECONDS</span>
-<h1 style="margin-top:10px">Check if you're eligible<br><span>for a SACCO Loan</span></h1>
+<span class="pill green">✓ INSTANT LOAN • VERIFIED SACCO</span>
+<h1 style="margin-top:10px">Instant Loan.<br><span>Borrowing Reinvented.</span></h1>
 <p><b>Phusha Phanda SACCO — Empowering Undervalued Businesses</b></p>
-<p>Check to see if you'll be accepted, for free. Get a straight <b>YES or NO in 60 seconds</b>. Checking won't affect anything. No paperwork. No collateral.</p>
-
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-<span class="pill green">✓ Get a straight yes or no</span>
-<span class="pill green">✓ No paperwork</span>
-<span class="pill green">✓ Approved within 24 Hours</span>
+<p>Our Instant Loan is available <b>immediately when you join</b> Phusha Phanda SACCO.</p>
+<ul style="margin:10px 0 10px 18px;line-height:1.8;color:#334155">
+<li><b>Borrow K500,000 — K10,000,000</b></li>
+<li><b>No fees or hidden costs</b></li>
+<li><b>Fast payment into Mpamba / Airtel Money / Bank</b></li>
+<li><b>No perfect credit needed</b> — we look at income, expenses & affordability</li>
+<li><b>No penalty for repaying early</b></li>
+</ul>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn btn-green" onclick="document.getElementById('calcBox').scrollIntoView({behavior:'smooth'})">🧮 Use Calculator → Choose Amount</button>
+<button class="btn btn-dark" onclick="openM('signup')">Join + Apply Together →</button>
+</div>
 </div>
 
-<!-- 3 STEPS LIKE QUICKCHECK -->
-<div style="margin-top:16px">
-<div class="step"><div class="stepNum">1</div><div><b>Tell us about yourself</b><br><small style="color:#64748b">Fill in a few details — what you do, income, expenses.</small></div></div>
-<div class="step"><div class="stepNum">2</div><div><b>We check your affordability</b><br><small style="color:#64748b">We check if you can afford the loan — income minus expenses.</small></div></div>
-<div class="step"><div class="stepNum">3</div><div><b>Get YES or NO in 60 seconds</b><br><small style="color:#64748b">If YES, see your loan amount and apply straight to WhatsApp.</small></div></div>
+<!-- CALCULATOR FIRST - LIKE TRANSAVE -->
+<div class="calc2" id="calcBox">
+<h2>🧮 Loan Calculator — Choose Your Amount First</h2>
+<p style="color:#dcfce7">Like Transave — pick amount, see repayment, then Join + Apply together.</p>
+<label style="display:block;margin-top:14px;color:#fff">How much do you want to borrow? <b id="amtL" style="color:#fde68a">K1,000,000</b></label>
+<input type="range" id="amount" min="500000" max="10000000" step="100000" value="1000000" oninput="calc()">
+<div class="progress"><div id="prog"></div></div>
+<label style="color:#fff">Over how many months? <b id="monL" style="color:#fde68a">6 Months</b></label>
+<input type="range" id="months" min="1" max="12" value="6" oninput="calc()">
+<div style="background:#fff;color:#111;border-radius:16px;padding:16px;margin-top:12px">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center">
+<div><small>MONTHLY</small><div style="font-size:22px;font-weight:900" id="res">K191,666</div></div>
+<div><small>TOTAL TO REPAY</small><div style="font-size:20px;font-weight:900" id="tot">K1,150,000</div></div>
+<div><small>INTEREST 15%</small><div style="font-size:20px;font-weight:900" id="int">K150,000</div></div>
+</div>
+<p style="font-size:12px;color:#64748b;margin-top:8px;text-align:center">No set-up fees • No hidden charges • No early repayment penalty</p>
+</div>
+<button class="btn btn-white" style="width:100%;margin-top:12px" onclick="applyWithCalc()">Continue With This Amount → Join + Apply</button>
 </div>
 
-<!-- QUICKCHECK FORM -->
-<div class="checkBox">
-<h3>🔍 SACCO QuickCheck — Am I Eligible?</h3>
-<p style="color:#64748b;font-size:14px;margin:6px 0">Answer a few questions. Just like QuickCheck.</p>
+<!-- HOW IT WORKS - TRANSAVE + QUICKCHECK -->
+<div class="card">
+<h2>How does our Instant Loan work?</h2>
+<p style="color:#475569;line-height:1.7;margin-top:8px">Instant Loans are for members who need quick cash — even if you haven't built up savings yet. Designed for people who need money fast, more affordable than payday loans, with no hidden fees. You don't need perfect credit. Decisions are made quickly and fairly, with your wellbeing in mind.</p>
+<div style="margin-top:12px">
+<div class="step"><div class="stepNum">1</div><div><b>Choose your loan amount</b><br><small style="color:#64748b">Use calculator above to select amount & months.</small></div></div>
+<div class="step"><div class="stepNum">2</div><div><b>Join + Apply together</b><br><small style="color:#64748b">New members can join SACCO and apply for loan at the same time. Deposit K100,000 to join.</small></div></div>
+<div class="step"><div class="stepNum">3</div><div><b>QuickCheck — 60 seconds</b><br><small style="color:#64748b">Answer a few questions. Get YES or NO. Checking won't affect anything.</small></div></div>
+<div class="step"><div class="stepNum">4</div><div><b>Get decision + Fast payment</b><br><small style="color:#64748b">Approved within 24 hours. Money to Mpamba / Airtel Money / Bank.</small></div></div>
+</div>
+</div>
+
+<!-- QUICKCHECK -->
+<div class="card" style="background:#f0fdf4;border:2px solid #bbf7d0">
+<h2>🔍 SACCO QuickCheck — Am I Eligible?</h2>
+<p style="color:#64748b;font-size:14px">Get YES or NO in 60 seconds.</p>
 <label>First Name</label><input id="qFirst" placeholder="First Name">
 <label>Last Name</label><input id="qLast" placeholder="Last Name">
 <label>Phone / WhatsApp</label><input id="qPhone" placeholder="Phone / WhatsApp">
-<label>What do you do for work?</label>
-<select id="qWork"><option>Civil Servant</option><option>Business Person</option><option>Student</option><option>Young Person / Other</option></select>
-<label>What's your monthly income?</label><input type="number" id="qIncome" placeholder="e.g. 900000" value="900000">
-<label>What's your monthly rent / expenses?</label><input type="number" id="qRent" placeholder="e.g. 400000" value="400000">
-<label>Which loan do you want?</label>
-<select id="qLoan"><option>Business Loan</option><option>Personal Loan</option><option>Payday Loan</option><option>School Fees Loan</option></select>
-<label>How much do you want?</label>
-<input type="number" id="qAmount" placeholder="K500,000 - K10,000,000" value="1000000">
-<button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="runQuickCheck()">Check If I'm Eligible → 60 Seconds</button>
-<p style="font-size:12px;color:#64748b;margin-top:8px;text-align:center">Checking won't affect anything. We'll show you YES or NO straight away.</p>
-
-<div class="result yes" id="resYes">
-<h2>✅ YES — You're Eligible!</h2>
-<p id="yesText" style="margin:8px 0;line-height:1.6"></p>
-<button class="btn btn-green" style="width:100%" onclick="applyFromQuickCheck()">Apply Now → Send To WhatsApp 💬</button>
-</div>
-<div class="result no" id="resNo">
-<h2>❌ Not Yet</h2>
-<p id="noText" style="margin:8px 0;line-height:1.6"></p>
-<button class="btn btn-dark" style="width:100%" onclick="openM('signup')">Join SACCO First — Deposit K100,000</button>
-</div>
-</div>
+<label>What do you do?</label><select id="qWork"><option>Civil Servant</option><option>Business Person</option><option>Student</option><option>Young Person / Other</option></select>
+<label>Monthly Income</label><input type="number" id="qIncome" value="900000">
+<label>Monthly Expenses / Rent</label><input type="number" id="qRent" value="400000">
+<label>Any existing debts / loans?</label><select id="qDebt"><option>No debts</option><option>Small debt</option><option>Large debt</option></select>
+<label>Which loan?</label><select id="qLoan"><option>Business Loan</option><option>Personal Loan</option><option>Payday Loan</option><option>School Fees Loan</option></select>
+<label>How much?</label><input type="number" id="qAmount" value="1000000">
+<button class="btn btn-green" style="width:100%;margin-top:8px" onclick="runQuickCheck()">Check If I'm Eligible → 60 Seconds</button>
+<div class="result yes" id="resYes"><h2>✅ YES — You're Eligible!</h2><p id="yesText" style="margin:8px 0;line-height:1.6"></p><button class="btn btn-wa" style="width:100%" onclick="applyFromQuickCheck()">Apply Now → WhatsApp 💬</button></div>
+<div class="result no" id="resNo"><h2>❌ Not Yet</h2><p id="noText" style="margin:8px 0;line-height:1.6"></p><button class="btn btn-dark" style="width:100%" onclick="openM('signup')">Join SACCO First — Deposit K100,000</button></div>
 </div>
 
 <!-- SACCO ACCOUNT -->
@@ -135,32 +157,17 @@ label{font-weight:700;font-size:13px;color:#334155}
 <div class="stat"><small>ELIGIBILITY</small><b id="sElig">K0</b><span style="font-size:12px;color:#64748b">Max loan now</span></div>
 <div class="stat"><small>AFFORDABILITY</small><b id="sAfford">K0/mo</b><span style="font-size:12px;color:#64748b">Income - Expenses</span></div>
 </div>
-<button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="openM('signup')">+ Open SACCO Account — Deposit K100,000</button>
+<button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="openM('signup')">+ Join SACCO — Deposit K100,000 + Apply Together</button>
 </div>
 </div>
 
-<h2>Loans — If You're Eligible, Apply</h2>
+<h2>Loans — Choose One</h2>
 <p style="color:#64748b;margin-bottom:10px">Tap a loan — form goes straight to WhatsApp.</p>
 <div class="grid2">
-<div class="loan active" onclick="selectLoan('Business Loan',this)"><h3>💼 Business Loan</h3><p style="color:#64748b;font-size:14px">Boost business, stock, equipment</p><b>K500,000 - K10,000,000</b><br><small>National ID • Business License • Next of Kin + ID</small><br><button class="btn btn-blue" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Business Loan')">Check Eligibility → Apply</button></div>
-<div class="loan" onclick="selectLoan('Personal Loan',this)"><h3>👤 Personal Loan</h3><p style="color:#64748b;font-size:14px">Family, emergency, personal</p><b>K500,000 - K5,000,000</b><br><small>National ID • Next of Kin + ID • Source of Income</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Personal Loan')">Check Eligibility → Apply</button></div>
-<div class="loan" onclick="selectLoan('Payday Loan',this)"><h3>⚡ Payday Loan</h3><p style="color:#64748b;font-size:14px">Civil Servants — before payday</p><b>K500,000 - K2,000,000</b><br><small>National ID • Proof of Work • Place of Work • Payslip</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Payday Loan')">Check Eligibility → Apply</button></div>
-<div class="loan" onclick="selectLoan('School Fees Loan',this)"><h3>🎓 School Fees Loan</h3><p style="color:#64748b;font-size:14px">For Students — pay fees fast</p><b>K500,000 - K5,000,000</b><br><small>National ID • Student Proof • Next of Kin + ID</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('School Fees Loan')">Check Eligibility → Apply</button></div>
-</div>
-
-<div class="calc" style="margin-top:16px">
-<h2>Loan Calculator</h2>
-<p style="color:#94a3b8">15% Interest</p>
-<label style="display:block;margin-top:14px;color:#fff">Amount: <b id="amtL" style="color:#fde68a">K500,000</b></label>
-<input type="range" id="amount" min="500000" max="10000000" step="100000" value="500000" oninput="calc()">
-<div class="progress"><div id="prog"></div></div>
-<label style="color:#fff">Months: <b id="monL" style="color:#fde68a">3 Months</b></label>
-<input type="range" id="months" min="1" max="12" value="3" oninput="calc()">
-<div style="background:#fff;color:#111;border-radius:16px;padding:16px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
-<div><small>MONTHLY</small><div style="font-size:26px;font-weight:900" id="res">K191,666</div></div>
-<div><small>TOTAL</small><div style="font-size:20px;font-weight:900" id="tot">K575,000</div><small id="int">Interest 15%: K75,000</small></div>
-</div>
-<button class="btn btn-blue" style="width:100%;margin-top:12px" onclick="openM('loan')">Apply → WhatsApp</button>
+<div class="loan active" onclick="selectLoan('Business Loan',this)"><h3>💼 Business Loan</h3><p style="color:#64748b;font-size:14px">Boost business, stock, equipment</p><b>K500,000 - K10,000,000</b><br><small>National ID • Business License • Next of Kin + ID</small><br><button class="btn btn-green" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Business Loan')">Apply → WhatsApp</button></div>
+<div class="loan" onclick="selectLoan('Personal Loan',this)"><h3>👤 Personal Loan</h3><p style="color:#64748b;font-size:14px">Family, emergency, personal</p><b>K500,000 - K5,000,000</b><br><small>National ID • Next of Kin + ID • Source of Income</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Personal Loan')">Apply → WhatsApp</button></div>
+<div class="loan" onclick="selectLoan('Payday Loan',this)"><h3>⚡ Payday Loan</h3><p style="color:#64748b;font-size:14px">Civil Servants — before payday</p><b>K500,000 - K2,000,000</b><br><small>National ID • Proof of Work • Place of Work • Payslip</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Payday Loan')">Apply → WhatsApp</button></div>
+<div class="loan" onclick="selectLoan('School Fees Loan',this)"><h3>🎓 School Fees Loan</h3><p style="color:#64748b;font-size:14px">For Students — pay fees fast</p><b>K500,000 - K5,000,000</b><br><small>National ID • Student Proof • Next of Kin + ID</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('School Fees Loan')">Apply → WhatsApp</button></div>
 </div>
 
 <h2 style="margin-top:16px">Pay & Receive</h2>
@@ -173,9 +180,14 @@ label{font-weight:700;font-size:13px;color:#334155}
 <div class="pay" onclick="paySel('Ecobank')"><img src="https://logo.clearbit.com/ecobank.com"><b>Ecobank</b><br><small>Ecobank</small></div>
 </div>
 
+<!-- FAQ LIKE TRANSAVE -->
 <div class="card">
-<h3>Why Use QuickCheck?</h3>
-<p style="line-height:1.7;color:#475569">• Won't affect anything — just a quick check<br>• Get YES or NO in 60 seconds<br>• See your loan amount before you apply<br>• If YES, apply in one tap to WhatsApp</p>
+<h2>Frequently Asked Questions</h2>
+<div class="faq" onclick="this.classList.toggle('open')"><b>How much can I borrow? <span>+</span></b><p>You can borrow K500,000 — K10,000,000. Your savings / deposit secures your loan. You can borrow immediately when you join.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>Do I need perfect credit? <span>+</span></b><p>No. We look at your income, expenses, existing debts and affordability. We do a soft check first — it won't affect anything.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>How fast is decision? <span>+</span></b><p>QuickCheck gives YES or NO in 60 seconds. Full approval within 24 hours. You'll get WhatsApp updates.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>Can I repay early? <span>+</span></b><p>Yes. You can pay off your loan in full at any time with no early settlement penalty. Just message us on WhatsApp.</p></div>
+<div class="faq" onclick="this.classList.toggle('open')"><b>Are there hidden fees? <span>+</span></b><p>No. No set-up fees, no hidden charges. Only 15% interest. What you see in calculator is what you pay.</p></div>
 </div>
 
 <div style="text-align:center;color:#64748b;padding:16px"><b style="color:#111">PHUSHA PHANDA SACCO • VERIFIED ✓</b><br>Empowering Undervalued Businesses<br>📞 0990 061 603 • © 2026</div>
@@ -186,23 +198,23 @@ label{font-weight:700;font-size:13px;color:#334155}
 <div class="bottom">
 <button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠 Home</button>
 <button onclick="openM('loan')">💰 Loans</button>
-<button onclick="document.querySelector('.calc').scrollIntoView({behavior:'smooth'})">🧮 Calculator</button>
+<button onclick="document.getElementById('calcBox').scrollIntoView({behavior:'smooth'})">🧮 Calculator</button>
 <button onclick="openM('signup')">👤 Account</button>
 <button onclick="openWA()">💬 WhatsApp</button>
 </div>
 
-<div class="modal" id="m-signup"><div class="sheet"><button class="close" onclick="closeM('signup')">×</button><h2>Open SACCO Account</h2><p style="color:#64748b">Deposit <b>K100,000</b> to join. Form goes to WhatsApp.</p><input id="sName" placeholder="Full Name"><input id="sPhone" placeholder="Phone / WhatsApp"><input id="sID" placeholder="National ID Number"><input id="sPass" type="password" placeholder="Create Password"><button class="btn btn-green" style="width:100%" onclick="signupToWhatsApp()">Create SACCO Account → WhatsApp 💬</button></div></div>
-<div class="modal" id="m-login"><div class="sheet"><button class="close" onclick="closeM('login')">×</button><h2>Log In</h2><input id="lAcc" placeholder="SACCO Account Number e.g. PP-1234-5678"><input id="lPass" type="password" placeholder="Password"><button class="btn btn-dark" style="width:100%" onclick="login()">Log In →</button><button class="btn btn-blue" style="width:100%;margin-top:8px" onclick="closeM('login');openM('signup')">No Account? Open SACCO Account</button></div></div>
+<div class="modal" id="m-signup"><div class="sheet"><button class="close" onclick="closeM('signup')">×</button><h2>Join SACCO + Apply Together</h2><p style="color:#64748b">Deposit <b>K100,000</b> to join + apply for Instant Loan at same time. Form goes to WhatsApp.</p><input id="sName" placeholder="Full Name"><input id="sPhone" placeholder="Phone / WhatsApp"><input id="sID" placeholder="National ID Number"><input id="sPass" type="password" placeholder="Create Password"><label>Do you also want a loan now?</label><select id="sWantLoan"><option>Yes — I want Instant Loan too</option><option>No — Join only</option></select><input id="sLoanAmt" placeholder="If yes — How much loan?"><button class="btn btn-wa" style="width:100%" onclick="signupToWhatsApp()">Join + Apply → WhatsApp 💬</button></div></div>
+<div class="modal" id="m-login"><div class="sheet"><button class="close" onclick="closeM('login')">×</button><h2>Log In</h2><input id="lAcc" placeholder="SACCO Account Number e.g. PP-1234-5678"><input id="lPass" type="password" placeholder="Password"><button class="btn btn-dark" style="width:100%" onclick="login()">Log In →</button><button class="btn btn-green" style="width:100%;margin-top:8px" onclick="closeM('login');openM('signup')">No Account? Join + Apply Together</button></div></div>
 
 <div class="modal" id="m-loan"><div class="sheet"><button class="close" onclick="closeM('loan')">×</button><h2 id="loanTitle">Business Loan — Approved in 24hrs</h2><p style="color:#64748b;font-size:13px">Fill form → Goes straight to WhatsApp.</p>
 <input id="aName" placeholder="Full Name"><input id="aPhone" placeholder="Phone / WhatsApp"><input id="aLocation" placeholder="Location">
 <label>Loan Type</label><select id="aLoan" onchange="changeLoanForm(this.value)"><option>Business Loan</option><option>Personal Loan</option><option>Payday Loan</option><option>School Fees Loan</option></select>
-<input id="aAmount" placeholder="Loan Amount K500,000 - K10,000,000"><input id="aIncome" placeholder="Monthly Income">
+<input id="aAmount" placeholder="Loan Amount K500,000 - K10,000,000"><input id="aIncome" placeholder="Monthly Income"><input id="aExpenses" placeholder="Monthly Expenses / Rent">
 <div id="form-Business"><label>National ID Number *</label><input id="fBizID" placeholder="Your National ID Number"><label>Business License *</label><input id="fBizLic" placeholder="Business License Number"><label>Next of Kin Name *</label><input id="fBizNokName" placeholder="Next of Kin — Full Name"><label>Next of Kin ID *</label><input id="fBizNokID" placeholder="Next of Kin ID Number"><input id="fBizNokPhone" placeholder="Next of Kin Phone"></div>
 <div id="form-Payday" style="display:none"><label>National ID *</label><input id="fPayID" placeholder="Your National ID Number"><label>Proof of Work *</label><input id="fPayProof" placeholder="Proof of Work"><label>Place of Work *</label><input id="fPayPlace" placeholder="Where do you work?"><label>Payslip *</label><input id="fPaySlip" placeholder="Monthly Salary"></div>
 <div id="form-Personal" style="display:none"><label>National ID *</label><input id="fPerID" placeholder="Your National ID Number"><label>Next of Kin *</label><input id="fPerNokName" placeholder="Next of Kin — Full Name"><input id="fPerNokID" placeholder="Next of Kin ID Number"><input id="fPerNokPhone" placeholder="Next of Kin Phone"><label>Source of Income *</label><select id="fPerIncome"><option>Salary / Employment</option><option>Business</option><option>Farming</option><option>Other</option></select></div>
 <div id="form-School" style="display:none"><label>National ID *</label><input id="fSchID" placeholder="Your National ID Number"><label>Student Proof *</label><input id="fSchProof" placeholder="School Name / Student ID"><label>Next of Kin *</label><input id="fSchNokName" placeholder="Next of Kin — Full Name"><input id="fSchNokID" placeholder="Next of Kin ID Number"></div>
-<button class="btn btn-green" style="width:100%;margin-top:10px" onclick="submitLoanToWhatsApp()">Submit → WhatsApp 💬</button></div></div>
+<button class="btn btn-wa" style="width:100%;margin-top:10px" onclick="submitLoanToWhatsApp()">Submit → WhatsApp 💬</button></div></div>
 
 <div class="toast" id="toast"></div>
 <script>
@@ -211,33 +223,6 @@ const WA_NUMBER='265990061603';
 function openM(id){document.getElementById('m-'+id).classList.add('show')}
 function closeM(id){document.getElementById('m-'+id).classList.remove('show')}
 function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
-function runQuickCheck(){
-let first=document.getElementById('qFirst').value.trim(), last=document.getElementById('qLast').value.trim(), phone=document.getElementById('qPhone').value.trim(), income=+document.getElementById('qIncome').value||0, rent=+document.getElementById('qRent').value||0, loan=document.getElementById('qLoan').value, amt=+document.getElementById('qAmount').value||0, work=document.getElementById('qWork').value;
-if(!first||!phone){toast('Fill First Name & Phone');return;}
-toast('Checking... please wait 60 seconds...');
-setTimeout(()=>{
-let left=income-rent;
-let monthly= amt ? (amt*1.15/3) : 0;
-let eligible = income>=500000 && left>=100000 && left>=monthly*0.5;
-document.getElementById('resYes').style.display='none'; document.getElementById('resNo').style.display='none';
-lastCheck={name:first+' '+last, phone, income, rent, left, loan, amt, work};
-if(eligible){
-document.getElementById('resYes').style.display='block';
-document.getElementById('yesText').innerHTML='<b>'+first+', you are eligible!</b><br>Loan: <b>'+loan+'</b><br>Amount: <b>K'+amt.toLocaleString()+'</b><br>Left after expenses: <b>K'+left.toLocaleString()+'/month</b><br>Monthly payment (3 months): <b>K'+Math.round(monthly).toLocaleString()+'</b><br><br>You can apply now — it goes straight to WhatsApp.';
-document.getElementById('sElig').innerText='K'+amt.toLocaleString();
-document.getElementById('aLoan').value=loan; changeLoanForm(loan); document.getElementById('aAmount').value=amt; document.getElementById('aName').value=first+' '+last; document.getElementById('aPhone').value=phone; document.getElementById('aIncome').value=income;
-} else {
-document.getElementById('resNo').style.display='block';
-document.getElementById('noText').innerHTML='Hi '+first+', based on income <b>K'+income.toLocaleString()+'</b> and expenses <b>K'+rent.toLocaleString()+'</b>, left is <b>K'+left.toLocaleString()+'</b> — not enough for K'+amt.toLocaleString()+' yet.<br><br>Try a smaller amount, or join SACCO first with K100,000 deposit.';
-}
-document.getElementById('resYes').scrollIntoView({behavior:'smooth'});
-},800);
-}
-function applyFromQuickCheck(){
-if(!lastCheck){toast('Run QuickCheck first');return;}
-let m='Hello Phusha Phanda SACCO!%0A%0A*QUICKCHECK - I AM ELIGIBLE*%0A%0AName: '+encodeURIComponent(lastCheck.name)+'%0APhone: '+encodeURIComponent(lastCheck.phone)+'%0AWork: '+encodeURIComponent(lastCheck.work)+'%0AMonthly Income: '+encodeURIComponent(lastCheck.income)+'%0AMonthly Expenses: '+encodeURIComponent(lastCheck.rent)+'%0ALeft: '+encodeURIComponent(lastCheck.left)+'%0ALoan Type: '+encodeURIComponent(lastCheck.loan)+'%0ALoan Amount: '+encodeURIComponent(lastCheck.amt)+'%0A%0APlease approve within 24 Hours.';
-window.open('https://wa.me/'+WA_NUMBER+'?text='+m,'_blank');
-}
 function calc(){
 let a=+document.getElementById('amount').value, m=+document.getElementById('months').value;
 document.getElementById('amtL').innerText='K'+a.toLocaleString();
@@ -246,19 +231,53 @@ document.getElementById('prog').style.width=(a/10000000*100)+'%';
 let intr=a*0.15, tot=a+intr, mon=tot/m;
 document.getElementById('res').innerText='K'+Math.round(mon).toLocaleString();
 document.getElementById('tot').innerText='K'+Math.round(tot).toLocaleString();
-document.getElementById('int').innerText='Interest 15%: K'+Math.round(intr).toLocaleString();
-document.getElementById('aAmount').value=a;
+document.getElementById('int').innerText='K'+Math.round(intr).toLocaleString();
+document.getElementById('aAmount').value=a; document.getElementById('qAmount').value=a;
+}
+function applyWithCalc(){
+let a=document.getElementById('amount').value, m=document.getElementById('months').value;
+document.getElementById('aAmount').value=a; document.getElementById('qAmount').value=a;
+toast('You chose K'+(+a).toLocaleString()+' over '+m+' months — now Join + Apply');
+openM('signup');
+document.getElementById('sLoanAmt').value=a;
+}
+function runQuickCheck(){
+let first=document.getElementById('qFirst').value.trim(), last=document.getElementById('qLast').value.trim(), phone=document.getElementById('qPhone').value.trim(), income=+document.getElementById('qIncome').value||0, rent=+document.getElementById('qRent').value||0, loan=document.getElementById('qLoan').value, amt=+document.getElementById('qAmount').value||0, work=document.getElementById('qWork').value, debt=document.getElementById('qDebt').value;
+if(!first||!phone){toast('Fill First Name & Phone');return;}
+toast('Checking... 60 seconds...');
+setTimeout(()=>{
+let left=income-rent;
+let monthly= amt ? (amt*1.15/3) : 0;
+let eligible = income>=500000 && left>=100000 && left>=monthly*0.5 && debt!=='Large debt';
+document.getElementById('resYes').style.display='none'; document.getElementById('resNo').style.display='none';
+lastCheck={name:first+' '+last, phone, income, rent, left, loan, amt, work, debt};
+if(eligible){
+document.getElementById('resYes').style.display='block';
+document.getElementById('yesText').innerHTML='<b>'+first+', you are eligible!</b><br>Loan: <b>'+loan+'</b><br>Amount: <b>K'+amt.toLocaleString()+'</b><br>Left after expenses: <b>K'+left.toLocaleString()+'/month</b><br>Monthly (3 months): <b>K'+Math.round(monthly).toLocaleString()+'</b><br>No fees • No hidden costs • No early repayment penalty.';
+document.getElementById('sElig').innerText='K'+amt.toLocaleString();
+document.getElementById('aLoan').value=loan; changeLoanForm(loan); document.getElementById('aAmount').value=amt; document.getElementById('aName').value=first+' '+last; document.getElementById('aPhone').value=phone; document.getElementById('aIncome').value=income; document.getElementById('aExpenses').value=rent;
+} else {
+document.getElementById('resNo').style.display='block';
+document.getElementById('noText').innerHTML='Hi '+first+', income <b>K'+income.toLocaleString()+'</b>, expenses <b>K'+rent.toLocaleString()+'</b>, left <b>K'+left.toLocaleString()+'</b> — not enough for K'+amt.toLocaleString()+' yet.<br>Try smaller amount, or join SACCO first.';
+}
+document.getElementById('resYes').scrollIntoView({behavior:'smooth'});
+},800);
+}
+function applyFromQuickCheck(){
+if(!lastCheck){toast('Run QuickCheck first');return;}
+let m='Hello Phusha Phanda SACCO!%0A%0A*INSTANT LOAN - QUICKCHECK ELIGIBLE*%0A%0AName: '+encodeURIComponent(lastCheck.name)+'%0APhone: '+encodeURIComponent(lastCheck.phone)+'%0AWork: '+encodeURIComponent(lastCheck.work)+'%0AIncome: '+encodeURIComponent(lastCheck.income)+'%0AExpenses: '+encodeURIComponent(lastCheck.rent)+'%0ADebts: '+encodeURIComponent(lastCheck.debt)+'%0ALoan Type: '+encodeURIComponent(lastCheck.loan)+'%0ALoan Amount: '+encodeURIComponent(lastCheck.amt)+'%0A%0APlease approve within 24 Hours. No hidden fees.';
+window.open('https://wa.me/'+WA_NUMBER+'?text='+m,'_blank');
 }
 function selectLoan(t,el){currentLoan=t;document.querySelectorAll('.loan').forEach(e=>e.classList.remove('active'));if(el)el.classList.add('active');changeLoanForm(t);document.getElementById('aLoan').value=t;document.getElementById('qLoan').value=t;}
 function openLoanFor(t){changeLoanForm(t);document.getElementById('aLoan').value=t;document.getElementById('qLoan').value=t;openM('loan')}
 function changeLoanForm(t){currentLoan=t;document.getElementById('loanTitle').innerText=t+' — Approved in 24hrs';['Business','Payday','Personal','School'].forEach(k=>{let el=document.getElementById('form-'+k);if(el)el.style.display='none'});let map={'Business Loan':'Business','Payday Loan':'Payday','Personal Loan':'Personal','School Fees Loan':'School'};let s=document.getElementById('form-'+map[t]);if(s)s.style.display='block';}
 function genAcc(){return 'PP-'+Math.floor(1000+Math.random()*9000)+'-'+Math.floor(1000+Math.random()*9000)}
 function signupToWhatsApp(){
-let n=document.getElementById('sName').value.trim(), p=document.getElementById('sPhone').value.trim(), id=document.getElementById('sID').value.trim(), pass=document.getElementById('sPass').value.trim();
+let n=document.getElementById('sName').value.trim(), p=document.getElementById('sPhone').value.trim(), id=document.getElementById('sID').value.trim(), pass=document.getElementById('sPass').value.trim(), want=document.getElementById('sWantLoan').value, lamt=document.getElementById('sLoanAmt').value.trim();
 if(!n||!p||!id){toast('Fill Name, Phone & National ID');return;}
 let acc=genAcc(); user={name:n,phone:p,pass:pass,acc:acc}; localStorage.setItem('pp_user',JSON.stringify(user));
 closeM('signup'); updateUI();
-let msg='Hello Phusha Phanda SACCO!%0A%0AI WANT TO OPEN SACCO ACCOUNT%0A%0AFull Name: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(p)+'%0ANational ID: '+encodeURIComponent(id)+'%0ASACCO Account Number: '+encodeURIComponent(acc)+'%0A%0AI will deposit K100,000 to join.';
+let msg='Hello Phusha Phanda SACCO!%0A%0AI WANT TO JOIN + APPLY FOR INSTANT LOAN%0A%0AFull Name: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(p)+'%0ANational ID: '+encodeURIComponent(id)+'%0ASACCO Account Number: '+encodeURIComponent(acc)+'%0AJoin + Loan: '+encodeURIComponent(want)+'%0ALoan Amount Wanted: '+encodeURIComponent(lamt||'Not specified')+'%0A%0AI will deposit K100,000 to join. Instant Loan available immediately.';
 window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');
 toast('Welcome '+n+'! Opening WhatsApp...');
 }
@@ -275,27 +294,23 @@ document.getElementById('cardBal').innerText='K100,000';
 document.getElementById('sBal').innerText='K100,000';
 document.getElementById('sElig').innerText='K300,000';
 document.getElementById('aName').value=user.name; document.getElementById('aPhone').value=user.phone;
-afford();
-}
-function afford(){
-let inc=+document.getElementById('income')?.value||0;
 }
 function paySel(n){toast(n+' selected');}
 function getVal(id){let el=document.getElementById(id);return el?el.value.trim():''}
 function submitLoanToWhatsApp(){
-let name=getVal('aName'), phone=getVal('aPhone'), loc=getVal('aLocation'), amt=getVal('aAmount'), inc=getVal('aIncome'), type=currentLoan;
+let name=getVal('aName'), phone=getVal('aPhone'), loc=getVal('aLocation'), amt=getVal('aAmount'), inc=getVal('aIncome'), exp=getVal('aExpenses'), type=currentLoan;
 if(!name||!phone){toast('Fill Name & Phone');return;}
 let extra='';
 if(type==='Business Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fBizID'))+'%0ABusiness License: '+encodeURIComponent(getVal('fBizLic'))+'%0ANext of Kin: '+encodeURIComponent(getVal('fBizNokName'))+'%0ANext of Kin ID: '+encodeURIComponent(getVal('fBizNokID'))+'%0ANext of Kin Phone: '+encodeURIComponent(getVal('fBizNokPhone'))}
 if(type==='Payday Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fPayID'))+'%0AProof of Work: '+encodeURIComponent(getVal('fPayProof'))+'%0APlace of Work: '+encodeURIComponent(getVal('fPayPlace'))+'%0APayslip: '+encodeURIComponent(getVal('fPaySlip'))}
 if(type==='Personal Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fPerID'))+'%0ANext of Kin: '+encodeURIComponent(getVal('fPerNokName'))+'%0ANext of Kin ID: '+encodeURIComponent(getVal('fPerNokID'))+'%0ANext of Kin Phone: '+encodeURIComponent(getVal('fPerNokPhone'))+'%0ASource of Income: '+encodeURIComponent(getVal('fPerIncome'))}
 if(type==='School Fees Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fSchID'))+'%0AStudent Proof: '+encodeURIComponent(getVal('fSchProof'))+'%0ANext of Kin: '+encodeURIComponent(getVal('fSchNokName'))+'%0ANext of Kin ID: '+encodeURIComponent(getVal('fSchNokID'))}
-let msg='Hello Phusha Phanda SACCO!%0A%0A*NEW LOAN APPLICATION*%0A%0ALoan Type: '+encodeURIComponent(type)+'%0AFull Name: '+encodeURIComponent(name)+'%0APhone: '+encodeURIComponent(phone)+'%0ALocation: '+encodeURIComponent(loc)+'%0ALoan Amount: '+encodeURIComponent(amt)+'%0AMonthly Income: '+encodeURIComponent(inc)+extra+'%0A%0APlease approve within 24 Hours.';
+let msg='Hello Phusha Phanda SACCO!%0A%0A*INSTANT LOAN APPLICATION*%0A%0ALoan Type: '+encodeURIComponent(type)+'%0AFull Name: '+encodeURIComponent(name)+'%0APhone: '+encodeURIComponent(phone)+'%0ALocation: '+encodeURIComponent(loc)+'%0ALoan Amount: '+encodeURIComponent(amt)+'%0AMonthly Income: '+encodeURIComponent(inc)+'%0AMonthly Expenses: '+encodeURIComponent(exp)+extra+'%0A%0APlease approve within 24 Hours. No hidden fees.';
 closeM('loan');
 window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');
 toast('Opening WhatsApp...');
 }
-function openWA(){window.open('https://wa.me/'+WA_NUMBER+'?text=Hello%20Phusha%20Phanda%20SACCO%2C%20I%20want%20to%20open%20SACCO%20Account%20or%20apply%20for%20a%20loan','_blank')}
+function openWA(){window.open('https://wa.me/'+WA_NUMBER+'?text=Hello%20Phusha%20Phanda%20SACCO%2C%20I%20want%20Instant%20Loan%20-%20Join%20%2B%20Apply','_blank')}
 calc();
 </script>
 </body>
