@@ -3,154 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phusha Phanda — Smart Circle Banking</title>
+<title>Phusha Phanda SACCO</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial}
-body{background:#f2f4f8;color:#0a1a2f;padding-bottom:96px}
-.ticker{background:#0a1a2f;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;font-size:12px;font-weight:600;letter-spacing:.4px}
-.ticker span{display:inline-block;animation:scroll 42s linear infinite}
-@keyframes scroll{from{transform:translateX(10%)}to{transform:translateX(-100%)}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes pulseGreen{0%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
-header{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 14px rgba(0,0,0,.06)}
-.logoWrap{display:flex;gap:10px;align-items:center}
-.circleLogo{width:46px;height:46px;border-radius:50%;background:conic-gradient(#f59e0b 0% 25%,#0a1a2f 25% 50%,#22c55e 50% 75%,#3b82f6 75% 100%);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
-.circleLogo::after{content:"PP";position:absolute;width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:#0a1a2f}
-.logo{font-weight:900;font-size:18px;line-height:1}.logo span{color:#f59e0b}.logo small{font-size:8px;letter-spacing:2.5px;color:#64748b}
-.btn{border:none;cursor:pointer;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;transition:.2s}
+body{background:#f2f4f8;color:#111;padding-bottom:96px}
+header{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.logo{font-weight:900;font-size:19px;line-height:1}.logo span{color:#f59e0b}.logo small{font-size:9px;letter-spacing:2px;color:#64748b}
+.btn{border:none;cursor:pointer;padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px}
+.btn-dark{background:#111;color:#fff}.btn-gold{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff}.btn-green{background:#25D366;color:#fff}
 .btn:active{transform:scale(.97)}
-.btn-dark{background:#0a1a2f;color:#fff}.btn-gold{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.35)}
-.btn-green{background:#25D366;color:#fff}
-.wrap{max-width:1100px;margin:auto;padding:14px}
-.greet{background:#fff;border-radius:24px;padding:20px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.05);animation:pop .4s}
-.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#0a1a2f);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0;border:3px solid #fef3c7}
-.heroBank{background:linear-gradient(135deg,#0a1a2f 0%,#14365f 55%,#f59e0b 120%);color:#fff;border-radius:28px;padding:24px;position:relative;overflow:hidden;margin-top:14px;animation:pop .4s}
-.heroBank::before{content:"";position:absolute;width:260px;height:260px;border:28px solid rgba(255,255,255,.07);border-radius:50%;right:-80px;top:-80px}
-.heroBank::after{content:"";position:absolute;width:180px;height:180px;border:18px solid rgba(245,158,11,.18);border-radius:50%;right:60px;bottom:-60px}
-.heroBank h1{font-size:34px;line-height:1.1;position:relative;z-index:2}.heroBank h1 span{color:#fde68a}
-.heroBank p{color:#cbd5e1;margin:10px 0;line-height:1.6;position:relative;z-index:2}
-.circleRow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:2}
-.circleBtn{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);color:#fff;font-size:22px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.circleBtn small{font-size:8px;font-weight:800;margin-top:2px}
-.circleBtn:hover{background:#fff;color:#111;transform:translateY(-3px)}
-.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.05);margin:14px 0;animation:pop .4s}
-.bankCardUS{background:linear-gradient(135deg,#0a1a2f,#1e3a5f);color:#fff;border-radius:24px;padding:22px;position:relative;overflow:hidden;cursor:pointer}
-.bankCardUS::after{content:"";position:absolute;width:200px;height:200px;border:22px solid rgba(255,255,255,.06);border-radius:50%;right:-60px;top:-60px}
-.bankCardUS::before{content:"";position:absolute;width:130px;height:130px;border:14px solid rgba(245,158,11,.2);border-radius:50%;right:40px;bottom:-50px}
-.chip{width:48px;height:34px;background:linear-gradient(135deg,#fde68a,#fff);border-radius:8px;margin:12px 0;position:relative;z-index:2}
+.wrap{max-width:1080px;margin:auto;padding:14px}
+.hero{background:#111;color:#fff;border-radius:24px;padding:26px 22px}
+.hero h1{font-size:32px;line-height:1.15}.hero h1 span{color:#fde68a}
+.hero p{color:#cbd5e1;margin:10px 0;line-height:1.6}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.05);margin:14px 0}
+.bankcard{background:linear-gradient(135deg,#111,#334155);color:#fff;padding:22px;border-radius:20px}
+.chip{width:48px;height:34px;background:#fde68a;border-radius:8px;margin:12px 0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.stat{background:#f8fafc;border:1px solid #eef2f7;border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:.2s}
-.stat:hover{transform:translateY(-3px);border-color:#f59e0b}
+.stat{background:#f8fafc;border:1px solid #eef2f7;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
 .stat b{font-size:20px;display:block}
-.circleStat{width:64px;height:64px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
-input,select{width:100%;padding:13px;margin:8px 0;border:2px solid #e2e8f0;border-radius:14px;font-size:15px}
+input,select{width:100%;padding:13px;margin:8px 0;border:2px solid #e2e8f0;border-radius:12px;font-size:15px}
 input[type=range]{padding:0;accent-color:#f59e0b}
-.pay{background:#fff;border:2px solid #f1f5f9;border-radius:18px;padding:14px;text-align:center;cursor:pointer;transition:.2s}
-.pay:hover{transform:translateY(-4px);border-color:#f59e0b}
+.pay{background:#fff;border:2px solid #f1f5f9;border-radius:16px;padding:14px;text-align:center;cursor:pointer}
+.pay:hover{border-color:#f59e0b}
 .pay img{width:92px;height:54px;object-fit:contain;margin-bottom:6px}
-.loan{border:2px solid #eef2f7;border-radius:20px;padding:18px;cursor:pointer;background:#fff;transition:.2s;position:relative;overflow:hidden}
-.loan.active{border-color:#0a1a2f;background:#fffbeb;box-shadow:0 10px 24px rgba(0,0,0,.08)}
-.loan .dot{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:8px}
-.calc{background:#0a1a2f;color:#fff;border-radius:22px;padding:22px}
-.progress{height:10px;background:#334155;border-radius:999px;overflow:hidden;margin:10px 0}
-.progress div{height:100%;background:linear-gradient(90deg,#f59e0b,#22c55e);width:10%;transition:.3s}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;box-shadow:0 -4px 18px rgba(0,0,0,.08);z-index:60}
-.bottom button{border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:700;font-size:11px;color:#64748b}
-.bottom button .ic{width:42px;height:42px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:18px}
-.bottom button.active{color:#0a1a2f}.bottom button.active .ic{background:#0a1a2f;color:#fff}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:100;align-items:flex-end;justify-content:center}
+.loan{border:2px solid #eef2f7;border-radius:18px;padding:18px;cursor:pointer;background:#fff}
+.loan.active{border-color:#111;background:#fffbeb}
+.calc{background:#111;color:#fff;border-radius:20px;padding:22px}
+.progress{height:9px;background:#334155;border-radius:999px;overflow:hidden;margin:10px 0}
+.progress div{height:100%;background:#f59e0b;width:10%}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:12px;box-shadow:0 -4px 16px rgba(0,0,0,.08);z-index:60}
+.bottom button{border:none;background:none;font-weight:800;font-size:13px;cursor:pointer;padding:8px 12px;border-radius:999px;color:#111}
+.bottom button.active{background:#111;color:#fff}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:flex-end;justify-content:center}
 .modal.show{display:flex}
-.sheet{background:#fff;width:100%;max-width:540px;border-radius:26px 26px 0 0;padding:22px;max-height:92vh;overflow:auto;animation:pop .3s}
+.sheet{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px;max-height:92vh;overflow:auto}
 .close{float:right;font-size:26px;border:none;background:none;cursor:pointer}
 .pill{display:inline-block;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800}
-.green{background:#dcfce7;color:#166534}.goldbg{background:#fef3c7;color:#92400e}
+.green{background:#dcfce7;color:#166534}
 label{font-weight:700;font-size:13px;color:#334155}
-.float-wa{position:fixed;right:16px;bottom:92px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;font-size:28px;border:none;cursor:pointer;animation:pulseGreen 2s infinite;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.3)}
-.float-chat{position:fixed;right:16px;bottom:162px;z-index:90;background:#0a1a2f;color:#fff;padding:11px 16px;border-radius:999px;font-weight:800;cursor:pointer;animation:floaty 3s infinite}
-.chatBox{display:none;position:fixed;right:16px;bottom:210px;z-index:95;width:330px;max-width:calc(100vw - 32px);background:#fff;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.3);overflow:hidden}
-.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#0a1a2f;color:#fff;padding:12px 20px;border-radius:999px;z-index:200;display:none;font-weight:700}
-.catRow{display:flex;gap:10px;overflow-x:auto;padding:6px 0;scrollbar-width:none}
-.catRow::-webkit-scrollbar{display:none}
-.catPill{flex-shrink:0;padding:11px 18px;border-radius:999px;border:2px solid #e2e8f0;background:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
-.catPill.active{background:#0a1a2f;color:#fff;border-color:#0a1a2f}
-@media(max-width:700px){.grid3,.grid2{grid-template-columns:1fr}.heroBank h1{font-size:29px}}
+.float-wa{position:fixed;right:16px;bottom:90px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;font-size:26px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:200;display:none;font-weight:700}
+.ticker{background:#111;color:#fff;overflow:hidden;white-space:nowrap;padding:10px 0;font-size:13px;font-weight:600}
+.ticker span{display:inline-block;animation:scroll 38s linear infinite}
+@keyframes scroll{from{transform:translateX(10%)}to{transform:translateX(-100%)}}
+@media(max-width:700px){.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:28px}}
 </style>
 </head>
 <body>
 
-<div class="ticker"><span>● PHUSHA PHANDA — SMART CIRCLE BANKING &nbsp; • &nbsp; DEPOSIT K100,000 TO JOIN &nbsp; • &nbsp; APPROVED WITHIN 24 HOURS &nbsp; • &nbsp; NO PAPERWORK &nbsp; • &nbsp; NO COLLATERAL &nbsp; • &nbsp; TRUSTED • SECURE • FAST &nbsp; • &nbsp;</span></div>
+<div class="ticker"><span>PHUSHA PHANDA SACCO &nbsp; • &nbsp; DEPOSIT K100,000 TO JOIN &nbsp; • &nbsp; APPROVED WITHIN 24 HOURS &nbsp; • &nbsp; NO PAPERWORK &nbsp; • &nbsp; NO COLLATERAL &nbsp; • &nbsp;</span></div>
 
 <header>
-<div class="logoWrap"><div class="circleLogo"></div><div class="logo">PHUSHA <span>PHANDA</span><small>SMART CIRCLE BANKING</small></div></div>
+<div class="logo">PHUSHA <span>PHANDA</span><small>SACCO • VERIFIED ✓</small></div>
 <div style="display:flex;gap:8px"><button class="btn btn-dark" onclick="openM('login')">Log In</button><button class="btn btn-gold" onclick="openM('signup')">Join</button></div>
 </header>
 
 <div class="wrap">
-
-<div class="greet">
-<div class="avatar" id="avatarLetter">P</div>
-<div><p style="color:#64748b;font-size:13px">Welcome back • Smart Circle Banking</p><h3 id="greetName">Hello, Guest 👋</h3><p style="font-size:13px;color:#64748b">Your money, your circle, your growth.</p></div>
-<div style="margin-left:auto;text-align:right"><span class="pill green">● VERIFIED</span><br><small style="color:#64748b">US Bank Style • Secure</small></div>
+<div class="hero">
+<span class="pill green">✓ VERIFIED</span>
+<h1 style="margin-top:10px">Phusha Phanda <span>SACCO</span></h1>
+<p><b>Empowering Undervalued Businesses</b></p>
+<p>Join SACCO. Deposit, borrow, grow.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+<button class="btn btn-gold" onclick="openM('signup')">Open SACCO Account</button>
+<button class="btn" style="background:#fff;color:#111" onclick="openM('loan')">Get Loan in 24hrs</button>
+</div>
+<p style="font-size:13px;margin-top:12px">Deposit K100,000 to join • Approved in 24 Hours • No Paperwork • No Collateral</p>
 </div>
 
-<div class="heroBank">
-<span class="pill goldbg">✦ SMART CIRCLE • LEGIT • TRUSTED</span>
-<h1 style="margin-top:12px">Bank Smart.<br><span>Grow In Your Circle.</span></h1>
-<p>For Civil Servants, Business People, Students & Young People in Malawi. A circle that lifts you — deposit, borrow, grow, repeat.</p>
-<div class="circleRow">
-<button class="circleBtn" onclick="openM('signup')">🚀<small>JOIN</small></button>
-<button class="circleBtn" onclick="openM('loan')">💰<small>LOAN</small></button>
-<button class="circleBtn" onclick="document.querySelector('.calc').scrollIntoView({behavior:'smooth'})">🧮<small>CALC</small></button>
-<button class="circleBtn" onclick="openWA()">💬<small>WHATSAPP</small></button>
-<button class="circleBtn" onclick="toggleChat()">💭<small>CHAT</small></button>
-</div>
-<p style="font-size:13px;margin-top:14px">✅ Deposit K100,000 to join &nbsp; • &nbsp; ✅ Approved in 24 Hours &nbsp; • &nbsp; ✅ No Paperwork &nbsp; • &nbsp; ✅ No Collateral</p>
-</div>
-
-<!-- CIRCLE CATEGORIES -->
-<div class="card">
-<h3>🔵 Choose Your Circle — Loan Categories</h3>
-<p style="color:#64748b;font-size:14px">All loans are connected. Tap one, apply, it goes straight to WhatsApp.</p>
-<div class="catRow">
-<button class="catPill active" onclick="filterLoan('All',this)">● All Loans</button>
-<button class="catPill" onclick="filterLoan('Business Loan',this)">💼 Business</button>
-<button class="catPill" onclick="filterLoan('Personal Loan',this)">👤 Personal</button>
-<button class="catPill" onclick="filterLoan('Payday Loan',this)">⚡ Payday</button>
-<button class="catPill" onclick="filterLoan('School Fees Loan',this)">🎓 School Fees</button>
-</div>
-<div class="grid2" style="margin-top:12px" id="loanGrid">
-<div class="loan active" data-loan="Business Loan" onclick="selectLoan('Business Loan',this)"><div class="dot" style="background:#fef3c7">💼</div><h3>Business Loan</h3><p style="color:#64748b;font-size:14px">Boost business, stock, equipment</p><b>K500,000 - K10,000,000</b><br><small>National ID • Business License • Next of Kin + ID</small><br><button class="btn btn-gold" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Business Loan')">Apply → WhatsApp</button></div>
-<div class="loan" data-loan="Personal Loan" onclick="selectLoan('Personal Loan',this)"><div class="dot" style="background:#dbeafe">👤</div><h3>Personal Loan</h3><p style="color:#64748b;font-size:14px">Family, emergency, personal needs</p><b>K500,000 - K5,000,000</b><br><small>National ID • Next of Kin + ID • Source of Income</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Personal Loan')">Apply → WhatsApp</button></div>
-<div class="loan" data-loan="Payday Loan" onclick="selectLoan('Payday Loan',this)"><div class="dot" style="background:#dcfce7">⚡</div><h3>Payday Loan</h3><p style="color:#64748b;font-size:14px">Civil Servants — cash before payday</p><b>K500,000 - K2,000,000</b><br><small>National ID • Proof of Work • Place of Work • Payslip</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Payday Loan')">Apply → WhatsApp</button></div>
-<div class="loan" data-loan="School Fees Loan" onclick="selectLoan('School Fees Loan',this)"><div class="dot" style="background:#f3e8ff">🎓</div><h3>School Fees Loan</h3><p style="color:#64748b;font-size:14px">For Students — pay fees fast</p><b>K500,000 - K5,000,000</b><br><small>National ID • Student Proof • Next of Kin + ID</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('School Fees Loan')">Apply → WhatsApp</button></div>
-</div>
-</div>
-
-<!-- US BANK ACCOUNT CARD -->
 <div class="card" style="padding:0;overflow:hidden">
-<div class="bankCardUS" onclick="toast('💳 Your Phusha Phanda Smart Circle Card — Tap Join to activate')">
-<div style="display:flex;justify-content:space-between;position:relative;z-index:2"><b>PHUSHA PHANDA</b><b>◉ SMART CIRCLE</b></div>
+<div class="bankcard">
+<div style="display:flex;justify-content:space-between"><b>PHUSHA PHANDA SACCO</b><b>✓ VERIFIED</b></div>
 <div class="chip"></div>
-<p style="letter-spacing:2px;font-size:11px;opacity:.7;position:relative;z-index:2">ACCOUNT NUMBER</p>
-<h2 id="cardAcc" style="letter-spacing:3px;font-size:26px;position:relative;z-index:2">PP-••••-••••</h2>
-<div style="display:flex;justify-content:space-between;margin-top:14px;position:relative;z-index:2"><div><small>MEMBER</small><br><b id="cardName">YOUR NAME</b></div><div><small>BALANCE</small><br><b id="cardBal">K0</b></div><div><small>STATUS</small><br><b>◉ MEMBER</b></div></div>
+<p style="letter-spacing:2px;font-size:12px;opacity:.7">SACCO ACCOUNT NUMBER</p>
+<h2 id="cardAcc" style="letter-spacing:3px;font-size:26px">PP-••••-••••</h2>
+<div style="display:flex;justify-content:space-between;margin-top:12px"><div><small>MEMBER</small><br><b id="cardName">YOUR NAME</b></div><div><small>BALANCE</small><br><b id="cardBal">K0</b></div><div><small>TYPE</small><br><b>SACCO</b></div></div>
 </div>
 <div style="padding:18px">
-<h3>👤 My Circle Account</h3>
+<h3>My SACCO Account</h3>
 <div class="grid3" style="margin-top:10px">
-<div class="stat" onclick="toast('Balance: Your K100,000 deposit unlocks your loan')"><div class="circleStat" style="background:#fef3c7">💰</div><small>BALANCE</small><b id="sBal">K0</b><span class="pill green">Active</span></div>
-<div class="stat" onclick="toast('Eligibility: After joining, up to K300,000 instantly')"><div class="circleStat" style="background:#dbeafe">✅</div><small>ELIGIBILITY</small><b id="sElig">K0</b><span style="font-size:12px;color:#64748b">Max loan now</span></div>
-<div class="stat" onclick="toast('Affordability: Income - Expenses')"><div class="circleStat" style="background:#dcfce7">📊</div><small>AFFORDABILITY</small><b id="sAfford">K0/mo</b><span style="font-size:12px;color:#64748b">Income - Expenses</span></div>
+<div class="stat"><small>BALANCE</small><b id="sBal">K0</b><span class="pill green">Active</span></div>
+<div class="stat"><small>ELIGIBILITY</small><b id="sElig">K0</b><span style="font-size:12px;color:#64748b">Max loan now</span></div>
+<div class="stat"><small>AFFORDABILITY</small><b id="sAfford">K0/mo</b><span style="font-size:12px;color:#64748b">Income - Expenses</span></div>
 </div>
-<button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="openM('signup')">+ Join The Circle — Deposit K100,000</button>
+<button class="btn btn-dark" style="width:100%;margin-top:12px" onclick="openM('signup')">+ Open SACCO Account — Deposit K100,000</button>
 </div>
 </div>
 
-<div class="calc">
-<h2>🧮 Smart Circle Calculator</h2>
-<p style="color:#94a3b8">Drag — see repayment instantly. 15% Interest.</p>
+<h2>Loans</h2>
+<p style="color:#64748b;margin-bottom:10px">Tap a loan — form goes straight to WhatsApp.</p>
+<div class="grid2">
+<div class="loan active" onclick="selectLoan('Business Loan',this)"><h3>💼 Business Loan</h3><p style="color:#64748b;font-size:14px">Boost business, stock, equipment</p><b>K500,000 - K10,000,000</b><br><small>National ID • Business License • Next of Kin + ID</small><br><button class="btn btn-gold" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Business Loan')">Apply → WhatsApp</button></div>
+<div class="loan" onclick="selectLoan('Personal Loan',this)"><h3>👤 Personal Loan</h3><p style="color:#64748b;font-size:14px">Family, emergency, personal</p><b>K500,000 - K5,000,000</b><br><small>National ID • Next of Kin + ID • Source of Income</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Personal Loan')">Apply → WhatsApp</button></div>
+<div class="loan" onclick="selectLoan('Payday Loan',this)"><h3>⚡ Payday Loan</h3><p style="color:#64748b;font-size:14px">Civil Servants — before payday</p><b>K500,000 - K2,000,000</b><br><small>National ID • Proof of Work • Place of Work • Payslip</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('Payday Loan')">Apply → WhatsApp</button></div>
+<div class="loan" onclick="selectLoan('School Fees Loan',this)"><h3>🎓 School Fees Loan</h3><p style="color:#64748b;font-size:14px">For Students — pay fees fast</p><b>K500,000 - K5,000,000</b><br><small>National ID • Student Proof • Next of Kin + ID</small><br><button class="btn btn-dark" style="margin-top:10px;width:100%" onclick="event.stopPropagation();openLoanFor('School Fees Loan')">Apply → WhatsApp</button></div>
+</div>
+
+<div class="calc" style="margin-top:16px">
+<h2>Loan Calculator</h2>
+<p style="color:#94a3b8">15% Interest</p>
 <label style="display:block;margin-top:14px;color:#fff">Amount: <b id="amtL" style="color:#fde68a">K500,000</b></label>
 <input type="range" id="amount" min="500000" max="10000000" step="100000" value="500000" oninput="calc()">
 <div class="progress"><div id="prog"></div></div>
@@ -160,91 +113,52 @@ label{font-weight:700;font-size:13px;color:#334155}
 <div><small>MONTHLY</small><div style="font-size:26px;font-weight:900" id="res">K191,666</div></div>
 <div><small>TOTAL</small><div style="font-size:20px;font-weight:900" id="tot">K575,000</div><small id="int">Interest 15%: K75,000</small></div>
 </div>
-<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="openM('loan')">Apply For This Loan → WhatsApp</button>
+<button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="openM('loan')">Apply → WhatsApp</button>
 </div>
 
-<h2 style="margin-top:16px">💳 Pay & Receive — Original Logos</h2>
+<h2 style="margin-top:16px">Pay & Receive</h2>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
-<div class="pay" onclick="paySel('TNM Mpamba')"><img src="https://logo.clearbit.com/tnm.co.mw" alt="TNM Mpamba"><b>TNM Mpamba</b><br><small>Main Payout</small></div>
-<div class="pay" onclick="paySel('Airtel Money')"><img src="https://logo.clearbit.com/airtel.com" alt="Airtel Money"><b>Airtel Money</b><br><small>Airtel Money</small></div>
-<div class="pay" onclick="paySel('National Bank')"><img src="https://logo.clearbit.com/natbank.co.mw" alt="National Bank"><b>National Bank</b><br><small>NB Malawi</small></div>
-<div class="pay" onclick="paySel('NBS Bank')"><img src="https://logo.clearbit.com/nbs.co.mw" alt="NBS"><b>NBS Bank</b><br><small>NBS</small></div>
-<div class="pay" onclick="paySel('Standard Bank')"><img src="https://logo.clearbit.com/standardbank.co.mw" alt="Standard Bank"><b>Standard Bank</b><br><small>Std Bank</small></div>
-<div class="pay" onclick="paySel('Ecobank')"><img src="https://logo.clearbit.com/ecobank.com" alt="Ecobank"><b>Ecobank</b><br><small>Ecobank</small></div>
+<div class="pay" onclick="paySel('TNM Mpamba')"><img src="https://logo.clearbit.com/tnm.co.mw"><b>TNM Mpamba</b><br><small>Main Payout</small></div>
+<div class="pay" onclick="paySel('Airtel Money')"><img src="https://logo.clearbit.com/airtel.com"><b>Airtel Money</b><br><small>Airtel Money</small></div>
+<div class="pay" onclick="paySel('National Bank')"><img src="https://logo.clearbit.com/natbank.co.mw"><b>National Bank</b><br><small>NB Malawi</small></div>
+<div class="pay" onclick="paySel('NBS Bank')"><img src="https://logo.clearbit.com/nbs.co.mw"><b>NBS Bank</b><br><small>NBS</small></div>
+<div class="pay" onclick="paySel('Standard Bank')"><img src="https://logo.clearbit.com/standardbank.co.mw"><b>Standard Bank</b><br><small>Std Bank</small></div>
+<div class="pay" onclick="paySel('Ecobank')"><img src="https://logo.clearbit.com/ecobank.com"><b>Ecobank</b><br><small>Ecobank</small></div>
 </div>
 
 <div class="card">
-<h3>📊 Affordability Check</h3>
+<h3>Affordability</h3>
 <label>Monthly Income</label><input type="number" id="income" value="900000" oninput="afford()">
 <label>Monthly Expenses</label><input type="number" id="expenses" value="400000" oninput="afford()">
-<p>Left for loan: <b id="affordT">K500,000 / month</b></p>
+<p>Left: <b id="affordT">K500,000 / month</b></p>
 <p id="affordM" style="font-weight:800;color:#166534">✅ You can afford a loan</p>
 </div>
 
-<div style="text-align:center;color:#64748b;padding:16px"><b style="color:#111">PHUSHA PHANDA — SMART CIRCLE BANKING</b><br>📞 0990 061 603 • © 2026 • No Paperwork • No Collateral • Approved in 24 Hours<br><small>◉ ◉ ◉ Trusted Circle • Secure • Legit</small></div>
+<div style="text-align:center;color:#64748b;padding:16px"><b style="color:#111">PHUSHA PHANDA SACCO • VERIFIED ✓</b><br>Empowering Undervalued Businesses<br>📞 0990 061 603 • © 2026</div>
 </div>
 
-<button class="float-chat" onclick="toggleChat()">💬 Live Chat</button>
 <button class="float-wa" onclick="openWA()">💬</button>
 
-<div class="chatBox" id="chatBox">
-<div style="background:#0a1a2f;color:#fff;padding:14px;display:flex;justify-content:space-between"><b>💬 Live Chat — We Are Online</b><button style="background:none;border:none;color:#fff;font-size:20px;cursor:pointer" onclick="toggleChat()">×</button></div>
-<div style="padding:14px;height:180px;overflow:auto;font-size:14px" id="chatBody"><div style="background:#f1f5f9;padding:10px;border-radius:12px">Hello! Welcome to Phusha Phanda Smart Circle 👋<br>Tap below — I will reply instantly.</div></div>
-<div style="padding:12px;display:flex;gap:8px"><button class="btn btn-gold" style="flex:1" onclick="chatReply('I want to join')">I Want To Join</button><button class="btn btn-dark" style="flex:1" onclick="chatReply('I want a loan')">I Want A Loan</button></div>
-</div>
-
 <div class="bottom">
-<button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="ic">🏠</span>Home</button>
-<button onclick="openM('loan')"><span class="ic">💰</span>Loans</button>
-<button onclick="document.querySelector('.calc').scrollIntoView({behavior:'smooth'})"><span class="ic">🧮</span>Calculator</button>
-<button onclick="openM('signup')"><span class="ic">👤</span>Account</button>
-<button onclick="openWA()"><span class="ic" style="background:#25D366;color:#fff">💬</span>WhatsApp</button>
+<button class="active" onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠 Home</button>
+<button onclick="openM('loan')">💰 Loans</button>
+<button onclick="document.querySelector('.calc').scrollIntoView({behavior:'smooth'})">🧮 Calculator</button>
+<button onclick="openM('signup')">👤 Account</button>
+<button onclick="openWA()">💬 WhatsApp</button>
 </div>
 
-<!-- EASY SIGNUP - GOES TO WHATSAPP -->
-<div class="modal" id="m-signup"><div class="sheet"><button class="close" onclick="closeM('signup')">×</button><h2>🚀 Join The Circle — Easy</h2><p style="color:#64748b">Deposit <b>K100,000</b> to become a member. This will open WhatsApp to us with your details.</p><input id="sName" placeholder="Full Name"><input id="sPhone" placeholder="Phone / WhatsApp"><input id="sID" placeholder="National ID Number"><input id="sPass" type="password" placeholder="Create Password"><button class="btn btn-green" style="width:100%" onclick="signupToWhatsApp()">Create Account → Send To WhatsApp 💬</button><p style="font-size:13px;color:#64748b;margin-top:10px;text-align:center">✅ Simple • ✅ Fast • ✅ Secure • ✅ Direct to WhatsApp</p></div></div>
-<div class="modal" id="m-login"><div class="sheet"><button class="close" onclick="closeM('login')">×</button><h2>🔐 Log In</h2><input id="lAcc" placeholder="Account Number e.g. PP-1234-5678"><input id="lPass" type="password" placeholder="Password"><button class="btn btn-dark" style="width:100%" onclick="login()">Log In →</button><button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="closeM('login');openM('signup')">No Account? Join The Circle</button></div></div>
+<div class="modal" id="m-signup"><div class="sheet"><button class="close" onclick="closeM('signup')">×</button><h2>Open SACCO Account</h2><p style="color:#64748b">Deposit <b>K100,000</b> to join. Form goes to WhatsApp.</p><input id="sName" placeholder="Full Name"><input id="sPhone" placeholder="Phone / WhatsApp"><input id="sID" placeholder="National ID Number"><input id="sPass" type="password" placeholder="Create Password"><button class="btn btn-green" style="width:100%" onclick="signupToWhatsApp()">Create SACCO Account → WhatsApp 💬</button></div></div>
+<div class="modal" id="m-login"><div class="sheet"><button class="close" onclick="closeM('login')">×</button><h2>Log In</h2><input id="lAcc" placeholder="SACCO Account Number e.g. PP-1234-5678"><input id="lPass" type="password" placeholder="Password"><button class="btn btn-dark" style="width:100%" onclick="login()">Log In →</button><button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="closeM('login');openM('signup')">No Account? Open SACCO Account</button></div></div>
 
-<!-- SMART LOAN FORM - ALL GO TO WHATSAPP -->
-<div class="modal" id="m-loan"><div class="sheet"><button class="close" onclick="closeM('loan')">×</button><h2 id="loanTitle">💰 Business Loan — Approved in 24hrs</h2><p style="color:#64748b;font-size:13px">Fill form → It goes <b>straight to WhatsApp</b> to Phusha Phanda. No paperwork, no collateral.</p>
-<input id="aName" placeholder="Full Name"><input id="aPhone" placeholder="Phone / WhatsApp"><input id="aLocation" placeholder="Location — e.g. Blantyre, Limbe">
+<div class="modal" id="m-loan"><div class="sheet"><button class="close" onclick="closeM('loan')">×</button><h2 id="loanTitle">Business Loan — Approved in 24hrs</h2><p style="color:#64748b;font-size:13px">Fill form → Goes straight to WhatsApp.</p>
+<input id="aName" placeholder="Full Name"><input id="aPhone" placeholder="Phone / WhatsApp"><input id="aLocation" placeholder="Location">
 <label>Loan Type</label><select id="aLoan" onchange="changeLoanForm(this.value)"><option>Business Loan</option><option>Personal Loan</option><option>Payday Loan</option><option>School Fees Loan</option></select>
-<input id="aAmount" placeholder="Loan Amount K500,000 - K10,000,000"><input id="aIncome" placeholder="Monthly Income / Salary">
-
-<div id="form-Business">
-<label>Your National ID Number *</label><input id="fBizID" placeholder="Your National ID Number">
-<label>Business License / Business ID *</label><input id="fBizLic" placeholder="Business License Number">
-<label>Next of Kin Name *</label><input id="fBizNokName" placeholder="Next of Kin — Full Name">
-<label>Next of Kin ID *</label><input id="fBizNokID" placeholder="Next of Kin ID Number">
-<label>Next of Kin Phone *</label><input id="fBizNokPhone" placeholder="Next of Kin Phone">
-</div>
-
-<div id="form-Payday" style="display:none">
-<label>Your National ID Number *</label><input id="fPayID" placeholder="Your National ID Number">
-<label>Proof of Work *</label><input id="fPayProof" placeholder="Proof of Work — e.g. Employment Letter">
-<label>Place of Work *</label><input id="fPayPlace" placeholder="Where do you work? e.g. Ministry, School">
-<label>Payslip / Salary *</label><input id="fPaySlip" placeholder="Monthly Salary / Payslip Amount">
-</div>
-
-<div id="form-Personal" style="display:none">
-<label>Your National ID Number *</label><input id="fPerID" placeholder="Your National ID Number">
-<label>Next of Kin Name *</label><input id="fPerNokName" placeholder="Next of Kin — Full Name">
-<label>Next of Kin ID *</label><input id="fPerNokID" placeholder="Next of Kin ID Number">
-<label>Next of Kin Phone</label><input id="fPerNokPhone" placeholder="Next of Kin Phone">
-<label>Source of Income *</label><select id="fPerIncome"><option>Salary / Employment</option><option>Business</option><option>Farming</option><option>Other</option></select>
-<label>Proof of Residence</label><input id="fPerRes" placeholder="Where do you stay?">
-</div>
-
-<div id="form-School" style="display:none">
-<label>Your National ID Number *</label><input id="fSchID" placeholder="Your National ID Number">
-<label>Student Proof *</label><input id="fSchProof" placeholder="School Name / Student ID">
-<label>Next of Kin Name *</label><input id="fSchNokName" placeholder="Next of Kin — Full Name">
-<label>Next of Kin ID *</label><input id="fSchNokID" placeholder="Next of Kin ID Number">
-</div>
-
-<button class="btn btn-green" style="width:100%;margin-top:10px" onclick="submitLoanToWhatsApp()">Submit → Send To WhatsApp 💬</button>
-<p style="font-size:12px;color:#64748b;margin-top:8px;text-align:center">Your application will open WhatsApp with all details already typed for us.</p>
-</div></div>
+<input id="aAmount" placeholder="Loan Amount K500,000 - K10,000,000"><input id="aIncome" placeholder="Monthly Income">
+<div id="form-Business"><label>National ID Number *</label><input id="fBizID" placeholder="Your National ID Number"><label>Business License *</label><input id="fBizLic" placeholder="Business License Number"><label>Next of Kin Name *</label><input id="fBizNokName" placeholder="Next of Kin — Full Name"><label>Next of Kin ID *</label><input id="fBizNokID" placeholder="Next of Kin ID Number"><input id="fBizNokPhone" placeholder="Next of Kin Phone"></div>
+<div id="form-Payday" style="display:none"><label>National ID *</label><input id="fPayID" placeholder="Your National ID Number"><label>Proof of Work *</label><input id="fPayProof" placeholder="Proof of Work"><label>Place of Work *</label><input id="fPayPlace" placeholder="Where do you work?"><label>Payslip *</label><input id="fPaySlip" placeholder="Monthly Salary"></div>
+<div id="form-Personal" style="display:none"><label>National ID *</label><input id="fPerID" placeholder="Your National ID Number"><label>Next of Kin *</label><input id="fPerNokName" placeholder="Next of Kin — Full Name"><input id="fPerNokID" placeholder="Next of Kin ID Number"><input id="fPerNokPhone" placeholder="Next of Kin Phone"><label>Source of Income *</label><select id="fPerIncome"><option>Salary / Employment</option><option>Business</option><option>Farming</option><option>Other</option></select></div>
+<div id="form-School" style="display:none"><label>National ID *</label><input id="fSchID" placeholder="Your National ID Number"><label>Student Proof *</label><input id="fSchProof" placeholder="School Name / Student ID"><label>Next of Kin *</label><input id="fSchNokName" placeholder="Next of Kin — Full Name"><input id="fSchNokID" placeholder="Next of Kin ID Number"></div>
+<button class="btn btn-green" style="width:100%;margin-top:10px" onclick="submitLoanToWhatsApp()">Submit → WhatsApp 💬</button></div></div>
 
 <div class="toast" id="toast"></div>
 <script>
@@ -252,18 +166,7 @@ let user=null, currentLoan='Business Loan';
 const WA_NUMBER='265990061603';
 function openM(id){document.getElementById('m-'+id).classList.add('show')}
 function closeM(id){document.getElementById('m-'+id).classList.remove('show')}
-function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2800)}
-function toggleChat(){let c=document.getElementById('chatBox');c.style.display=c.style.display==='block'?'none':'block'}
-function chatReply(txt){let b=document.getElementById('chatBody');b.innerHTML+='<div style="background:#dcfce7;padding:10px;border-radius:12px;margin:8px 0;margin-left:20px">'+txt+'</div>';setTimeout(()=>{b.innerHTML+='<div style="background:#f1f5f9;padding:10px;border-radius:12px;margin:8px 0">Great! '+(txt.includes('join')?'Deposit K100,000 via Mpamba to join the Circle.':'Apply now — approved in 24hrs, form goes to WhatsApp.')+' Tap WhatsApp below 💬</div>';b.scrollTop=b.scrollHeight;},600)}
-function filterLoan(type,btn){
-document.querySelectorAll('.catPill').forEach(b=>b.classList.remove('active')); btn.classList.add('active');
-document.querySelectorAll('.loan').forEach(card=>{
-if(type==='All' || card.dataset.loan===type){card.style.display='block'} else {card.style.display='none'}
-});
-if(type!=='All'){selectLoan(type, document.querySelector('[data-loan="'+type+'"]'))}
-toast(type==='All'?'Showing all loans':'Showing '+type);
-}
-function openLoanFor(t){changeLoanForm(t); document.getElementById('aLoan').value=t; openM('loan')}
+function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 function calc(){
 let a=+document.getElementById('amount').value, m=+document.getElementById('months').value;
 document.getElementById('amtL').innerText='K'+a.toLocaleString();
@@ -275,26 +178,16 @@ document.getElementById('tot').innerText='K'+Math.round(tot).toLocaleString();
 document.getElementById('int').innerText='Interest 15%: K'+Math.round(intr).toLocaleString();
 document.getElementById('aAmount').value=a;
 }
-function selectLoan(t,el){
-currentLoan=t;
-document.querySelectorAll('.loan').forEach(e=>e.classList.remove('active')); if(el) el.classList.add('active');
-changeLoanForm(t);
-document.getElementById('aLoan').value=t;
-}
-function changeLoanForm(t){
-currentLoan=t;
-document.getElementById('loanTitle').innerText='💰 '+t+' — Approved in 24hrs';
-['Business','Payday','Personal','School'].forEach(k=>{let el=document.getElementById('form-'+k); if(el) el.style.display='none'});
-let map={'Business Loan':'Business','Payday Loan':'Payday','Personal Loan':'Personal','School Fees Loan':'School'};
-let show=document.getElementById('form-'+map[t]); if(show) show.style.display='block';
-}
+function selectLoan(t,el){currentLoan=t;document.querySelectorAll('.loan').forEach(e=>e.classList.remove('active'));if(el)el.classList.add('active');changeLoanForm(t);document.getElementById('aLoan').value=t;}
+function openLoanFor(t){changeLoanForm(t);document.getElementById('aLoan').value=t;openM('loan')}
+function changeLoanForm(t){currentLoan=t;document.getElementById('loanTitle').innerText=t+' — Approved in 24hrs';['Business','Payday','Personal','School'].forEach(k=>{let el=document.getElementById('form-'+k);if(el)el.style.display='none'});let map={'Business Loan':'Business','Payday Loan':'Payday','Personal Loan':'Personal','School Fees Loan':'School'};let s=document.getElementById('form-'+map[t]);if(s)s.style.display='block';}
 function genAcc(){return 'PP-'+Math.floor(1000+Math.random()*9000)+'-'+Math.floor(1000+Math.random()*9000)}
 function signupToWhatsApp(){
 let n=document.getElementById('sName').value.trim(), p=document.getElementById('sPhone').value.trim(), id=document.getElementById('sID').value.trim(), pass=document.getElementById('sPass').value.trim();
 if(!n||!p||!id){toast('Fill Name, Phone & National ID');return;}
 let acc=genAcc(); user={name:n,phone:p,pass:pass,acc:acc}; localStorage.setItem('pp_user',JSON.stringify(user));
 closeM('signup'); updateUI();
-let msg='Hello Phusha Phanda Smart Circle Banking!%0A%0AI WANT TO JOIN THE CIRCLE%0A%0AFull Name: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(p)+'%0ANational ID: '+encodeURIComponent(id)+'%0AMy Account Number: '+encodeURIComponent(acc)+'%0A%0AI will deposit K100,000 to become a member. Please confirm Mpamba number.';
+let msg='Hello Phusha Phanda SACCO!%0A%0AI WANT TO OPEN SACCO ACCOUNT%0A%0AFull Name: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(p)+'%0ANational ID: '+encodeURIComponent(id)+'%0ASACCO Account Number: '+encodeURIComponent(acc)+'%0A%0AI will deposit K100,000 to join.';
 window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');
 toast('Welcome '+n+'! Opening WhatsApp...');
 }
@@ -306,8 +199,6 @@ if(s && s.acc===acc && s.pass===pass){user=s;closeM('login');updateUI();toast('W
 function updateUI(){
 if(!user) return;
 document.getElementById('cardName').innerText=user.name.toUpperCase();
-document.getElementById('greetName').innerText='Hello, '+user.name.split(' ')[0]+' 👋';
-document.getElementById('avatarLetter').innerText=user.name.charAt(0).toUpperCase();
 document.getElementById('cardAcc').innerText=user.acc;
 document.getElementById('cardBal').innerText='K100,000';
 document.getElementById('sBal').innerText='K100,000';
@@ -321,22 +212,22 @@ document.getElementById('affordT').innerText='K'+left.toLocaleString()+' / month
 document.getElementById('affordM').innerText= left>=100000 ? '✅ You can afford a loan' : '⚠️ Affordability low';
 document.getElementById('sAfford').innerText='K'+left.toLocaleString()+'/mo';
 }
-function paySel(n){toast(n+' selected — Payout / Repayment');}
-function getVal(id){let el=document.getElementById(id); return el?el.value.trim():''}
+function paySel(n){toast(n+' selected');}
+function getVal(id){let el=document.getElementById(id);return el?el.value.trim():''}
 function submitLoanToWhatsApp(){
 let name=getVal('aName'), phone=getVal('aPhone'), loc=getVal('aLocation'), amt=getVal('aAmount'), inc=getVal('aIncome'), type=currentLoan;
 if(!name||!phone){toast('Fill Name & Phone');return;}
 let extra='';
 if(type==='Business Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fBizID'))+'%0ABusiness License: '+encodeURIComponent(getVal('fBizLic'))+'%0ANext of Kin: '+encodeURIComponent(getVal('fBizNokName'))+'%0ANext of Kin ID: '+encodeURIComponent(getVal('fBizNokID'))+'%0ANext of Kin Phone: '+encodeURIComponent(getVal('fBizNokPhone'))}
-if(type==='Payday Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fPayID'))+'%0AProof of Work: '+encodeURIComponent(getVal('fPayProof'))+'%0APlace of Work: '+encodeURIComponent(getVal('fPayPlace'))+'%0APayslip / Salary: '+encodeURIComponent(getVal('fPaySlip'))}
-if(type==='Personal Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fPerID'))+'%0ANext of Kin: '+encodeURIComponent(getVal('fPerNokName'))+'%0ANext of Kin ID: '+encodeURIComponent(getVal('fPerNokID'))+'%0ANext of Kin Phone: '+encodeURIComponent(getVal('fPerNokPhone'))+'%0ASource of Income: '+encodeURIComponent(getVal('fPerIncome'))+'%0AProof of Residence: '+encodeURIComponent(getVal('fPerRes'))}
+if(type==='Payday Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fPayID'))+'%0AProof of Work: '+encodeURIComponent(getVal('fPayProof'))+'%0APlace of Work: '+encodeURIComponent(getVal('fPayPlace'))+'%0APayslip: '+encodeURIComponent(getVal('fPaySlip'))}
+if(type==='Personal Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fPerID'))+'%0ANext of Kin: '+encodeURIComponent(getVal('fPerNokName'))+'%0ANext of Kin ID: '+encodeURIComponent(getVal('fPerNokID'))+'%0ANext of Kin Phone: '+encodeURIComponent(getVal('fPerNokPhone'))+'%0ASource of Income: '+encodeURIComponent(getVal('fPerIncome'))}
 if(type==='School Fees Loan'){extra='%0ANational ID: '+encodeURIComponent(getVal('fSchID'))+'%0AStudent Proof: '+encodeURIComponent(getVal('fSchProof'))+'%0ANext of Kin: '+encodeURIComponent(getVal('fSchNokName'))+'%0ANext of Kin ID: '+encodeURIComponent(getVal('fSchNokID'))}
-let msg='Hello Phusha Phanda Smart Circle Banking!%0A%0A*NEW LOAN APPLICATION*%0A%0ALoan Type: '+encodeURIComponent(type)+'%0AFull Name: '+encodeURIComponent(name)+'%0APhone: '+encodeURIComponent(phone)+'%0ALocation: '+encodeURIComponent(loc)+'%0ALoan Amount: '+encodeURIComponent(amt)+'%0AMonthly Income: '+encodeURIComponent(inc)+extra+'%0A%0APlease approve within 24 Hours. Thank you!';
+let msg='Hello Phusha Phanda SACCO!%0A%0A*NEW LOAN APPLICATION*%0A%0ALoan Type: '+encodeURIComponent(type)+'%0AFull Name: '+encodeURIComponent(name)+'%0APhone: '+encodeURIComponent(phone)+'%0ALocation: '+encodeURIComponent(loc)+'%0ALoan Amount: '+encodeURIComponent(amt)+'%0AMonthly Income: '+encodeURIComponent(inc)+extra+'%0A%0APlease approve within 24 Hours.';
 closeM('loan');
 window.open('https://wa.me/'+WA_NUMBER+'?text='+msg,'_blank');
-toast('Opening WhatsApp with your application...');
+toast('Opening WhatsApp...');
 }
-function openWA(){window.open('https://wa.me/'+WA_NUMBER+'?text=Hello%20Phusha%20Phanda%20Smart%20Circle%20Banking%2C%20I%20want%20to%20join%20with%20K100000%20or%20apply%20for%20a%20loan','_blank')}
+function openWA(){window.open('https://wa.me/'+WA_NUMBER+'?text=Hello%20Phusha%20Phanda%20SACCO%2C%20I%20want%20to%20open%20SACCO%20Account%20or%20apply%20for%20a%20loan','_blank')}
 calc(); afford();
 </script>
 </body>
