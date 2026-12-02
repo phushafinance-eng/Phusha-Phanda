@@ -292,10 +292,15 @@ document.getElementById('totalShow').innerText='MK '+Math.round(total).toLocaleS
 document.getElementById('monthlyShow').innerText='MK '+monthly.toLocaleString()+' / month';
 }
 function sendWA(){
-var n=document.getElementById('fName').value;var p=document.getElementById('fPhone').value;var b=document.getElementById('fBiz').value;var l=document.getElementById('fLoan').value;var a=document.getElementById('fAmt').value;
-if(!n||!p){alert('Please fill Name and Phone');return;}
-var msg='Hi Phusha-Phanda SACCO! I want to join.%0AName: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(p)+'%0ABusiness: '+encodeURIComponent(b)+'%0ALoan: '+encodeURIComponent(l)+'%0AAmount: MK '+encodeURIComponent(a);
+var n=document.getElementById('fName').value;var p=document.getElementById('fPhone').value;var b=document.getElementById('fBiz').value;var l=document.getElementById('fLoan').value;var a=document.getElementById('fAmt').value;var loc=document.getElementById('fLoc').value;var id=document.getElementById('fID').value;var reg=document.getElementById('fReg')?document.getElementById('fReg').value:'';var work=document.getElementById('fWork')?document.getElementById('fWork').value:'';
+if(!n||!p||!loc||!id){alert('Please fill Name, Phone, Location and National ID - they are a MUST');return;}
+var msg='Hi Phusha-Phanda SACCO! I want to join.%0AName: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(p)+'%0ALocation: '+encodeURIComponent(loc)+'%0ANational ID: '+encodeURIComponent(id)+'%0ABusiness: '+encodeURIComponent(b)+'%0ALoan: '+encodeURIComponent(l)+'%0AAmount: MK '+encodeURIComponent(a)+'%0ABusiness Reg: '+encodeURIComponent(reg)+'%0AWorkplace: '+encodeURIComponent(work);
 window.open('https://wa.me/265990061603?text='+msg,'_blank');
+}
+function toggleDocs(){
+var v=document.getElementById('fLoan').value;
+document.getElementById('docBiz').style.display=(v==='Business Loan')?'block':'none';
+document.getElementById('docPay').style.display=(v==='Payday Loan - Civil Servant')?'block':'none';
 }
 function getMember(){try{return JSON.parse(localStorage.getItem('pp_member')||'null')}catch(e){return null}}
 function showMember(){
