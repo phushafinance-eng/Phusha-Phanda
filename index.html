@@ -1,67 +1,66 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phusha Phanda SACCO</title>
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phusha Phanda SACCO - Save. Borrow. Grow. Together.</title>
 <style>
-body{font-family:Arial;margin:0;background:#f2f2f2}
-header{background:#0b6e4f;color:#fff;padding:15px;text-align:center}
-nav{display:flex;gap:6px;justify-content:center;padding:10px;background:#fff;flex-wrap:wrap}
-button{padding:9px 13px;border:0;border-radius:20px;background:#0b6e4f;color:#fff;font-weight:bold}
-.card{background:#fff;margin:12px;padding:16px;border-radius:12px}
-input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-.hidden{display:none}
-.btn-green{background:#0b6e4f;color:#fff;width:100%;padding:12px;border:0;border-radius:8px;font-weight:bold}
-.box{background:#e8f5e9;padding:12px;border-radius:10px;margin:8px 0}
-.loan-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.loan-grid div{background:#e8f5e9;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
-label{font-weight:bold;font-size:13px}
-.note{background:#fff3cd;padding:10px;border-radius:8px;font-size:13px}
-</style>
-</head>
-<body>
-<header><h2>Phusha Phanda SACCO</h2><p>Save. Borrow. Grow. Together.</p></header>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f0f7f0;color:#222}
+header{background:#0b6e2f;color:#fff;padding:18px 14px;text-align:center}
+.logo{width:78px;height:78px;background:#fff;color:#0b6e2f;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;margin:0 auto 8px;border:4px solid #ffcc00;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+header h1{margin:4px 0;font-size:26px}header p{margin:2px 0;font-size:14px}
+nav{background:#084d21;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;z-index:10}
+nav button{background:#fff;color:#0b6e2f;border:0;padding:9px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.hero{background:#fff;margin:12px;border-radius:14px;padding:18px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.circle{width:200px;height:200px;border-radius:50%;background:#0b6e2f;color:#fff;margin:12px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid #ffcc00}
+.circle b{font-size:22px}.circle span{font-size:14px;margin:2px 0}
+.card{background:#fff;margin:12px;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{width:100%;padding:13px;background:#0b6e2f;color:#fff;border:0;border-radius:8px;font-size:16px;font-weight:700;margin:7px 0;cursor:pointer}
+.btn-green{background:#0b6e2f}.btn-yellow{background:#ffcc00;color:#111}
+.box{background:#eef7ef;padding:12px;border-radius:10px;margin:8px 0}
+.note{background:#fff8d6;padding:10px;border-radius:8px;font-size:13px;margin:8px 0}
+.hidden{display:none!important}.bank{border-left:5px solid #0b6e2f;background:#f7f7f7;padding:10px;margin:8px 0;border-radius:8px}
+.loan{border:1px solid #ddd;border-radius:10px;padding:12px;margin:8px 0}
+</style></head><body>
+<header><div class="logo">PP</div><h1>PHUSHA PHANDA SACCO</h1><p>Save. Borrow. Grow. Together.</p><p>Blantyre, Malawi | 0990 061 000</p></header>
 <nav>
 <button onclick="show('home')">Home</button>
-<button onclick="show('apply')">Apply</button>
+<button onclick="show('apply')">Apply for Loan</button>
 <button onclick="show('signup')">Sign Up</button>
 <button onclick="show('login')">Login</button>
 <button onclick="show('dash')">Dashboard</button>
 </nav>
-<div id="home">
-<div class="card"><h3>Welcome to Phusha Phanda</h3><p>Loans K50,000 to K2,000,000. Quick approval via WhatsApp.</p>
-<button onclick="show('signup')">Join SACCO</button> <button onclick="show('apply')">Apply for Loan</button></div>
-<div class="card"><h3>Our Loans</h3><div class="loan-grid">
-<div onclick="pickLoan('SME Loan')">SME Loan</div>
-<div onclick="pickLoan('Civil Servant Loan')">Civil Servant</div>
-<div onclick="pickLoan('Youth Loan')">Youth Loan</div>
-<div onclick="pickLoan('Business Loan')">Business Loan</div>
-<div onclick="pickLoan('School Fees Loan')">School Fees</div>
-<div onclick="pickLoan('Personal Loan')">Personal Loan</div>
-</div></div>
-<div class="card"><h3>Loan Calculator</h3>
-<input id="amt" type="number" placeholder="Loan Amount e.g 500000" oninput="calc()">
+<div id="home"><div class="hero">
+<h2>Welcome to Phusha Phanda SACCO</h2>
+<div class="circle"><b>APPLY FOR LOAN</b><span>Approval in 24 Hours</span><span>Interest: 15% Only</span><span>K500,000 - K10,000,000</span></div>
+<p><b>Loans from K500,000 to K10,000,000</b><br>All Loans at 15% Interest Only<br>Approval in 24 Hours</p>
+<button class="btn-yellow" onclick="show('apply')">APPLY FOR LOAN NOW</button>
+<button onclick="show('signup')">BECOME A MEMBER - SIGN UP</button>
+</div>
+<div class="card"><h3>Loan Calculator - 15% Interest</h3>
+<input id="amt" type="number" placeholder="Enter Amount e.g 1000000" oninput="calc()">
 <select id="months" onchange="calc()"><option value="6">6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select>
-<p>Monthly Repayment: <b id="out">K 0</b></p></div>
+<div class="box">Monthly Payment: <b id="out">K 0</b><br><small>Total to repay = Amount + 15%</small></div></div>
+<div class="card"><h3>Our Loans - All at 15%</h3>
+<div class="loan"><b>SME Loan</b><br>K500,000 - K10,000,000 | 15% | 24hr Approval<br><button onclick="pickLoan('SME Loan')">Apply</button></div>
+<div class="loan"><b>Civil Servant Loan</b><br>K500,000 - K10,000,000 | 15% | 24hr Approval<br><button onclick="pickLoan('Civil Servant Loan')">Apply</button></div>
+<div class="loan"><b>Youth Loan</b><br>K500,000 - K10,000,000 | 15% | 24hr Approval<br><button onclick="pickLoan('Youth Loan')">Apply</button></div>
+<div class="loan"><b>Business Loan</b><br>K500,000 - K10,000,000 | 15% | 24hr Approval<br><button onclick="pickLoan('Business Loan')">Apply</button></div>
+<div class="loan"><b>School Fees Loan</b><br>K500,000 - K10,000,000 | 15% | 24hr Approval<br><button onclick="pickLoan('School Fees Loan')">Apply</button></div>
+<div class="loan"><b>Personal Loan</b><br>K500,000 - K10,000,000 | 15% | 24hr Approval<br><button onclick="pickLoan('Personal Loan')">Apply</button></div>
+</div>
+<div class="card"><h3>Our Bank Accounts - For Savings & Repayments</h3>
+<div class="bank"><b>National Bank</b><br>Account Name: Phusha Phanda SACCO<br>Account No: Ask on WhatsApp 0990061000</div>
+<div class="bank"><b>NBS Bank</b><br>Account Name: Phusha Phanda SACCO<br>Account No: Ask on WhatsApp 0990061000</div>
+<div class="bank"><b>Standard Bank</b><br>Account Name: Phusha Phanda SACCO<br>Account No: Ask on WhatsApp 0990061000</div>
+<div class="bank"><b>EcoBank</b><br>Account Name: Phusha Phanda SACCO<br>Account No: Ask on WhatsApp 0990061000</div>
+<p>After depositing, send proof on WhatsApp 0990061000</p>
+<button onclick="saveMoney()">Send Proof via WhatsApp</button></div>
+<div class="card"><h3>Why Join Us?</h3><div class="box">✅ Quick Approval via Your Phone</div><div class="box">✅ Approval in 24 Hours</div><div class="box">✅ Only 15% Interest for All Loans</div><div class="box">✅ Save. Borrow. Grow. Together.</div></div>
 </div><div id="apply" class="hidden"><div class="card"><h3>Loan Application Form</h3>
+<p><b>Loans: K500,000 - K10,000,000 | Interest: 15% | Approval: 24 Hours</b></p>
 <input id="a-name" placeholder="Full Name">
 <input id="a-phone" placeholder="Phone e.g 0999000000">
 <input id="a-nid" placeholder="National ID Number * Required">
 <select id="a-type" onchange="checkBusiness()"><option>SME Loan</option><option>Civil Servant Loan</option><option>Youth Loan</option><option>Business Loan</option><option>School Fees Loan</option><option>Personal Loan</option></select>
-<input id="a-amount" type="number" placeholder="Amount Needed">
-<input id="a-income" type="number" placeholder="Monthly Income">
-<label>Upload National ID Photo * Required</label>
-<input id="a-idphoto" type="file" accept="image/*">
-<div id="biz-box" class="hidden">
-<label>Upload Business License * Required for Business / SME Loan</label>
-<input id="a-bizphoto" type="file" accept="image/*">
-</
-<div id="apply" class="hidden"><div class="card"><h3>Loan Application Form</h3>
-<input id="a-name" placeholder="Full Name">
-<input id="a-phone" placeholder="Phone e.g 0999000000">
-<input id="a-nid" placeholder="National ID Number * Required">
-<select id="a-type" onchange="checkBusiness()"><option>SME Loan</option><option>Civil Servant Loan</option><option>Youth Loan</option><option>Business Loan</option><option>School Fees Loan</option><option>Personal Loan</option></select>
-<input id="a-amount" type="number" placeholder="Amount Needed">
+<input id="a-amount" type="number" placeholder="Amount Needed (500000 - 10000000)">
 <input id="a-income" type="number" placeholder="Monthly Income">
 <label>Upload National ID Photo * Required</label>
 <input id="a-idphoto" type="file" accept="image/*">
@@ -71,7 +70,7 @@ label{font-weight:bold;font-size:13px}
 </div>
 <div class="note">After tapping below, WhatsApp will open. Please ATTACH your ID photo (+ Business License if Business Loan) in the WhatsApp chat and send.</div>
 <button class="btn-green" onclick="applyWA()">Send Application via WhatsApp</button><p id="a-msg" style="text-align:center"></p></div></div>
-<div id="signup" class="hidden"><div class="card"><h3>Member Sign Up</h3>
+<div id="signup" class="hidden"><div class="card"><h3>Member Sign Up - Join Phusha Phanda</h3>
 <input id="s-name" placeholder="Full Name">
 <input id="s-phone" placeholder="Phone Number">
 <input id="s-pass" type="password" placeholder="Create Password">
@@ -79,11 +78,12 @@ label{font-weight:bold;font-size:13px}
 <label>Upload National ID Photo</label>
 <input id="s-idphoto" type="file" accept="image/*">
 <button class="btn-green" onclick="signup()">Create Account</button><p id="s-msg"></p>
-<p style="text-align:center">Already a member? <a href="#" onclick="show('login')">Login</a></p></div></div>
+<p style="text-align:center">Already a member? <a href="#" onclick="show('login');return false;">Login Here</a></p></div></div>
 <div id="login" class="hidden"><div class="card"><h3>Member Login</h3>
 <input id="l-phone" placeholder="Phone Number">
 <input id="l-pass" type="password" placeholder="Password">
-<button class="btn-green" onclick="login()">Login</button><p id="l-msg"></p></div></div>
+<button class="btn-green" onclick="login()">Login</button><p id="l-msg"></p>
+<p style="text-align:center">No account? <a href="#" onclick="show('signup');return false;">Sign Up Here</a></p></div></div>
 <div id="dash" class="hidden"><div class="card"><h3 id="d-welcome">Member Dashboard</h3>
 <div class="box"><b>Total Savings:</b> <span id="d-savings">K 0</span></div>
 <div class="box"><b>Loan Balance:</b> <span id="d-loan">K 0</span><br><small>Next Payment: <span id="d-next">-</span></small></div>
@@ -94,76 +94,7 @@ label{font-weight:bold;font-size:13px}
 <button onclick="logout()">Logout</button>
 </div></div>
 <script>
-const WA='265990061000';
+const WA='265990061603';
 function show(id){
-['home','apply','signup','login','dash'].forEach(function(x){document.getElementById(x).classList.add('hidden');});
-document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);
-}
-function calc(){
-let a=parseFloat(document.getElementById('amt').value)||0;
-let m=parseInt(document.getElementById('months').value)||6;
-let total=a*1.10;let monthly=Math.round(total/m);
-document.getElementById('out').innerText='K '+monthly.toLocaleString();
-}
-function pickLoan(t){document.getElementById('a-type').value=t;checkBusiness();show('apply');}
-function checkBusiness(){
-let t=document.getElementById('a-type').value;
-let need=(t==='Business Loan'||t==='SME Loan');
-document.getElementById('biz-box').classList.toggle('hidden',!need);
-}
-function applyWA(){
-let n=document.getElementById('a-name').value;
-let p=document.getElementById('a-phone').value;
-let id=document.getElementById('a-nid').value;
-let t=document.getElementById('a-type').value;
-let a=document.getElementById('a-amount').value;
-let inc=document.getElementById('a-income').value;
-let idFile=document.getElementById('a-idphoto').files.length;
-let bizFile=document.getElementById('a-bizphoto').files.length;
-if(!n||!p||!a||!id){alert('Please fill Name, Phone, National ID and Amount');return;}
-if(!idFile){alert('Please upload your National ID photo');return;}
-if((t==='Business Loan'||t==='SME Loan')&&!bizFile){alert('Business / SME Loan requires Business License upload. Please upload it.');return;}
-document.getElementById('a-msg').innerText='Opening WhatsApp... Remember to attach ID photo in WhatsApp!';
-let msg='NEW LOAN APPLICATION - Phusha Phanda SACCO\nName: '+n+'\nPhone: '+p+'\nNational ID No: '+id+'\nLoan Type: '+t+'\nAmount: K'+a+'\nIncome: K'+inc+'\nID Photo: I have selected it, I will attach it here now.\n'+((t==='Business Loan'||t==='SME Loan')?'Business License: I will attach it here now.':'');
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
-localStorage.setItem('pp_user',JSON.stringify({name:n,phone:p,nid:id,savings:50000,loan:parseInt(a)||0}));
-}
-function signup(){
-let n=document.getElementById('s-name').value;
-let p=document.getElementById('s-phone').value;
-let pw=document.getElementById('s-pass').value;
-let nid=document.getElementById('s-id').value;
-if(!n||!p||!pw||!nid){alert('Fill Name, Phone, Password and National ID Number');return;}
-localStorage.setItem('pp_member_'+p,JSON.stringify({name:n,phone:p,pass:pw,nid:nid,savings:20000,loan:0}));
-localStorage.setItem('pp_current',p);
-document.getElementById('s-msg').innerText='Account created! Now login.';
-let msg='NEW MEMBER SIGNUP - Phusha Phanda SACCO\nName: '+n+'\nPhone: '+p+'\nNational ID No: '+nid+'\nID Photo: I will attach it here.';
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
-show('login');
-}
-function login(){
-let p=document.getElementById('l-phone').value;
-let pw=document.getElementById('l-pass').value;
-let u=JSON.parse(localStorage.getItem('pp_member_'+p)||'null');
-if(!u||u.pass!==pw){document.getElementById('l-msg').innerText='Wrong phone or password. Please Sign Up first.';return;}
-localStorage.setItem('pp_current',p);loadDash();show('dash');
-}
-function loadDash(){
-let p=localStorage.getItem('pp_current');
-let u=JSON.parse(localStorage.getItem('pp_member_'+p)||localStorage.getItem('pp_user')||'null');
-if(!u){show('login');return;}
-document.getElementById('d-welcome').innerText='Welcome, '+(u.name||'Member');
-document.getElementById('d-savings').innerText='K '+(u.savings||0).toLocaleString();
-document.getElementById('d-loan').innerText='K '+(u.loan||0).toLocaleString();
-document.getElementById('d-id').innerText=u.nid||'-';
-document.getElementById('d-next').innerText=u.loan?'K '+Math.round(u.loan*1.10/6).toLocaleString(): 'No loan';
-}
-function saveMoney(){
-let msg='Hello Phusha Phanda SACCO, I want to add savings to my account.';
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
-}
-function logout(){localStorage.removeItem('pp_current');show('home');}
-checkBusiness();
-</script>
-</body>
-  </html>
+['home','apply','signup','login','dash'].forEach(function(x){var e=document.getElementById(x);if(e)e.classList.add('hidden');});
+var t
