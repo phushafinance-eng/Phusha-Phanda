@@ -1,81 +1,79 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phusha Phanda SACCO - Malawi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phusha Phanda SACCO</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#EEF5EE}
-header{background:#0B3D2E;color:#fff;padding:18px;text-align:center;border-radius:0 0 30px 30px}
-header b{font-size:20px}header b span{color:#FFC107}
-.logo{width:70px;height:70px;background:#FFC107;color:#0B3D2E;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;margin:0 auto 8px}
-.btn{background:#FFC107;border:none;padding:15px;border-radius:50px;font-weight:bold;width:100%;font-size:16px}
-.btn-green{background:#25D366;color:#fff;border:none;padding:15px;border-radius:50px;font-weight:bold;width:100%;font-size:17px}
-.card{background:#fff;margin:14px;border-radius:30px;padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.07)}
-input,select{width:100%;padding:14px;margin:7px 0;border:1px solid #ddd;border-radius:50px;font-size:16px;background:#F8F8F8}
-h2{color:#0B3D2E;margin:0 0 10px}.pill{background:#E8F5EE;padding:8px 14px;border-radius:50px;display:inline-block;margin:3px;font-size:13px;font-weight:bold}
-.nav{display:flex;gap:8px;padding:12px}.nav button{flex:1;padding:13px;border:none;border-radius:50px;font-weight:bold;background:#ddd}
-.nav button.active{background:#0B3D2E;color:#fff}
-.box{background:#0B3D2E;color:#fff;padding:18px;border-radius:30px;text-align:center}.box h1{color:#FFC107;margin:5px 0;font-size:32px}
-.hidden{display:none}table{width:100%;font-size:14px;border-collapse:collapse}td,th{border:1px solid #eee;padding:8px}
-.circle-btn{width:65px;height:65px;border-radius:50%;border:none;font-size:22px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.1)}
+body{font-family:Arial;margin:0;background:#f2f2f2}
+header{background:#0b6e4f;color:#fff;padding:15px;text-align:center}
+nav{display:flex;gap:8px;justify-content:center;padding:10px;background:#fff;flex-wrap:wrap}
+button{padding:10px 16px;border:0;border-radius:20px;background:#0b6e4f;color:#fff;font-weight:bold}
+.card{background:#fff;margin:12px;padding:16px;border-radius:12px}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.hidden{display:none}
+.btn-green{background:#0b6e4f;color:#fff;width:100%;padding:12px;border:0;border-radius:8px;font-weight:bold}
 </style>
 </head>
 <body>
-<header><div class="logo">PP</div><b>PHUSHA PHANDA <span>SACCO</span></b><br><small>🇲🇼 Lilongwe, Malawi • K500,000 - K10 Million</small></header>
-<div class="nav">
-<button onclick="show('home')" id="b-home" class="active">🏠 Home</button>
-<button onclick="show('apply')" id="b-apply">📝 Apply</button>
-<button onclick="show('login')" id="b-login">👤 Login</button>
-<button onclick="show('admin')" id="b-admin">🔒 Admin</button>
-</div>
+<header><h2>Phusha Phanda SACCO</h2><p>Save. Borrow. Grow. Together.</p></header>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('apply')">Apply</button>
+<button onclick="show('login')">Login</button>
+<button onclick="show('admin')">Admin</button>
+</nav>
 <div id="home">
-<div class="card" style="text-align:center">
-<div style="display:flex;justify-content:center;gap:12px;margin-bottom:12px">
-<button class="circle-btn">💼</button><button class="circle-btn">👩🏾‍🏫</button><button class="circle-btn">🧑🏾‍🎓</button><button class="circle-btn">🚜</button>
-</div>
-<h2>Join Today. Get a Loan. Grow.</h2>
-<p>Borrow <b>K500,000 to K10 Million</b> • Fast Approval • Low Interest</p>
-<button class="btn" onclick="show('apply')">👉 APPLY NOW - Goes to WhatsApp</button>
-</div>
-<div class="card"><h2>Our Loans</h2><span class="pill">SME Business Loan</span><span class="pill">Civil Servant Loan</span><span class="pill">Youth Loan</span><span class="pill">Agriculture Loan</span></div>
-<div class="card"><h2>🧮 Loan Calculator - Kwacha</h2>
-<label>Amount (K)</label><input type="number" id="amt" value="2000000" oninput="calc()">
-<label>Months</label><select id="m" onchange="calc()"><option>6</option><option selected>12</option><option>18</option><option>24</option></select>
-<label>Interest / month %</label><input type="number" id="r" value="3" oninput="calc()">
-<div class="box"><p>Monthly Payment</p><h1 id="res">K 0</h1><p id="tot"></p></div>
-<button class="btn-green" style="margin-top:12px" onclick="show('apply')">Apply for This Amount → WhatsApp</button>
-</div>
+<div class="card"><h3>Welcome</h3><p>Loans from K50,000 to K2,000,000. Quick approval via WhatsApp.</p><button onclick="show('apply')">Apply Now</button></div>
+<div class="card"><h3>Loan Calculator</h3>
+<input id="amt" type="number" placeholder="Loan Amount e.g 500000" oninput="calc()">
+<p>Monthly Repayment: <b id="out">K 0</b></p></div>
 </div>
 <div id="apply" class="hidden">
-<div class="card"><h2>📝 Join & Apply - Straight to WhatsApp</h2>
-<p style="font-size:14px;color:#666">Fill this form, click button, it will open WhatsApp with your details ready to send.</p>
-<input id="j-name" placeholder="Full Name - e.g Mary Phiri"><input id="j-phone" placeholder="Your Phone - e.g 099...">
-<select id="j-type"><option>SME Business Loan</option><option>Civil Servant Loan</option><option>Youth Loan</option><option>Agriculture Loan</option></select>
-<input id="j-amt" type="number" placeholder="Amount Needed K - e.g 2000000"><input id="j-job" placeholder="Business / Job - e.g Salon in Blantyre">
-<input id="j-income" type="number" placeholder="Monthly Income K">
-<button class="btn-green" onclick="joinWhatsApp()">💬 SEND APPLICATION TO WHATSAPP</button>
-<p id="j-msg" style="text-align:center;font-weight:bold"></p>
-<p style="text-align:center;font-size:13px">Or Call: 0990061603<br>It goes directly to Phusha Phanda SACCO WhatsApp</p>
-</div>
+<div class="card"><h3>Join / Apply</h3>
+<input id="j-name" placeholder="Full Name">
+<input id="j-phone" placeholder="Phone e.g 0999000000">
+<select id="j-type"><option>Personal Loan</option><option>Business Loan</option><option>School Fees Loan</option></select>
+<input id="j-amount" type="number" placeholder="Amount Needed">
+<button class="btn-green" onclick="joinWhatsApp()">Apply via WhatsApp</button>
+<p id="j-msg" style="text-align:center"></p></div>
 </div>
 <div id="login" class="hidden">
-<div class="card" id="login-form"><h2>👤 Member Login</h2><input id="l-name" placeholder="Your Name"><input id="l-phone" placeholder="Phone Number"><button class="btn" onclick="login()">Login / Create Account</button></div>
-<div class="card hidden" id="dash"><h2>Welcome, <span id="d-name"></span> 👋</h2><div class="box"><p>Your Savings</p><h1 id="d-save">K 0</h1><p>Loan Balance: <b id="d-loan">K 0</b></p><p>Status: <b id="d-status">Pending</b></p></div><p>Loan: <b id="d-type"></b><br>Phone: <b id="d-phone"></b></p><button class="btn-green" onclick="whatsapp()">Chat SACCO on WhatsApp 💬</button></div>
+<div class="card"><h3>Member Login</h3>
+<input id="l-phone" placeholder="Phone Number">
+<input id="l-pass" type="password" placeholder="Password">
+<button class="btn-green" onclick="login()">Login</button>
+<p id="l-msg"></p></div>
 </div>
 <div id="admin" class="hidden">
-<div class="card"><h2>🔒 Admin - Approve Loans</h2><input type="password" id="a-pass" placeholder="Password: phanda2026"><button class="btn" onclick="adminLogin()">Login as Admin</button><div id="a-panel" class="hidden"><table><thead><tr><th>Name</th><th>Phone</th><th>Loan</th><th>Amount</th><th>Status</th></tr></thead><tbody id="a-list"></tbody></table></div></div>
+<div class="card"><h3>Admin - Applications</h3><p>No applications yet on this device.</p></div>
 </div>
-<div class="card" style="text-align:center;font-size:14px">📞 0990061603 | ✉️ info@ppsacco.com | 🌐 www.ppsacco.com<br>Phusha Phanda SACCO - Lilongwe, Malawi</div>
 <script>
-let users=JSON.parse(localStorage.getItem('pp_users')||'[]');
-function show(id){['home','apply','login','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');['home','apply','login','admin'].forEach(x=>document.getElementById('b-'+x).classList.remove('active'));document.getElementById('b-'+id).classList.add('active');}
-function calc(){let a=parseFloat(document.getElementById('amt').value)||0;let m=parseFloat(document.getElementById('m').value)||12;let r=parseFloat(document.getElementById('r').value)||0;let total=a+(a*r/100*m);document.getElementById('res').innerText='K '+Math.round(total/m).toLocaleString();document.getElementById('tot').innerText='Total: K '+Math.round(total).toLocaleString()+' in '+m+' months';}calc();
-function joinWhatsApp(){
-let n=document.getElementById('j-name').value,p=document.getElementById('j-phone').value,t=document.getElementById('j-type').value,a=document.getElementById('j-amt').value,j=document.getElementById('j-job').value,inc=document.getElementById('j-income').value;
-if(!n||!p||!a){alert('Please fill Name, Phone and Amount');return;}
-let u={name:n,phone:p,type:t,amount:a,savings:50000,loan:a,status:'Pending'};users=users.filter(x=>x.phone!==p);users.push(u);localStorage.setItem('pp_users',JSON.stringify(users));
-document.getElementById('j-msg').innerText='✅ Opening WhatsApp... Your application is ready to send!';
-let msg=`Hello Phusha Phanda SACCO, I want to Join & Apply%0A%0A*Name:* ${n}%0A*Phone:* ${p}%0A*Loan Type:* ${t}%0A*Amount Needed:* K${a}%0A*Monthly Income:* K${inc}%0A*Business/Job:* ${j}%0A%0APlease help me join SACCO.`;
-window.open('https://wa.me/265990061603?text='+msg,'_blank');
+function show(id){
+['home','apply','login','admin'].forEach(function(x){document.getElementById(x).classList.add('hidden');});
+document.getElementById(id).classList.remove('hidden');
+window.scrollTo(0,0);
 }
-function login(){let n=document.getElementById('l-name').value,p=document.getElementById('l-phone').value;let u=users.find(x=>x.phone===p);if(!u){u={name:n||'Member',phone:p,type:'SME Business Loan',amount:0,savings:50000,loan:0,status:'New Member'};users.push(u);localStorage.setItem('pp_users',JSON.stringify(users));}document.getElementById('login-form').classList.add('hidden');document.getElementById('dash').classList.remove('hidden');document.getElementById('d-name').innerText=u
+function calc(){
+let a=parseFloat(document.getElementById('amt').value)||0;
+let total=a*1.10;
+let monthly=Math.round(total/6);
+document.getElementById('out').innerText='K '+monthly.toLocaleString();
+}
+function joinWhatsApp(){
+let n=document.getElementById('j-name').value;
+let p=document.getElementById('j-phone').value;
+let t=document.getElementById('j-type').value;
+let a=document.getElementById('j-amount').value;
+if(!n||!p||!a){alert('Please fill Name, Phone and Amount');return;}
+document.getElementById('j-msg').innerText='Opening WhatsApp...';
+let msg='Hello Phusha Phanda SACCO, I want to apply. Name: '+n+', Phone: '+p+', Type: '+t+', Amount: K'+a;
+window.open('https://wa.me/265990061000?text='+encodeURIComponent(msg));
+}
+function login(){
+let p=document.getElementById('l-phone').value;
+if(!p){alert('Enter phone number');return;}
+document.getElementById('l-msg').innerText='Welcome! Login demo - please apply via WhatsApp to activate account.';
+}
+</script>
+</body>
+</html>
