@@ -8,7 +8,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial}
 body{background:#f7f8fa;color:#111;padding-bottom:96px}
 header{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-.logo{font-weight:900;font-size:19px;line-height:1}.logo span{color:#0a7a42}.logo small{font-size:9px;letter-spacing:1px;color:#64748b}
+.logo{font-weight:900;font-size:19px;line-height:1.1}.logo span{color:#0a7a42}.logo small{display:block;font-size:9px;letter-spacing:2px;color:#64748b;margin-top:2px}
 .btn{border:none;cursor:pointer;padding:14px 20px;border-radius:999px;font-weight:800;font-size:15px}
 .btn-dark{background:#111;color:#fff}.btn-green{background:#0a7a42;color:#fff;box-shadow:0 8px 20px rgba(10,122,66,.3)}.btn-wa{background:#25D366;color:#fff}.btn-white{background:#fff;color:#111}
 .btn:active{transform:scale(.97)}
@@ -42,7 +42,7 @@ input[type=range]{padding:0;accent-color:#0a7a42}
 .sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px;max-height:92vh;overflow:auto}
 .close{float:right;font-size:26px;border:none;background:none;cursor:pointer}
 .pill{display:inline-block;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
-.green{background:#dcfce7;color:#166534}.lightgreen{background:#f0fdf4;color:#166534}
+.green{background:#dcfce7;color:#166534}
 label{font-weight:700;font-size:13px;color:#334155}
 .float-wa{position:fixed;right:16px;bottom:90px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;font-size:26px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 20px rgba(0,0,0,.25)}
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:200;display:none;font-weight:700}
@@ -58,26 +58,22 @@ label{font-weight:700;font-size:13px;color:#334155}
 .result{display:none;border-radius:18px;padding:18px;margin-top:14px}
 .result.yes{background:#dcfce7;border:2px solid #22c55e}
 .result.no{background:#fee2e2;border:2px solid #ef4444}
-.mw-badge{display:inline-flex;align-items:center;gap:6px;background:#111;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800}
-.mw-badge i{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block}
 @media(max-width:700px){.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:28px}}
 </style>
 </head>
 <body>
 
-<div class="ticker"><span>PHUSHA PHANDA SACCO • MALAWIAN VERIFIED SACCO ✓ &nbsp; • &nbsp; INSTANT LOAN &nbsp; • &nbsp; BORROWING REINVENTED &nbsp; • &nbsp; AVAILABLE IMMEDIATELY WHEN YOU JOIN &nbsp; • &nbsp; NO FEES • NO HIDDEN COSTS &nbsp; • &nbsp; APPROVED WITHIN 24 HOURS &nbsp; • &nbsp;</span></div>
+<div class="ticker"><span>PHUSHA PHANDA SACCO • VERIFIED ✓ &nbsp; • &nbsp; INSTANT LOAN &nbsp; • &nbsp; BORROWING REINVENTED &nbsp; • &nbsp; AVAILABLE IMMEDIATELY WHEN YOU JOIN &nbsp; • &nbsp; NO FEES • NO HIDDEN COSTS &nbsp; • &nbsp; APPROVED WITHIN 24 HOURS &nbsp; • &nbsp;</span></div>
 
 <header>
-<div class="logo">PHUSHA <span>PHANDA</span><small>MALAWIAN VERIFIED SACCO ✓</small></div>
+<div class="logo">PHUSHA <span>PHANDA</span><small>VERIFIED SACCO ✓</small></div>
 <div style="display:flex;gap:8px"><button class="btn btn-dark" onclick="openM('login')">Log In</button><button class="btn btn-green" onclick="openM('signup')">Join + Apply</button></div>
 </header>
 
 <div class="wrap">
 
-<!-- TRANSAVE STYLE HERO -->
 <div class="hero">
-<span class="pill green">✓ INSTANT LOAN • MALAWIAN VERIFIED SACCO</span>
-<div style="margin-top:10px"><span class="mw-badge"><i></i> MALAWIAN VERIFIED SACCO ✓ • BLANTYRE, MALAWI</span></div>
+<span class="pill green">✓ INSTANT LOAN • VERIFIED SACCO</span>
 <h1 style="margin-top:10px">Instant Loan.<br><span>Borrowing Reinvented.</span></h1>
 <p><b>Phusha Phanda SACCO — Empowering Undervalued Businesses</b></p>
 <p>Our Instant Loan is available <b>immediately when you join</b> Phusha Phanda SACCO.</p>
@@ -94,10 +90,9 @@ label{font-weight:700;font-size:13px;color:#334155}
 </div>
 </div>
 
-<!-- CALCULATOR FIRST - LIKE TRANSAVE -->
 <div class="calc2" id="calcBox">
 <h2>🧮 Loan Calculator — Choose Your Amount First</h2>
-<p style="color:#dcfce7">Like Transave — pick amount, see repayment, then Join + Apply together.</p>
+<p style="color:#dcfce7">Pick amount, see repayment, then Join + Apply together.</p>
 <label style="display:block;margin-top:14px;color:#fff">How much do you want to borrow? <b id="amtL" style="color:#fde68a">K1,000,000</b></label>
 <input type="range" id="amount" min="500000" max="10000000" step="100000" value="1000000" oninput="calc()">
 <div class="progress"><div id="prog"></div></div>
@@ -114,7 +109,6 @@ label{font-weight:700;font-size:13px;color:#334155}
 <button class="btn btn-white" style="width:100%;margin-top:12px" onclick="applyWithCalc()">Continue With This Amount → Join + Apply</button>
 </div>
 
-<!-- HOW IT WORKS - TRANSAVE + QUICKCHECK -->
 <div class="card">
 <h2>How does our Instant Loan work?</h2>
 <p style="color:#475569;line-height:1.7;margin-top:8px">Instant Loans are for members who need quick cash — even if you haven't built up savings yet. Designed for people who need money fast, more affordable than payday loans, with no hidden fees. You don't need perfect credit. Decisions are made quickly and fairly, with your wellbeing in mind.</p>
@@ -126,7 +120,6 @@ label{font-weight:700;font-size:13px;color:#334155}
 </div>
 </div>
 
-<!-- QUICKCHECK -->
 <div class="card" style="background:#f0fdf4;border:2px solid #bbf7d0">
 <h2>🔍 SACCO QuickCheck — Am I Eligible?</h2>
 <p style="color:#64748b;font-size:14px">Get YES or NO in 60 seconds.</p>
@@ -144,10 +137,9 @@ label{font-weight:700;font-size:13px;color:#334155}
 <div class="result no" id="resNo"><h2>❌ Not Yet</h2><p id="noText" style="margin:8px 0;line-height:1.6"></p><button class="btn btn-dark" style="width:100%" onclick="openM('signup')">Join SACCO First — Deposit K100,000</button></div>
 </div>
 
-<!-- SACCO ACCOUNT -->
 <div class="card" style="padding:0;overflow:hidden">
 <div class="bankcard">
-<div style="display:flex;justify-content:space-between"><b>PHUSHA PHANDA SACCO</b><b>✓ MALAWIAN VERIFIED</b></div>
+<div style="display:flex;justify-content:space-between"><b>PHUSHA PHANDA SACCO</b><b>✓ VERIFIED</b></div>
 <div class="chip"></div>
 <p style="letter-spacing:2px;font-size:12px;opacity:.7">SACCO ACCOUNT NUMBER</p>
 <h2 id="cardAcc" style="letter-spacing:3px;font-size:26px">PP-••••-••••</h2>
@@ -183,7 +175,6 @@ label{font-weight:700;font-size:13px;color:#334155}
 <div class="pay" onclick="paySel('Ecobank')"><img src="https://logo.clearbit.com/ecobank.com"><b>Ecobank</b><br><small>Ecobank</small></div>
 </div>
 
-<!-- FAQ LIKE TRANSAVE -->
 <div class="card">
 <h2>Frequently Asked Questions</h2>
 <div class="faq" onclick="this.classList.toggle('open')"><b>How much can I borrow? <span>+</span></b><p>You can borrow K500,000 — K10,000,000. Your savings / deposit secures your loan. You can borrow immediately when you join.</p></div>
@@ -193,7 +184,7 @@ label{font-weight:700;font-size:13px;color:#334155}
 <div class="faq" onclick="this.classList.toggle('open')"><b>Are there hidden fees? <span>+</span></b><p>No. No set-up fees, no hidden charges. Only 15% interest. What you see in calculator is what you pay.</p></div>
 </div>
 
-<div style="text-align:center;color:#64748b;padding:16px"><span class="mw-badge"><i></i> MALAWIAN VERIFIED SACCO ✓</span><br><br><b style="color:#111">PHUSHA PHANDA SACCO • MALAWIAN VERIFIED SACCO ✓</b><br>Empowering Undervalued Businesses<br>Blantyre, Malawi • 📞 0990 061 603 • © 2026</div>
+<div style="text-align:center;color:#64748b;padding:16px"><b style="color:#111">PHUSHA PHANDA SACCO • VERIFIED ✓</b><br>Empowering Undervalued Businesses<br>📞 0990 061 603 • © 2026</div>
 </div>
 
 <button class="float-wa" onclick="openWA()">💬</button>
