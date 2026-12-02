@@ -13,9 +13,11 @@ header{background:#fff;padding:14px 18px;display:flex;justify-content:space-betw
 .btn-dark{background:#0f172a;color:#fff}.btn-gold{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;box-shadow:0 8px 20px rgba(249,115,22,.35)}
 .btn:active{transform:scale(.97)}
 .wrap{max-width:1100px;margin:auto;padding:16px}
-.hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#f59e0b 100%);color:#fff;border-radius:24px;padding:28px 22px}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#f59e0b 100%);color:#fff;border-radius:24px;padding:28px 22px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
 .hero h1{font-size:34px;line-height:1.05}.hero h1 span{color:#fde68a}
 .hero p{color:#cbd5e1;margin:10px 0;line-height:1.5}
+.hero-img{width:100%;height:280px;object-fit:cover;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(0,0,0,.06);margin:14px 0}
 .bankcard{background:linear-gradient(135deg,#f59e0b,#ef4444,#7c3aed);color:#fff;padding:20px;border-radius:20px;position:relative;overflow:hidden}
 .bankcard::after{content:"";position:absolute;width:220px;height:220px;background:rgba(255,255,255,.15);border-radius:50%;right:-60px;top:-60px}
@@ -45,9 +47,13 @@ input[type=range]{padding:0;accent-color:#f59e0b}
 .tx{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f1f5f9}
 .toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:999px;z-index:200;display:none;font-weight:700}
 .pill{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.green{background:#dcfce7;color:#166534}.amber{background:#fef3c7;color:#92400e}
+.green{background:#dcfce7;color:#166534}
 label{font-weight:700;font-size:13px;color:#334155}
-@media(max-width:700px){.grid3,.grid2{grid-template-columns:1fr}.hero h1{font-size:28px}}
+.people{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.07);cursor:pointer;transition:.2s}
+.people:hover{transform:translateY(-5px)}
+.people img{width:100%;height:220px;object-fit:cover}
+.people div{padding:14px}
+@media(max-width:700px){.grid3,.grid2,.hero-grid{grid-template-columns:1fr}.hero h1{font-size:28px}.hero-img{height:220px}}
 </style>
 </head>
 <body>
@@ -59,25 +65,41 @@ label{font-weight:700;font-size:13px;color:#334155}
 
 <div class="wrap">
 <div class="hero">
+<div class="hero-grid">
+<div>
 <span class="pill green">● LIVE • SMART ONLINE BANKING</span>
 <h1 style="margin-top:12px">Bank Smart.<br><span>Grow Faster.</span></h1>
 <p>For <b>Civil Servants, Business People, Students & Young People</b> in Malawi. Empowering Undervalued Businesses & Ambitious Young People — loans to boost business or fund any project.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
 <button class="btn btn-gold" onclick="openM('signup')">🚀 Open Account — Deposit K100,000</button>
 <button class="btn" style="background:#fff;color:#111" onclick="openM('loan')">💰 Get Loan in 24hrs</button>
-<button class="btn" style="background:#25D366;color:#fff" onclick="openWA()">💬 WhatsApp</button>
 </div>
 <p style="font-size:13px;margin-top:12px">✅ Join: Deposit K100,000 & Become Member • ✅ Approved Within 24 Hours • ✅ No Paperwork • ✅ No Collateral</p>
 </div>
+<div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=80" alt="Professional man in office wear">
+<p style="font-size:12px;color:#94a3b8;text-align:center;margin-top:6px">👔 Smart • Professional • Office Wear • Attractive</p>
+</div>
+</div>
+</div>
 
-<!-- HOW IT WORKS - 24 HRS -->
+<!-- OFFICE WEAR / PEOPLE -->
+<h2 style="margin-top:6px">✨ Our Members — Smart, Professional, Attractive</h2>
+<p style="color:#64748b">Civil Servants • Business People • Students — Dress smart, grow smart.</p>
+<div class="grid3" style="margin-top:12px">
+<div class="people" onclick="openM('signup')"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Business woman office wear"><div><b>👩‍💼 Business Woman</b><br><small style="color:#64748b">Business Loan — Boost your shop, salon, business</small><br><button class="btn btn-gold" style="margin-top:8px;width:100%">Apply Like Her →</button></div></div>
+<div class="people" onclick="openM('signup')"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=800&q=80" alt="Civil servant office wear"><div><b>👨‍💼 Civil Servant</b><br><small style="color:#64748b">Payday Loan — Quick cash before payday</small><br><button class="btn btn-gold" style="margin-top:8px;width:100%">Apply Like Him →</button></div></div>
+<div class="people" onclick="openM('signup')"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80" alt="Young woman student smart"><div><b>🎓 Young Student</b><br><small style="color:#64748b">School Fees Loan — Pay fees, chase your goals</small><br><button class="btn btn-gold" style="margin-top:8px;width:100%">Apply Like Her →</button></div></div>
+</div>
+
+<!-- HOW IT WORKS -->
 <div class="card" style="background:#fffbeb;border:2px solid #fde68a">
 <h3>⚡ How It Works — Fast & Simple</h3>
 <p style="margin-top:8px;line-height:1.7"><b>1. Deposit K100,000</b> to join & become a member → <b>2. Get Account Number</b> instantly → <b>3. Apply for Loan</b> online → <b>4. Approved within 24 Hours</b> → Money to Mpamba / TNM.</p>
 <p style="font-weight:800;color:#b45309;margin-top:8px">No Paperwork • No Collateral • Just your ID & few documents</p>
 </div>
 
-<!-- ACCOUNT / BANK CARD -->
+<!-- ACCOUNT -->
 <div class="card" style="padding:0;overflow:hidden">
 <div class="bankcard">
 <div style="display:flex;justify-content:space-between"><b>PHUSHA PHANDA</b><b>SMART BANKING</b></div>
@@ -97,22 +119,16 @@ label{font-weight:700;font-size:13px;color:#334155}
 </div>
 </div>
 
-<!-- TRANSACTIONS -->
-<div class="card">
-<h3>📄 Recent Activity</h3>
-<div id="txList"><div class="tx"><div><b>Welcome to Phusha Phanda</b><br><small style="color:#64748b">Create account to see activity</small></div><span>—</span></div></div>
-</div>
+<div class="card"><h3>📄 Recent Activity</h3><div id="txList"><div class="tx"><div><b>Welcome to Phusha Phanda</b><br><small style="color:#64748b">Create account to see activity</small></div><span>—</span></div></div></div>
 
-<!-- LOANS -->
 <h2>💰 Loans — Tap To Select</h2>
 <div class="grid2">
-<div class="loan active" onclick="pickLoan('Business Loan',this)"><h3>💼 Business Loan</h3><p style="color:#64748b;font-size:14px">Boost business, stock, equipment</p><b>K500,000 - K10,000,000</b><br><small>For Business People</small></div>
-<div class="loan" onclick="pickLoan('Personal Loan',this)"><h3>👤 Personal Loan</h3><p style="color:#64748b;font-size:14px">Family, emergency, personal needs</p><b>K500,000 - K5,000,000</b><br><small>For Anyone</small></div>
-<div class="loan" onclick="pickLoan('Payday Loan',this)"><h3>⚡ Payday Loan</h3><p style="color:#64748b;font-size:14px">Civil Servants — cash before payday</p><b>K500,000 - K2,000,000</b><br><small>Need Payslip if working</small></div>
-<div class="loan" onclick="pickLoan('School Fees Loan',this)"><h3>🎓 School Fees Loan</h3><p style="color:#64748b;font-size:14px">For Students — pay school fees fast</p><b>K500,000 - K5,000,000</b><br><small>Student / Single Student</small></div>
+<div class="loan active" onclick="pickLoan('Business Loan',this)"><h3>💼 Business Loan</h3><p style="color:#64748b;font-size:14px">Boost business, stock, equipment</p><b>K500,000 - K10,000,000</b></div>
+<div class="loan" onclick="pickLoan('Personal Loan',this)"><h3>👤 Personal Loan</h3><p style="color:#64748b;font-size:14px">Family, emergency, personal needs</p><b>K500,000 - K5,000,000</b></div>
+<div class="loan" onclick="pickLoan('Payday Loan',this)"><h3>⚡ Payday Loan</h3><p style="color:#64748b;font-size:14px">Civil Servants — cash before payday</p><b>K500,000 - K2,000,000</b></div>
+<div class="loan" onclick="pickLoan('School Fees Loan',this)"><h3>🎓 School Fees Loan</h3><p style="color:#64748b;font-size:14px">For Students — pay school fees fast</p><b>K500,000 - K5,000,000</b></div>
 </div>
 
-<!-- CALCULATOR -->
 <div class="calc" style="margin-top:16px">
 <h2>🧮 Smart Loan Calculator</h2>
 <p style="color:#94a3b8">Drag sliders — see repayment instantly. 15% Interest.</p>
@@ -129,7 +145,6 @@ label{font-weight:700;font-size:13px;color:#334155}
 <button class="btn btn-gold" style="width:100%;margin-top:12px" onclick="openM('loan')">Apply For This Loan → Approved in 24hrs</button>
 </div>
 
-<!-- PAYMENTS -->
 <h2 style="margin-top:16px">💳 Pay & Receive — Tap Your Method</h2>
 <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
 <div class="pay" onclick="paySel('TNM Mpamba')"><img src="https://logo.clearbit.com/tnm.co.mw"><b>TNM Mpamba</b><small>Main Payout</small></div>
@@ -140,7 +155,6 @@ label{font-weight:700;font-size:13px;color:#334155}
 <div class="pay" onclick="paySel('Ecobank')"><img src="https://logo.clearbit.com/ecobank.com"><b>Ecobank</b><small>Ecobank</small></div>
 </div>
 
-<!-- AFFORDABILITY -->
 <div class="card">
 <h3>📊 Affordability Check — In Your Account</h3>
 <label>Monthly Income / Salary (Kwacha)</label><input type="number" id="income" value="900000" oninput="afford()">
@@ -159,34 +173,17 @@ label{font-weight:700;font-size:13px;color:#334155}
 <button onclick="openM('signup')">👤 Account</button>
 </div>
 
-<!-- SIGNUP -->
-<div class="modal" id="m-signup"><div class="sheet"><button class="close" onclick="closeM('signup')">×</button><h2>🚀 Open Account — Join Now</h2><p style="color:#64748b">Deposit <b>K100,000</b> to join & become a member. Get Account Number instantly.</p>
-<input id="sName" placeholder="Full Name"><input id="sPhone" placeholder="Phone / WhatsApp"><input id="sID" placeholder="National ID Number"><select id="sType"><option>Civil Servant</option><option>Business Person</option><option>Student / Single Student</option><option>Young Person</option></select><input id="sPass" type="password" placeholder="Create Password"><button class="btn btn-gold" style="width:100%" onclick="signup()">Create Account →</button><p style="font-size:13px;color:#64748b;margin-top:8px">You will pay K100,000 deposit via Mpamba / Airtel Money to activate.</p></div></div>
-
-<!-- LOGIN -->
+<div class="modal" id="m-signup"><div class="sheet"><button class="close" onclick="closeM('signup')">×</button><h2>🚀 Open Account — Join Now</h2><p style="color:#64748b">Deposit <b>K100,000</b> to join & become a member. Get Account Number instantly.</p><input id="sName" placeholder="Full Name"><input id="sPhone" placeholder="Phone / WhatsApp"><input id="sID" placeholder="National ID Number"><select id="sType"><option>Civil Servant</option><option>Business Person</option><option>Student / Single Student</option><option>Young Person</option></select><input id="sPass" type="password" placeholder="Create Password"><button class="btn btn-gold" style="width:100%" onclick="signup()">Create Account →</button></div></div>
 <div class="modal" id="m-login"><div class="sheet"><button class="close" onclick="closeM('login')">×</button><h2>🔐 Log In</h2><input id="lAcc" placeholder="Account Number e.g. PP-1234-5678"><input id="lPass" type="password" placeholder="Password"><button class="btn btn-dark" style="width:100%" onclick="login()">Log In →</button><button class="btn btn-gold" style="width:100%;margin-top:8px" onclick="closeM('login');openM('signup')">No Account? Join Now</button></div></div>
-
-<!-- LOAN FORM - FULL -->
 <div class="modal" id="m-loan"><div class="sheet"><button class="close" onclick="closeM('loan')">×</button><h2>💰 Apply For Loan — Approved in 24hrs</h2><p style="color:#64748b;font-size:13px">No Paperwork • No Collateral • Just these documents</p>
 <label>Your Details</label>
-<input id="aName" placeholder="Full Name"><input id="aAcc" placeholder="Account Number (if you have)"><input id="aPhone" placeholder="Phone / WhatsApp"><input id="aLocation" placeholder="Location / Where You Stay — e.g. Blantyre, Limbe">
+<input id="aName" placeholder="Full Name"><input id="aAcc" placeholder="Account Number"><input id="aPhone" placeholder="Phone / WhatsApp"><input id="aLocation" placeholder="Location / Where You Stay — e.g. Blantyre, Limbe">
 <label>Loan Type</label><select id="aLoan"><option>Business Loan</option><option>Personal Loan</option><option>Payday Loan</option><option>School Fees Loan</option></select>
-<input id="aAmount" placeholder="Loan Amount K500,000 - K10,000,000"><input id="aIncome" placeholder="Monthly Income / Salary (Kwacha)"><input id="aPurpose" placeholder="What is loan for? e.g. Business, School Fees, Personal">
-<hr style="margin:12px 0">
-<label>Next of Kin</label>
-<input id="aNokName" placeholder="Next of Kin — Full Name"><input id="aNokPhone" placeholder="Next of Kin — Phone Number"><input id="aNokID" placeholder="Next of Kin — National ID Number">
-<hr style="margin:12px 0">
-<label>📄 Documents — Upload Photos</label>
-<label>1. Your National ID *</label><input type="file">
-<label>2. Business ID / Business License (Business Loan)</label><input type="file">
-<label>3. Next of Kin ID *</label><input type="file">
-<label>4. Proof of Residence (e.g. Utility bill, Chief letter, Rental)</label><input type="file">
-<label>5. Payslip — If You Are Working (Payday / Civil Servant)</label><input type="file">
-<label>6. Proof of Work — If Working (Letter / ID at work)</label><input type="file">
-<label>7. Student Proof — If Student (School letter / Student ID)</label><input type="file">
-<button class="btn btn-gold" style="width:100%" onclick="submitLoan()">Submit → Approved Within 24 Hours</button>
-<p style="font-size:12px;color:#64748b;margin-top:8px">By submitting you confirm your Next of Kin knows about this loan.</p>
-</div></div>
+<input id="aAmount" placeholder="Loan Amount K500,000 - K10,000,000"><input id="aIncome" placeholder="Monthly Income / Salary"><input id="aPurpose" placeholder="What is loan for?">
+<hr style="margin:12px 0"><label>Next of Kin</label><input id="aNokName" placeholder="Next of Kin — Full Name"><input id="aNokPhone" placeholder="Next of Kin — Phone Number"><input id="aNokID" placeholder="Next of Kin — National ID Number">
+<hr style="margin:12px 0"><label>📄 Documents — Upload Photos</label>
+<label>1. Your National ID *</label><input type="file"><label>2. Business ID / Business License (Business Loan)</label><input type="file"><label>3. Next of Kin ID *</label><input type="file"><label>4. Proof of Residence</label><input type="file"><label>5. Payslip — If You Are Working</label><input type="file"><label>6. Proof of Work — If Working</label><input type="file"><label>7. Student Proof — If Student</label><input type="file">
+<button class="btn btn-gold" style="width:100%" onclick="submitLoan()">Submit → Approved Within 24 Hours</button></div></div>
 
 <div class="toast" id="toast"></div>
 <script>
@@ -243,4 +240,4 @@ function openWA(){window.open('https://wa.me/265990061603?text=Hello%20Phusha%20
 calc(); afford();
 </script>
 </body>
-</html>
+  </html>
