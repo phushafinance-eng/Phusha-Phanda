@@ -26,3 +26,86 @@ header p{color:#cbd5e1;margin-top:8px;font-weight:bold}
 .section h2{text-align:center;margin-bottom:6px}
 .section>p{text-align:center;color:#cbd5e1;margin-bottom:20px}
 .steps{display:grid;grid
+grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:650px){.steps{grid-template-columns:1fr}}
+.step{background:#132f44;border:1px solid #2a4a63;border-radius:14px;padding:18px}
+.step b{color:#C9A227;font-size:22px}
+.step h4{margin:6px 0}
+.step p{color:#cbd5e1;font-size:14px;line-height:1.5}
+.logos{background:#fff;border-radius:18px;padding:22px;margin:20px auto;max-width:900px}
+.logos h3{color:#0B1D2A;text-align:center}
+.logos p{color:#64748b;text-align:center;font-size:13px;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}}
+.logo{background:#fff;border:1px solid #e2e8f0;border-radius:12px;height:80px;display:flex;align-items:center;justify-content:center;padding:10px}
+.logo img{max-width:100%;max-height:100%;object-fit:contain}
+.trust{background:#C9A227;color:#0B1D2A;padding:22px;text-align:center}
+.trust b{font-size:18px}
+footer{text-align:center;padding:20px;color:#94a3b8;font-size:13px}
+.popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;overflow:auto;padding:16px}
+.pop{background:#fff;color:#111;border-radius:18px;max-width:520px;margin:20px auto;padding:24px;position:relative}
+.pop h3{font-size:22px}
+.pop p{font-size:13px;color:#64748b;margin:6px 0 14px}
+.pop label{font-size:13px;font-weight:bold;display:block;margin-top:12px}
+.pop input,.pop select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin-top:5px}
+.close{position:absolute;right:16px;top:12px;font-size:24px;cursor:pointer}
+.note{background:#fef9c3;padding:10px;border-radius:10px;font-size:12px;margin-top:12px;line-height:1.5}
+</style></head><body>
+<div class="top">✔ VERIFIED SACCO • 100% ONLINE • NO PAPERWORK • MALAWI</div>
+<header><h1>PHUSHA-<span>PHANDA</span> SACCO</h1><p>EMPOWERING MALAWI'S UNDERVALUED BUSINESSES</p><div class="badge">TOGETHER WE GROW • TOGETHER WE RISE</div></header>
+<div class="hero">
+<h2>Grow Your Business.<br><em>With People Who Push With You.</em></h2>
+<p>Phusha-Phanda SACCO is a private, trusted SACCO for Malawi's undervalued businesses. We save together, lend together, and grow together — with bank-grade discipline, but with community heart.</p>
+<button class="btn" onclick="openPop()">JOIN THE SACCO — MK 100,000 →</button><br>
+<a class="btn btn2" href="https://wa.me/265990061603?text=Hi%20Phusha-Phanda%20SACCO,%20I%20want%20to%20join">Chat on WhatsApp</a>
+<p style="font-size:12px;color:#94a3b8">Joining Fee: MK 100,000 • One-time • Non-refundable</p>
+</div>
+<div class="cards">
+<div class="card"><small>JOINING FEE</small><h3>MK 100,000</h3><p>One-time to join the SACCO. This keeps our SACCO serious, trusted and committed.</p></div>
+<div class="card"><small>SACCO LOANS</small><h3>MK 500K — 10M</h3><p>Borrow from MK 500,000 up to MK 10,000,000 for stock, equipment and growth.</p></div>
+<div class="card"><small>INTEREST</small><h3>15% Only</h3><p>Fair, transparent, fixed 15% interest. No hidden charges. No surprises.</p></div>
+</div>
+<div class="section"><h2>How It Works — 100% Online</h2><p>No queues. No paperwork. Everything on WhatsApp.</p>
+<div class="steps">
+<div class="step"><b>01</b><h4>Apply Online</h4><p>Tap Join Now. Fill your details in 2 minutes.</p></div>
+<div class="step"><b>02</b><h4>Send ID + Licence</h4><p>Send your National ID + Business Licence on WhatsApp for verification.</p></div>
+<div class="step"><b>03</b><h4>Pay Joining Fee</h4><p>Pay MK 100,000 joining fee via Mpamba, Airtel Money or Bank.</p></div>
+<div class="step"><b>04</b><h4>Get Approved</h4><p>Once verified, you are in. You can save, borrow and grow with us.</p></div>
+</div></div>
+<div class="logos"><h3>Pay Joining Fee & Repayments Via</h3><p>Trusted Malawi Payment Methods</p>
+<div class="grid">
+<div class="logo"><img src="mpamba.png" alt="TNM Mpamba"></div>
+<div class="logo"><img src="airtelmoney.png" alt="Airtel Money"></div>
+<div class="logo"><img src="nationalbank.png" alt="National Bank"></div>
+<div class="logo"><img src="nbs.png" alt="NBS Bank"></div>
+<div class="logo"><img src="standardbank.png" alt="Standard Bank"></div>
+<div class="logo"><img src="ecobank.png" alt="Ecobank"></div>
+</div>
+<p style="margin-top:14px"><b>WhatsApp for Payment Details: 0990 061 603</b></p>
+</div>
+<div class="trust"><b>Why Businesses Trust Phusha-Phanda SACCO?</b><br>✔ Verified Members Only • ✔ Transparent 15% • ✔ Fast Approval • ✔ 100% Online</div>
+<div class="section" style="text-align:center"><h2>Ready To Push Forward?</h2><p>Your business deserves a SACCO that believes in it.</p><button class="btn" onclick="openPop()">APPLY NOW — JOIN THE SACCO</button></div>
+<footer>© 2026 Phusha-Phanda SACCO • Empowering Malawi's Undervalued Businesses<br>WhatsApp: 0990 061 603 • Lilongwe / Blantyre, Malawi</footer>
+<div class="popup" id="popup"><div class="pop"><span class="close" onclick="closePop()">×</span>
+<h3>Join Phusha-Phanda SACCO</h3><p>Fill this form, then send it on WhatsApp. You will be asked to send your National ID + Business Licence.</p>
+<label>Full Name</label><input id="name" placeholder="e.g. Grace Banda">
+<label>Phone / WhatsApp Number</label><input id="phone" placeholder="0990 000 000">
+<label>Business Name</label><input id="biz" placeholder="e.g. Grace Boutique">
+<label>What does your business do?</label><input id="type" placeholder="e.g. Selling clothes, Farming, Hardware">
+<label>Loan you are interested in? (Optional)</label><select id="loan"><option>Just joining / Saving</option><option>MK 500,000</option><option>MK 1,000,000</option><option>MK 2,000,000</option><option>MK 5,000,000</option><option>MK 10,000,000</option></select>
+<div class="note"><b>IMPORTANT:</b> After tapping SEND, please send on WhatsApp: 1) Photo of your <b>National ID</b> 2) Photo of your <b>Business Licence</b>. Joining Fee is <b>MK 100,000</b>.</div>
+<button class="btn" style="width:100%;margin-top:16px" onclick="sendWA()">SEND APPLICATION ON WHATSAPP →</button>
+</div></div>
+<script>
+function openPop(){document.getElementById('popup').style.display='block'}
+function closePop(){document.getElementById('popup').style.display='none'}
+function sendWA(){
+var n=document.getElementById('name').value||'';
+var p=document.getElementById('phone').value||'';
+var b=document.getElementById('biz').value||'';
+var t=document.getElementById('type').value||'';
+var l=document.getElementById('loan').value||'';
+var msg='Hi Phusha-Phanda SACCO, I want to JOIN.%0A%0AName: '+encodeURIComponent(n)+'%0APhone: '+encodeURIComponent(p)+'%0ABusiness: '+encodeURIComponent(b)+'%0ABusiness Type: '+encodeURIComponent(t)+'%0ALoan Interest: '+encodeURIComponent(l)+'%0A%0AI understand Joining Fee is MK 100,000. I will now send my National ID + Business Licence.';
+window.open('https://wa.me/265990061603?text='+msg,'_blank');
+}
+</script></body></html>
