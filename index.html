@@ -97,4 +97,74 @@ button{width:100%;padding:13px;background:#0b6e2f;color:#fff;border:0;border-rad
 const WA='265990061603';
 function show(id){
 ['home','apply','signup','login','dash'].forEach(function(x){var e=document.getElementById(x);if(e)e.classList.add('hidden');});
-var t
+var t=document.getElementById(id);if(t)t.classList.remove('hidden');window.scrollTo(0,0);
+}
+function calc(){
+let a=parseFloat(document.getElementById('amt').value)||0;
+let m=parseInt(document.getElementById('months').value)||6;
+let total=a*1.15;let monthly=Math.round(total/m);
+document.getElementById('out').innerText='K '+monthly.toLocaleString();
+}
+function pickLoan(t){document.getElementById('a-type').value=t;checkBusiness();show('apply');}
+function checkBusiness(){
+let t=document.getElementById('a-type').value;
+let need=(t==='Business Loan'||t==='SME Loan');
+document.getElementById('biz-box').classList.toggle('hidden',!need);
+}
+function applyWA(){
+let n=document.getElementById('a-name').value;
+let p=document.getElementById('a-phone').value;
+let id=document.getElementById('a-nid').value;
+let t=document.getElementById('a-type').value;
+let a=parseInt(document.getElementById('a-amount').value)||0;
+let inc=document.getElementById('a-income').value;
+let idFile=document.getElementById('a-idphoto').files.length;
+let bizFile=document.getElementById('a-bizphoto').files.length;
+if(!n||!p||!a||!id){alert('Please fill Name, Phone, National ID and Amount');return;}
+if(a<500000||a>10000000){alert('Loan must be between K500,000 and K10,000,000');return;}
+if(!idFile){alert('Please upload your National ID photo');return;}
+if((t==='Business Loan'||t==='SME Loan')&&!bizFile){alert('Business / SME Loan requires Business License upload. Please upload it.');return;}
+document.getElementById('a-msg').innerText='Opening WhatsApp... Remember to attach ID photo in WhatsApp!';
+let msg='NEW LOAN APPLICATION - Phusha Phanda SACCO\nName: '+n+'\nPhone: '+p+'\nNational ID No: '+id+'\nLoan Type: '+t+'\nAmount: K'+a+'\nIncome: K'+inc+'\nInterest: 15%\nID Photo: I have selected it, I will attach it here now.\n'+((t==='Business Loan'||t==='SME Loan')?'Business License: I will attach it here now.':'');
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
+localStorage.setItem('pp_user',JSON.stringify({name:n,phone:p,nid:id,savings:50000,loan:a}));
+}
+function signup(){
+let n=document.getElementById('s-name').value;
+let p=document.getElementById('s-phone').value;
+let pw=document.getElementById('s-pass').value;
+let nid=document.getElementById('s-id').value;
+if(!n||!p||!pw||!nid){alert('Fill Name, Phone, Password and National ID Number');return;}
+localStorage.setItem('pp_member_'+p,JSON.stringify({name:n,phone:p,pass:pw,nid:nid,savings:20000,loan:0}));
+localStorage.setItem('pp_current',p);
+document.getElementById('s-msg').innerText='Account created! Now login.';
+let msg='NEW MEMBER SIGNUP - Phusha Phanda SACCO\nName: '+n+'\nPhone: '+p+'\nNational ID No: '+nid+'\nID Photo: I will attach it here.';
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
+show('login');
+}
+function login(){
+let p=document.getElementById('l-phone').value;
+let pw=document.getElementById('l-pass').value;
+let u=JSON.parse(localStorage.getItem('pp_member_'+p)||'null');
+if(!u||u.pass!==pw){document.getElementById('l-msg').innerText='Wrong phone or password. Please Sign Up first.';return;}
+localStorage.setItem('pp_current',p);loadDash();show('dash');
+}
+function loadDash(){
+let p=localStorage.getItem('pp_current');
+let u=JSON.parse(localStorage.getItem('pp_member_'+p)||localStorage.getItem('pp_user')||'null');
+if(!u){show('login');return;}
+document.getElementById('d-welcome').innerText='Welcome, '+(u.name||'Member');
+document.getElementById('d-savings').innerText='K '+(u.savings||0).toLocaleString();
+document.getElementById('d-loan').innerText='K '+(u.loan||0).toLocaleString();
+document.getElementById('d-id').innerText=u.nid||'-';
+document.getElementById('d-next').innerText=u.loan?'K '+Math.round(u.loan*1.15/6).toLocaleString(): 'No loan';
+}
+function saveMoney(){
+let msg='Hello Phusha Phanda SACCO, I want to add savings / send bank deposit proof.';
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
+}
+function logout(){localStorage.removeItem('pp_current');show('home');}
+checkBusiness();
+</script>
+</body>
+</html>
