@@ -322,6 +322,32 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const snap = await getDoc(doc(db, "users", "test1"));
 alert("Connected! Name is: " + snap.data().name);
-</script>
+</script>// AUTO SAVE - no need to change anything else
+async function autoSaveUser(){
+  let inputs = document.querySelectorAll('#m-signup input');
+  if(!inputs[1] || !inputs[1].value) return;
+  await setDoc(doc(db, "users", inputs[1].value), {
+    name: inputs[0].value, phone: inputs[1].value, pin: inputs[2]?.value || "",
+    createdAt: new Date().toISOString()
+  });
+}
+async function autoSaveLoan(){
+  let name = document.getElementById('aName')?.value || "";
+  let phone = document.getElementById('aPhone')?.value || "";
+  let amount = document.getElementById('aAmount')?.value || "";
+  let type = document.getElementById('aLoan')?.value || "";
+  if(!phone) return;
+  await addDoc(collection(db, "loans"), {
+    name: name, phone: phone, amount: amount, type: type,
+    status: "pending", createdAt: new Date().toISOString()
+  });
+}
+// Hook the buttons automatically
+setTimeout(()=>{
+  let signupBtn = document.querySelector('#m-signup button');
+  if(signupBtn) signupBtn.addEventListener('click', ()=>{ autoSaveUser(); });
+  let loanBtn = document.querySelector('#m-loan button');
+  if(loanBtn) loanBtn.addEventListener('click', ()=>{ autoSaveLoan(); });
+}, 1000);
 </body>
 </html>
