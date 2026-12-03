@@ -306,6 +306,22 @@ toast('Opening WhatsApp...');
 }
 function openWA(){window.open('https://wa.me/'+WA_NUMBER+'?text=Hello%20Phusha%20Phanda%20SACCO%2C%20I%20want%20Instant%20Loan%20-%20Join%20%2B%20Apply','_blank')}
 calc();
+</script><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCi3tlaWzLjMHAHbsQrLzVQ_enZB-2n0og",
+  authDomain: "phusha-phanda.firebaseapp.com",
+  projectId: "phusha-phanda",
+  storageBucket: "phusha-phanda.firebasestorage.app",
+  messagingSenderId: "617897048116",
+  appId: "1:617897048116:web:cb2e22366d33e11f68b261",
+  measurementId: "G-Y1D0T23EG7"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const snap = await getDoc(doc(db, "users", "test1"));
+alert("Connected! Name is: " + snap.data().name);
 </script>
 </body>
 </html>
