@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinB SACCO Malawi</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+html{scroll-behavior:smooth}
+body{background:#fff;color:#1a1a1a;overflow-x:hidden}
+/* SPLASH - OPENING TRANSITION */
+#splash{position:fixed;inset:0;background:#1a0b2e;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:transform .8s ease,opacity .8s ease}
+#splash.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+#splash .sLogo{width:90px;height:90px;border:3px solid #d4af37;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;animation:pop 1s ease}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+#splash h1{margin-top:16px;font-size:32px;letter-spacing:2px;animation:fadeUp 1s .3s both}
+#splash p{color:#d4af37;font-family:Arial;margin-top:8px;animation:fadeUp 1s .5s both}
+#splash .bar{width:180px;height:3px;background:rgba(255,255,255,.2);margin-top:20px;overflow:hidden;border-radius:3px}
+#splash .bar div{height:100%;width:0;background:#d4af37;animation:load 1.8s forwards}
+@keyframes load{to{width:100%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+/* HAPPY NEW YEAR POPUP */
+#nyPopup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998;align-items:center;justify-content:center;padding:20px}
+#nyPopup.show{display:flex}
+.nyBox{background:#fff;border:3px solid #d4af37;border-radius:16px;padding:28px 22px;text-align:center;max-width:380px;width:100%;animation:pop .5s ease;position:relative}
+.nyBox h2{color:#1a0b2e;font-size:26px}
+.nyBox p{font-family:Arial;color:#555;margin:10px 0;line-height:1.6}
+.nyClose{position:absolute;top:8px;right:12px;border:none;background:none;font-size:22px;cursor:pointer}
+.top{background:#1a0b2e;color:#d4af37;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:14px;font-family:Arial;font-weight:600;border-bottom:2px solid #d4af37}
+.ticker{display:inline-block;animation:scroll 30s linear infinite}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+header{background:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;position:sticky;top:0;z-index:50}
+.logoWrap{display:flex;align-items:center;gap:12px}
+.logoCircle{width:58px;height:58px;border:2.5px solid #d4af37;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#1a0b2e}
+.logoText b{font-size:25px;color:#1a0b2e;display:block}
+.logoText span{font-size:10px;letter-spacing:3px;color:#b8962e;font-family:Arial;font-weight:700}
+.inqBtn{background:#1a0b2e;color:#d4af37;padding:10px 18px;border-radius:6px;font-weight:700;text-decoration:none;font-family:Arial;font-size:14px;border:1px solid #d4af37}
+.hero{padding:44px 22px 32px;text-align:center;animation:fadeUp .8s both}
+.hero h1{font-size:38px;color:#1a0b2e}
+.hero h1 span{color:#b8962e}
+.hero p{margin:14px 0;color:#555;font-size:16px;font-family:Arial}
+.btn{background:#1a0b2e;color:#d4af37;padding:15px 18px;border:1px solid #d4af37;border-radius:6px;font-weight:700;cursor:pointer;width:100%;font-size:16px;font-family:Arial;transition:.3s}
+.btn:active{transform:scale(.98)}
+.btnGold{background:linear-gradient(135deg,#d4af37,#f5d76e);color:#1a0b2e;border:none}
+.btn2{background:#fff;color:#1a0b2e;border:1.5px solid #1a0b2e}
+.section{max-width:900px;margin:0 auto;padding:10px 16px 26px}
+.card{background:#fff;border:1px solid #eee;border-radius:10px;padding:22px;margin:16px 0;box-shadow:0 4px 18px rgba(0,0,0,.04);opacity:0;transform:translateY(20px);transition:.7s}
+.card.show{opacity:1;transform:translateY(0)}
+.card h2{color:#1a0b2e;font-size:24px;border-bottom:2px solid #d4af37;display:inline-block;padding-bottom:6px}
+.card p{font-family:Arial;color:#444;line-height:1.65}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rate{background:#fff;border:1px solid #e8d8a0;border-radius:8px;padding:14px;text-align:center;animation:lightBlink 1.8s infinite}
+@keyframes lightBlink{0%{box-shadow:0 0 0 #d4af37}50%{box-shadow:0 0 20px rgba(212,175,55,.45)}100%{box-shadow:0 0 0 #d4af37}}
+.rate b{font-size:20px;color:#1a0b2e;display:block;font-family:Arial}
+.liveDot{display:inline-block;width:9px;height:9px;background:#16a34a;border-radius:50%;animation:blinkDot .9s infinite}
+@keyframes blinkDot{0%{opacity:1}50%{opacity:.2}100%{opacity:1}}
+.up{color:#16a34a}.down{color:#c81e5b}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:#fff;border:1.5px solid #1a0b2e;color:#1a0b2e;padding:16px;border-radius:8px;text-align:center;font-weight:700;cursor:pointer;font-family:Arial;transition:.3s}
+.service:hover{background:#1a0b2e;color:#d4af37;transform:translateY(-2px)}
+.dollarBox{border:2px solid #d4af37;border-radius:10px;padding:20px;margin:14px 0;background:#fffdf0}
+.loanCard{border:1px solid #ddd;border-radius:8px;margin:12px 0;padding:18px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.3s}
+.loanCard:hover{border-color:#d4af37;box-shadow:0 8px 22px rgba(212,175,55,.25);transform:translateX(4px)}
+.loanCard b{color:#1a0b2e;font-size:19px;display:block}
+.loanCard span{font-size:13px;color:#666;font-family:Arial}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:6px;border:1px solid #ccc;font-family:Arial}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);overflow:auto;z-index:99}
+.modalBox{background:#fff;margin:0 auto;max-width:600px;min-height:100%;padding:24px;animation:slideIn .45s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+.badge{background:#1a0b2e;color:#d4af37;padding:5px 12px;border-radius:4px;font-size:12px;font-family:Arial}
+.pending{background:#fffdf0;border:1px solid #d4af37;padding:12px;border-radius:8px;margin-top:10px;font-family:Arial}
+.payBox{background:#fffdf0;border:1px solid #d4af37;padding:12px;border-radius:8px;margin:10px 0;font-family:Arial}
+.opt{display:flex;gap:8px;flex-wrap:wrap;font-family:Arial}
+.opt div{flex:1;min-width:100px;text-align:center;padding:11px;border:1px solid #ccc;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;color:#1a0b2e}
+.opt .active{background:#1a0b2e;color:#d4af37}
+footer{background:#1a0b2e;color:#fff;padding:34px 20px;text-align:center;border-top:3px solid #d4af37}
+footer p{font-family:Arial;font-size:14px;line-height:1.9}
+.hidden{display:none}
+.feeBox{background:#1a0b2e;color:#d4af37;padding:12px;border-radius:6px;margin:10px 0;text-align:center;font-family:Arial}
+.revealBtn{background:#fff;border:1.5px dashed #b8962e;color:#1a0b2e;padding:10px;border-radius:6px;width:100%;font-weight:700;cursor:pointer;font-family:Arial}
+.secret{font-size:20px;font-weight:900;color:#1a0b2e;text-align:center;font-family:Arial}
+.backBtn{background:#f0f0f0;border:none;color:#1a0b2e;padding:10px 16px;border-radius:6px;font-weight:700;cursor:pointer;margin-bottom:12px;font-family:Arial}
+.step{background:#fffdf0;border-left:3px solid #d4af37;padding:12px;border-radius:4px;margin:10px 0;font-family:Arial}
+.calc-result{background:#1a0b2e;color:#d4af37;padding:16px;border-radius:8px;text-align:center;margin-top:12px;font-family:Arial}
+.uniBox{background:#fffdf0;border:2px solid #d4af37;border-radius:8px;padding:14px;margin:12px 0}
+.convBox{background:#fffdf0;border:2px solid #d4af37;border-radius:10px;padding:16px;margin-top:14px}
+.pwBar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:6px 0}
+.pwBar div{height:100%;width:0;transition:.3s}
+</style></head>
+<body>
+<div id="splash"><div class="sLogo">FinB</div><h1>FinB SACCO</h1><p>MALAWI • BANKING THAT WORKS FOR YOU</p><div class="bar"><div></div></div></div>
+<div id="nyPopup"><div class="nyBox"><button class="nyClose" onclick="closeNY()">×</button><div style="font-size:40px">🎉</div><h2>Happy New Year<br>from FinB!</h2><p>Thank you for trusting FinB SACCO in 2026.<br>Save. Borrow. Grow with us this year.</p><button class="btn btnGold" onclick="closeNY()">Continue to FinB →</button></div></div>
+<div class="top"><div class="ticker" id="ticker">USD/MWK 4,200 ▲ &nbsp; GBP/MWK 5,450 ▲ &nbsp; EUR/MWK 4,800 ▼ &nbsp; ZAR/MWK 225 ▲ &nbsp; ZMW/MWK 165 ▼ &nbsp; AUD/MWK 2,750 ▲ &nbsp; CAD/MWK 2,950 ▲ &nbsp; CNY/MWK 580 ▼ &nbsp;</div></div>
+<header><div class="logoWrap"><div class="logoCircle">FinB</div><div class="logoText"><b>FinB</b><span>SACCO • MALAWI</span></div></div><a class="inqBtn" href="https://wa.me/265990061603?text=Hello%20FinB,%20I%20have%20an%20inquiry">Inquiries →</a></header>
+<div style="height:3px;background:linear-gradient(90deg,#d4af37,#fff,#d4af37)"></div>
+<div class="hero"><h1>Banking That<br><span>Works For You.</span></h1><p>Save. Borrow. Grow. Send Money. Pay Bills.</p><br><button class="btn btnGold" onclick="openModal('sendModal')">Send Money →</button><br><br><button class="btn btn2" onclick="openModal('accModal')">Open Account →</button></div><div class="section">
+<div class="card"><h2>Exchange Rates — FinB Rate</h2>
+<p style="font-size:12px"><span class="liveDot"></span> LIVE • FinB Rate</p>
+<div class="rates" id="rates"></div>
+<div class="convBox"><h3 style="color:#1a0b2e">💱 Forex Converter</h3>
+<p style="font-size:13px;margin:6px 0">Convert foreign currency to Kwacha at FinB Rate</p>
+<label style="font-family:Arial;font-size:13px">From Currency</label>
+<select id="convFrom" onchange="convert()"><option value="USD">USD — US Dollar</option><option value="GBP">GBP — British Pound</option><option value="EUR">EUR — Euro</option><option value="ZAR">ZAR — South African Rand</option><option value="ZMW">ZMW — Zambian Kwacha</option><option value="AUD">AUD — Australian Dollar</option><option value="CAD">CAD — Canadian Dollar</option><option value="CNY">CNY — Chinese Yuan</option></select>
+<label style="font-family:Arial;font-size:13px">Amount</label>
+<input type="number" id="convAmt" value="100" oninput="convert()" placeholder="e.g. 100">
+<div id="convResult" style="background:#1a0b2e;color:#d4af37;padding:14px;border-radius:8px;text-align:center;margin-top:10px;font-family:Arial;font-weight:700">100 USD = K420,000</div>
+<button class="btn btnGold" style="margin-top:10px" onclick="window.open('https://wa.me/265990061603?text=Hello FinB, I want to convert '+document.getElementById('convAmt').value+' '+document.getElementById('convFrom').value,'_blank')">Convert at FinB Rate →</button>
+</div>
+<p style="font-size:13px;margin-top:10px">FinB Rate gives you more Kwacha for your Dollar.</p></div>
+
+<div class="card"><h2>Quick Actions</h2>
+<div class="grid" style="margin-top:14px">
+<div class="service" onclick="openModal('accModal')">Open Account</div>
+<div class="service" onclick="openModal('sendModal')">Send Money</div>
+<div class="service" onclick="openModal('accModal')">Deposit</div>
+<div class="service" onclick="openModal('sendModal')">Transfer</div>
+<div class="service" onclick="alert('Pay Bills: ESCOM, Water Board, DSTv, School Fees - Ask FinB on WhatsApp')">Pay Bills</div>
+<div class="service" onclick="alert('Airtime & Data: All networks - Ask FinB on WhatsApp')">Airtime</div>
+</div></div>
+
+<div class="card"><h2>Accounts</h2>
+<p style="font-size:13px;color:#666">Tap an account to open it. Balances are shown inside — not on the main page.</p>
+<div class="loanCard" onclick="openModal('accModal')"><div><b>🇲🇼 Kwacha Account</b><span>Save, Send, Borrow in MWK • Tap to open →</span></div><div>→</div></div>
+<div class="loanCard" onclick="openModal('accModal');setAcc('usd')" style="border-color:#d4af37;background:#fffdf0"><div><b>🇺🇸 Dollar Account — ★ PREMIUM SPECIAL</b><span>Save in USD • For diaspora & business • Tap to open →</span></div><div>→</div></div>
+<button class="btn" onclick="openModal('accModal')">Open MWK or USD Account →</button></div>
+
+<div class="card"><h2>Protect & Save — Tap to Open</h2>
+<p style="font-size:13px;color:#666;margin:8px 0">Tap any one to see details. Not displayed openly.</p>
+<div class="loanCard" onclick="openProtect('savings')"><div><b>💰 Savings</b><span>Tap to see Savings plans →</span></div><div>→</div></div>
+<div class="loanCard" onclick="openProtect('medical')"><div><b>🏥 Medical Aid</b><span>Tap to see Medical cover →</span></div><div>→</div></div>
+<div class="loanCard" onclick="openProtect('funeral')"><div><b>🕊️ Funeral Cover</b><span>Tap to choose your cover →</span></div><div>→</div></div>
+</div>
+
+<div class="card"><h2>Loans — Tap to Open Full Page</h2>
+<p style="font-size:13px;color:#666;margin:8px 0">School and University are DIFFERENT</p>
+<div class="loanCard" onclick="openLoan('school')"><div><b>🎓 School Fees Loan</b><span>For CHILDREN • Primary & Secondary • Up to K2,000,000</span></div><div>→</div></div>
+<div class="loanCard" onclick="openLoan('uni')"><div><b>🏛️ University / College Loan</b><span>For STUDENTS • UNIMA, MUBAS, MUST... • Up to K5,000,000</span></div><div>→</div></div>
+<div class="loanCard" onclick="openLoan('business')"><div><b>💼 Business Loan</b><span>Up to K10,000,000 • 4% / month</span></div><div>→</div></div>
+<div class="loanCard" onclick="openLoan('emergency')"><div><b>🚨 Emergency Loan</b><span>Up to K500,000 • 6% / month • Same day</span></div><div>→</div></div>
+<div class="loanCard" onclick="openLoan('payday')" style="border-color:#d4af37;background:#fffdf0"><div><b>💸 Payday Loan — NEW</b><span>For Salaried Workers • Borrow against salary • Pay on payday • Up to K500,000</span></div><div>→</div></div>
+</div>
+
+<div class="card"><h2>Loan Calculator</h2>
+<label style="font-family:Arial">Loan Type</label>
+<select id="type" onchange="calc()"><option value="0.05">School / University - 5%</option><option value="0.04">Business - 4%</option><option value="0.06">Emergency - 6%</option><option value="0.08">Payday - 8%</option></select>
+<label style="font-family:Arial">Amount: <b id="amtLabel">K500,000</b></label>
+<input type="range" id="amt" min="50000" max="10000000" step="50000" value="500000" oninput="calc()">
+<label style="font-family:Arial">Months: <b id="monLabel">6 months</b></label>
+<input type="range" id="mon" min="1" max="24" value="6" oninput="calc()">
+<div class="calc-result"><div>Monthly Repayment</div><b id="monthly">K108,333</b><div style="font-size:14px">Interest: <span id="interest">K150,000</span> • Total: <span id="total">K650,000</span></div></div>
+</div>
+</div><div id="loanPage" class="modal"><div class="modalBox">
+<button class="backBtn" onclick="closeModal('loanPage')">← Back to Loans</button>
+<h2 style="color:#1a0b2e" id="loanTitle">Loan</h2>
+<p id="loanSubtitle" style="color:#666;margin:8px 0;font-family:Arial"></p>
+<div id="loanContent"></div>
+<div id="uniChoose" class="uniBox hidden"><b>🏛️ Choose Your University / College *</b>
+<select id="uniSelect" onchange="document.getElementById('uniChosen').innerText='You chose: '+this.value"><option>Select your University...</option><option>UNIMA - University of Malawi</option><option>MUBAS</option><option>LUANAR</option><option>MUST</option><option>KUHeS</option><option>MZUNI</option><option>DMI</option><option>Exploits University</option><option>NRC</option><option>University of Livingstonia</option><option>Other College</option></select>
+<p id="uniChosen" style="font-family:Arial;font-size:13px;color:#b8962e"></p>
+<label style="font-family:Arial;margin-top:10px">University Account Number (for direct deposit) *</label>
+<input id="uniAcc" placeholder="e.g. UNIMA Account / Student Account Number">
+<p style="font-family:Arial;font-size:12px;color:#666">FinB will deposit DIRECTLY to your university account.</p>
+<label style="font-family:Arial">Student ID Number *</label><input placeholder="Student ID Number">
+<label style="font-family:Arial">Upload Admission Letter *</label><input type="file">
+</div>
+<div id="paydayBox" class="uniBox hidden"><b>💸 Payday Loan — Extra Details</b><p style="font-family:Arial;font-size:13px">Borrow against your salary. Repay on payday.</p><input placeholder="Employer Name *"><input placeholder="Monthly Salary *"><label style="font-family:Arial">Upload Payslip *</label><input type="file"><label style="font-family:Arial">Upload Employer Letter *</label><input type="file"></div>
+<div class="step"><b>STEP 1:</b> Fill your details</div>
+<input id="loanName" placeholder="Full Name *">
+<input placeholder="Phone Number *">
+<input placeholder="Amount You Need *">
+<input placeholder="District / Location">
+<div class="step"><b>STEP 2:</b> Upload documents</div>
+<label style="font-family:Arial">Upload National ID</label><input type="file">
+<label style="font-family:Arial">Upload Supporting Document</label><input type="file">
+<div class="step"><b>STEP 3:</b> Guarantor</div>
+<input placeholder="Guarantor Name & Phone">
+<button class="btn btnGold" onclick="submitLoan()">Submit Loan Application →</button>
+<div id="loanResult"></div>
+</div></div>
+
+<div id="protectPage" class="modal"><div class="modalBox">
+<button class="backBtn" onclick="closeModal('protectPage')">← Back</button>
+<h2 style="color:#1a0b2e" id="protectTitle">Protect & Save</h2>
+<div id="protectContent"></div>
+<input placeholder="Full Name *"><input placeholder="Phone Number *">
+<button class="btn btnGold" onclick="alert('Thank you! FinB will call you about this plan.')">Enquire About This Plan →</button>
+</div></div>
+
+<div id="sendModal" class="modal"><div class="modalBox">
+<button class="backBtn" onclick="closeModal('sendModal')">← Back</button>
+<h2 style="color:#1a0b2e">Send Money</h2><p style="font-family:Arial;font-size:13px;color:#666">FinB will send in 10 minutes.</p>
+<label style="font-family:Arial">Send To:</label>
+<div class="opt"><div id="sFinb" class="active" onclick="setSend('finb')">FINB Account<br><small>FREE</small></div><div id="sAirtel" onclick="setSend('airtel')">Airtel Money</div><div id="sMpamba" onclick="setSend('mpamba')">TNM Mpamba</div><div id="sBank" onclick="setSend('bank')">Bank</div></div>
+<div id="sendFinbBox"><input placeholder="Receiver FINB Account Number"><input placeholder="Receiver Name"></div>
+<div id="sendMobileBox" class="hidden"><input placeholder="Receiver Phone e.g. 099..."><input placeholder="Receiver Name"></div>
+<div id="sendBankBox" class="hidden"><select><option>National Bank</option><option>NBS Bank</option><option>Standard Bank</option><option>EcoBank</option></select><input placeholder="Bank Account Number"><input placeholder="Account Name"></div>
+<label style="font-family:Arial">Amount (MWK)</label><input type="number" id="sendAmt" placeholder="e.g. 50000" oninput="calcFee()">
+<div class="feeBox" id="feeBox">Enter amount to see fee.<br>FINB to FINB = FREE</div>
+<label style="font-family:Arial">Your FINB PIN</label><input placeholder="4-digit PIN" type="password" maxlength="4">
+<button class="btn btnGold" onclick="doSend()">Send Money →</button>
+<div id="sendResult"></div>
+</div></div>
+
+<div id="accModal" class="modal"><div class="modalBox">
+<button class="backBtn" onclick="closeModal('accModal')">← Back</button>
+<h2 style="color:#1a0b2e">Open FinB Account</h2>
+<p style="font-family:Arial;font-size:13px;color:#666">Your account will be <b>PENDING</b> until FinB reviews and approves it. No account opens automatically.</p>
+<label style="font-family:Arial">Choose Account</label>
+<div class="opt"><div id="accMWK" class="active" onclick="setAcc('mwk')">MWK Account<br><small>Tap to see balance inside</small></div><div id="accUSD" onclick="setAcc('usd')">Dollar Account<br><small>★ Premium • Tap to see</small></div></div>
+<div id="accBalanceInfo" style="background:#fffdf0;border:1px solid #d4af37;padding:12px;border-radius:8px;font-family:Arial;margin:8px 0">Kwacha Account — Opening Balance: <b>K20,000</b></div>
+<input id="fullName" placeholder="Full Name *">
+<input placeholder="Phone Number *">
+<input placeholder="Home Address / District *">
+<input placeholder="Next of Kin Name & Phone *">
+<label style="font-family:Arial">Create Strong Password *</label>
+<input type="password" id="pw" placeholder="8+ characters, letters + numbers" oninput="checkPw()">
+<div class="pwBar"><div id="pwBarFill"></div></div>
+<p id="pwText" style="font-family:Arial;font-size:13px;color:#666">Password strength will show here</p>
+<input type="password" placeholder="Confirm Password *">
+<label style="font-family:Arial">Choose ID Type *</label>
+<div class="opt"><div id="idNat" class="active" onclick="setID('nat')">National ID</div><div id="idPass" onclick="setID('pass')">Passport</div><div id="idLic" onclick="setID('lic')">Licence</div></div>
+<input id="idNumber" placeholder="Enter National ID Number *">
+<label id="idUploadLabel" style="font-family:Arial">Scan / Upload National ID Photo *</label><input type="file" accept="image/*">
+<label style="font-family:Arial">Face Photo - Selfie Holding Your ID *</label><input type="file" accept="image/*">
+<label style="font-family:Arial">Account Type</label><select><option>Savings Account</option><option>Business Account</option></select>
+<h3 style="color:#1a0b2e;margin-top:12px">STEP 2 - PAY BOOK BALANCE - Tap to Reveal</h3>
+<div class="opt"><div id="payAirtel" class="active" onclick="setPay('airtel')">Airtel Money</div><div id="payTnm" onclick="setPay('tnm')">TNM Mpamba</div><div id="payBank" onclick="setPay('bank')">National Bank</div></div>
+<div id="payAirtelBox" class="payBox"><b>Airtel Money</b><br>Send <b id="payAmtAirtel">K20,000</b><br><button class="revealBtn" onclick="reveal(this,'0990061603')">Tap to Reveal Airtel Number</button></div>
+<div id="payTnmBox" class="payBox hidden"><b>TNM Mpamba</b><br>Send <b id="payAmtMpamba">K20,000</b><br><button class="revealBtn" onclick="reveal(this,'0896352252')">Tap to Reveal Mpamba Number</button></div>
+<div id="payBankBox" class="payBox hidden"><b>National Bank</b><br>Account Name: <b>FinB SACCO</b><br>Amount: <b id="payAmtBank">K20,000</b><br><button class="revealBtn" onclick="reveal(this,'1013041357')">Tap to Reveal Bank Number</button><br><span style="font-size:12px" id="bankNote">Use your Full Name as Reference.</span></div>
+<input id="txid" placeholder="Enter Transaction ID *">
+<button class="btn btnGold" onclick="submitAccount()">Submit For Approval →</button>
+<div id="accResult"></div>
+</div></div>
+
+<footer><h3>FinB <span style="color:#d4af37">SACCO MALAWI</span></h3>
+<div style="height:2px;background:#d4af37;width:80px;margin:12px auto"></div>
+<p><b>Head Office:</b> Blantyre, Malawi</p>
+<p><b>Phone / Inquiries:</b> 0990 061 603</p>
+<p><b>General:</b> info@finbsacco.com<br><b>Loans:</b> loans@finbsacco.com</p>
+<p>www.finb.co.mw • finbsacco.com</p>
+<p style="font-size:12px;opacity:.75">© 2026 FinB SACCO Malawi. All Rights Reserved.</p></footer>
+
+<script>
+// SPLASH + HAPPY NEW YEAR POPUP
+window.addEventListener('load',()=>{
+setTimeout(()=>{document.getElementById('splash').classList.add('hide')},1900);
+setTimeout(()=>{document.getElementById('nyPopup').classList.add('show')},2300);
+setTimeout(()=>{closeNY()},13000);
+setInterval(()=>{document.getElementById('nyPopup').classList.add('show');setTimeout(closeNY,10000)},300000);
+});
+function closeNY(){document.getElementById('nyPopup').classList.remove('show')}
+let obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.1});
+document.querySelectorAll('.card').forEach(c=>obs.observe(c));
+// RATES - ONLY FinB RATE - 8 CURRENCIES
+let finb={USD:4200,GBP:5450,EUR:4750,ZAR:225,ZMW:165,AUD:2750,CAD:2950,CNY:580};
+let rates={...finb};
+function updateTicker(){let h='';for(let k in rates){h+=`${k}/MWK ${rates[k].toFixed(1)} ${Math.random()>0.5?'▲':'▼'} &nbsp; `}document.getElementById('ticker').innerHTML=h+h}
+function renderRates(){let h='';let i=0;for(let k in rates){let ch=(Math.random()*4-2).toFixed(1);let a=ch>=0?'▲':'▼';let c=ch>=0?'up':'down';h+=`<div class="rate"><div style="font-family:Arial;font-size:12px;color:#666">${k}/MWK</div><b>${rates[k].toFixed(1)}</b><div class="${c}" style="font-family:Arial;font-size:13px">${a} ${Math.abs(ch)}% ● LIVE</div><small style="font-family:Arial;color:#888">FinB Rate</small></div>`;i++}document.getElementById('rates').innerHTML=h}
+function convert(){let cur=document.getElementById('convFrom').value;let amt=+document.getElementById('convAmt').value||0;let rate=rates[cur]||4200;let total=Math.round(amt*rate);document.getElementById('convResult').innerText=`${amt.toLocaleString()} ${cur} = K${total.toLocaleString()} at FinB Rate`}
+renderRates();updateTicker();convert();setInterval(()=>{for(let k in rates)rates[k]+=(Math.random()-0.5)*8;renderRates();updateTicker();convert()},3000);
+function reveal(b,n){b.outerHTML=`<div class="secret">${n}</div>`}
+function calc(){let a=+document.getElementById('amt').value;let m=+document.getElementById('mon').value;let r=+document.getElementById('type').value;document.getElementById('amtLabel').innerText='K'+a.toLocaleString();document.getElementById('monLabel').innerText=m+' months';let i=a*r*m;let t=a+i;document.getElementById('monthly').innerText='K'+Math.round(t/m).toLocaleString();document.getElementById('interest').innerText='K'+Math.round(i).toLocaleString();document.getElementById('total').innerText='K'+Math.round(t).toLocaleString()}
+calc();
+function checkPw(){let p=document.getElementById('pw').value;let fill=document.getElementById('pwBarFill');let txt=document.getElementById('pwText');let score=0;if(p.length>=8)score+=35;if(/[A-Z]/.test(p))score+=20;if(/[0-9]/.test(p))score+=25;if(/[^A-Za-z0-9]/.test(p))score+=20;fill.style.width=score+'%';if(score<40){fill.style.background='#e11d48';txt.innerText='Weak password — add 8+ characters, number & capital letter';txt.style.color='#e11d48'}else if(score<75){fill.style.background='#f59e0b';txt.innerText='Medium — almost strong, add symbol or capital';txt.style.color='#b45309'}else{fill.style.background='#16a34a';txt.innerText='Strong password ✓ Nice!';txt.style.color='#16a34a'}}
+function openModal(id){document.getElementById(id).style.display='block';window.scrollTo(0,0)}
+function closeModal(id){document.getElementById(id).style.display='none'}
+let loanData={
+school:{title:'School Fees Loan - For Children',sub:'Primary & Secondary • Up to K2,000,000 • 5% / month',html:'<div class="step"><b>Who:</b> Parents paying fees for CHILDREN in Primary / Secondary.</div><div class="step"><b>Requirements — Like a Bank:</b><br>• National ID (Parent)<br>• Proof of Income / Payslip<br>• School Invoice / Fee Structure<br>• Member for 3+ months<br>• 1 Guarantor with ID</div>'},
+uni:{title:'University / College Loan - For Students',sub:'For YOU as Student • Up to K5,000,000 • 5% / month',html:'<div class="step"><b>Who:</b> YOU - student at University / College. Different from School Fees.</div><div class="step"><b>Requirements — Like a Bank:</b><br>• National ID • Student ID<br>• Admission Letter • Fee Structure<br>• University Account Number — FinB deposits DIRECTLY to university<br>• 1 Guarantor • Face Photo</div>'},
+business:{title:'Business Loan',sub:'Up to K10,000,000 • 4% / month • 6-24 months',html:'<div class="step"><b>Requirements — Like a Bank:</b><br>• National ID • Business Registration Certificate<br>• 6 Months Bank / Mobile Money Statement<br>• Business Plan / Cash Flow<br>• Collateral or 2 Guarantors • Member 6+ months</div>'},
+emergency:{title:'Emergency Loan',sub:'Up to K500,000 • 6% / month • Same day',html:'<div class="step"><b>Requirements:</b><br>• National ID • Proof of Income<br>• Active Member • 1 Guarantor with ID</div>'},
+payday:{title:'Payday Loan — For Salaried Workers',sub:'Up to K500,000 • 8% / month • Repay on Payday',html:'<div class="step"><b>Who:</b> Salaried workers. Borrow against your salary, repay on payday.</div><div class="step"><b>Requirements — Like a Bank:</b><br>• National ID • Payslip (Latest)<br>• Employer Letter / Employment Contract<br>• 3 Months Bank Statement<br>• 1 Guarantor</div>'}
+};
+function openLoan(t){let d=loanData[t];document.getElementById('loanTitle').innerText=d.title;document.getElementById('loanSubtitle').innerText=d.sub;document.getElementById('loanContent').innerHTML=d.html;document.getElementById('loanResult').innerHTML='';document.getElementById('uniChoose').classList.toggle('hidden',t!=='uni');document.getElementById('paydayBox').classList.toggle('hidden',t!=='payday');openModal('loanPage')}
+function submitLoan(){let n=document.getElementById('loanName').value;if(!n){alert('Enter Full Name');return}document.getElementById('loanResult').innerHTML=`<div class="pending"><span class="badge">PENDING REVIEW</span><br><b>Thank you ${n}.</b><br>Application received. FinB will review and call you.</div>`}
+function openProtect(t){let title='',html='';if(t=='savings'){title='Savings — From K200,000';html='<div class="step"><b>Savings Plan</b><br>Start from <b>K200,000</b>. Save big, earn interest, withdraw anytime.<br><br>• Regular Savings: From K200,000<br>• Fixed Deposit: From K500,000 — higher interest<br>• Target Savings: Save for a goal</div>'}if(t=='medical'){title='Medical Aid — From K100,000';html='<div class="step"><b>Medical Cover</b><br>Start from <b>K100,000</b> cover.<br><br>• Hospital, Pharmacy, Clinic<br>• For you & family<br>• Choose: Individual / Family Cover</div>'}if(t=='funeral'){title='Funeral Cover — Choose Your Cover';html='<div class="step"><b>Choose Your Cover:</b><br>• Basic: K5,000/month — Cover K500,000<br>• Standard: K10,000/month — Cover K1,000,000<br>• Premium: K20,000/month — Cover K2,500,000<br><br>Payout within 24hrs. Dignity for your family.</div>'}document.getElementById('protectTitle').innerText=title;document.getElementById('protectContent').innerHTML=html;openModal('protectPage')}
+let sendType='finb';let accType='mwk';
+function setSend(t){sendType=t;['sFinb','sAirtel','sMpamba','sBank'].forEach(id=>document.getElementById(id).classList.remove('active'));if(t=='finb')document.getElementById('sFinb').classList.add('active');if(t=='airtel')document.getElementById('sAirtel').classList.add('active');if(t=='mpamba')document.getElementById('sMpamba').classList.add('active');if(t=='bank')document.getElementById('sBank').classList.add('active');document.getElementById('sendFinbBox').classList.toggle('hidden',t!=='finb');document.getElementById('sendMobileBox').classList.toggle('hidden',!(t=='airtel'||t=='mpamba'));document.getElementById('sendBankBox').classList.toggle('hidden',t!=='bank');calcFee()}
+function calcFee(){let a=+document.getElementById('sendAmt').value||0;let f=0;let l='';if(sendType=='finb'){f=0;l='FINB to FINB = FREE'}else if(sendType=='airtel'||sendType=='mpamba'){if(a<=10000)f=100;else if(a<=100000)f=500;else if(a<=500000)f=1000;else f=1500;l=(sendType=='airtel'?'Airtel':'Mpamba')+' Fee'}else{if(a<=100000)f=1000;else if(a<=500000)f=1500;else f=2000;l='Bank Fee'}document.getElementById('feeBox').innerHTML=`Amount: <b>K${a.toLocaleString()}</b> • ${l}: <b>K${f.toLocaleString()}</b><br>Total: <b>K${(a+f).toLocaleString()}</b>`}
+function doSend(){let a=+document.getElementById('sendAmt').value||0;if(!a){alert('Enter amount');return}let f=0;if(sendType!=='finb'){if(sendType=='airtel'||sendType=='mpamba'){if(a<=10000)f=100;else if(a<=100000)f=500;else if(a<=500000)f=1000;else f=1500}else{if(a<=100000)f=1000;else if(a<=500000)f=1500;else f=2000}}let d=sendType=='finb'?'FINB Account':sendType=='airtel'?'Airtel Money':sendType=='mpamba'?'TNM Mpamba':'Bank';document.getElementById('sendResult').innerHTML=`<div class="pending"><span class="badge">PROCESSING</span><br>Sending <b>K${a.toLocaleString()}</b> to <b>${d}</b><br>Fee: <b>K${f.toLocaleString()}</b><br><b>FINB will send in 10 minutes.</b></div>`}
+function setAcc(t){accType=t;document.getElementById('accMWK').classList.toggle('active',t=='mwk');document.getElementById('accUSD').classList.toggle('active',t=='usd');let b=t=='mwk'?'K20,000':'$20';let info=t=='mwk'?'Kwacha Account — Opening Balance: <b>K20,000</b>':'Dollar Account — Opening Balance: <b>$20</b> — Premium Special';document.getElementById('accBalanceInfo').innerHTML=info;document.getElementById('payAmtAirtel').innerText=b;document.getElementById('payAmtMpamba').innerText=b;document.getElementById('payAmtBank').innerText=b;document.getElementById('bankNote').innerText=t=='usd'?'Use Full Name as Reference. Dollar: Pay $20 equivalent.':'Use Full Name as Reference.'}
+function setID(t){['idNat','idPass','idLic'].forEach(id=>document.getElementById(id).classList.remove('active'));if(t=='nat'){document.getElementById('idNat').classList.add('active');document.getElementById('idNumber').placeholder='Enter National ID Number *';document.getElementById('idUploadLabel').innerText='Scan / Upload National ID Photo *'}if(t=='pass'){document.getElementById('idPass').classList.add('active');document.getElementById('idNumber').placeholder='Enter Passport Number *';document.getElementById('idUploadLabel').innerText='Scan / Upload Passport Photo *'}if(t=='lic'){document.getElementById('idLic').classList.add('active');document.getElementById('idNumber').placeholder='Enter Licence Number *';document.getElementById('idUploadLabel').innerText='Scan / Upload Licence Photo *'}}
+function setPay(p){['payAirtel','payTnm','payBank'].forEach(id=>document.getElementById(id).classList.remove('active'));['payAirtelBox','payTnmBox','payBankBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));if(p=='airtel'){document.getElementById('payAirtel').classList.add('active');document.getElementById('payAirtelBox').classList.remove('hidden')}if(p=='tnm'){document.getElementById('payTnm').classList.add('active');document.getElementById('payTnmBox').classList.remove('hidden')}if(p=='bank'){document.getElementById('payBank').classList.add('active');document.getElementById('payBankBox').classList.remove('hidden')}}
+function submitAccount(){let n=document.getElementById('fullName').value;let tx=document.getElementById('txid').value;let idN=document.getElementById('idNumber').value;if(!n||!tx||!idN){alert('Fill Name, ID Number and Transaction ID');return}let num='FINB-2026-'+Math.floor(100000+Math.random()*899999);let b=accType=='mwk'?'K20,000':'$20';document.getElementById('accResult').innerHTML=`<div class="pending"><span class="badge">PENDING — WAITING FOR APPROVAL</span><br><b>Hi ${n}</b><br>Your application is <b>PENDING</b>. No account opened yet.<br><br>Temporary Ref: <b>${num}</b><br>Type: <b>${accType=='mwk'?'MWK Account':'Dollar Account'}</b><br>Opening: <b>${b}</b><br>Ref: <b>${tx}</b><br><br>FinB will review and approve. Wait for SMS/WhatsApp.</div>`}
+</script></body></html>
