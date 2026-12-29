@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinB SACCO Malawi | PIN Yako? Chinsinsi Chako! - finbsacco.com</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f2fb;color:#222}
+.top{background:#e11d48;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:800;font-size:14px;text-align:center}
+.ticker{display:inline-block;animation:scroll 22s linear infinite}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+header{background:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #5b2d8e;position:sticky;top:0;z-index:20}
+.logo{font-size:28px;font-weight:900;color:#5b2d8e}.logo span{color:#e11d48;font-size:12px;display:block;letter-spacing:1px}
+.btn{background:#5b2d8e;color:#fff;padding:13px 18px;border:none;border-radius:20px;font-weight:bold;cursor:pointer;width:100%;font-size:16px}
+.waBtn{background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;font-weight:bold;text-decoration:none;display:inline-block;text-align:center}
+.hero{padding:30px 20px;text-align:center;background:linear-gradient(180deg,#5b2d8e,#8b3dff);color:#fff}
+.hero h1{font-size:32px}.hero p{margin:12px 0;color:#f1e8ff}
+.scam{background:#fff1f2;border:3px solid #e11d48;border-radius:16px;padding:18px;margin:15px;text-align:center}
+.scam h2{color:#e11d48}.icons{display:flex;justify-content:center;gap:12px;margin:12px 0}.icon{background:#5b2d8e;color:#fff;width:80px;height:80px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900}
+.card{background:#fff;margin:15px;border:1px solid #e5d5ff;border-radius:15px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.card h2{color:#5b2d8e;margin-bottom:10px}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rate{background:#f6f2fb;border:1px solid #e5d5ff;padding:12px;border-radius:10px;text-align:center}
+.rate b{color:#5b2d8e;font-size:18px}.up{color:#16a34a}.down{color:#e11d48}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{background:#5b2d8e;color:#fff;padding:15px;border-radius:12px;text-align:center;font-weight:bold;cursor:pointer}
+.loan{border-left:4px solid #5b2d8e;background:#f6f2fb;padding:14px;margin:10px 0;border-radius:10px}
+.loan h3{color:#5b2d8e}
+input[type=range]{width:100%;accent-color:#5b2d8e}
+.calc-result{background:#5b2d8e;color:#fff;padding:15px;border-radius:12px;text-align:center;margin-top:12px}
+.calc-result b{font-size:26px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:8px;border:1px solid #ccc;background:#fff;color:#222}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);overflow:auto;z-index:99}
+.modalBox{background:#fff;margin:20px auto;max-width:560px;padding:20px;border:3px solid #5b2d8e;border-radius:15px;color:#222}
+.badge{background:#facc15;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.pending{background:#fff7cc;border:1px solid #5b2d8e;padding:12px;border-radius:10px;margin-top:10px}
+.payBox{background:#f6f2fb;border:1px solid #5b2d8e;padding:12px;border-radius:10px;margin:10px 0}
+.opt{display:flex;gap:8px;flex-wrap:wrap}.opt div{flex:1;min-width:100px;text-align:center;padding:10px;border:1px solid #ccc;border-radius:10px;cursor:pointer;font-size:13px;font-weight:bold}.opt .active{background:#5b2d8e;color:#fff}
+footer{text-align:center;padding:20px;color:#fff;background:#2a1045;font-size:13px}
+footer a{color:#facc15;text-decoration:none}
+.hidden{display:none}
+.feeBox{background:#5b2d8e;color:#fff;padding:12px;border-radius:10px;margin:10px 0;text-align:center}
+.contactBox{background:#f6f2fb;border:1px solid #5b2d8e;border-radius:10px;padding:14px;margin-top:10px}
+</style></head>
+<body>
+<div class="top"><div class="ticker">⚠️ BEWARE OF SCAMMERS - CHENJERANI! &nbsp; PIN Yako? Chinsinsi Chako! &nbsp; FinB will NEVER ask for your PIN / Password / OTP &nbsp; ⚠️ BEWARE OF SCAMMERS &nbsp;</div></div>
+<header><div class="logo">FinB<span>FINB SACCO • MALAWI</span></div><a class="waBtn" href="https://wa.me/265990061603?text=Hello%20FinB%20SACCO">💬 WhatsApp</a></header>
+<div class="hero"><h1>Banking That Works For You.</h1><p>Save. Borrow. Grow. Send Money. Pay Bills.</p><p style="font-size:13px">Head Office: Blantyre, Malawi • www.finb.co.mw</p><br><button class="btn" style="background:#facc15;color:#000" onclick="openModal('sendModal')">💸 Send Money →</button><br><br><button class="btn" style="background:#fff;color:#5b2d8e" onclick="openModal('accModal')">🏦 Open Account - K20,000 / $20</button><br><br><a class="waBtn" href="https://wa.me/265990061603?text=Hello%20FinB%20SACCO%2C%20I%20want%20to%20join">Chat on WhatsApp →</a></div>
+
+<div class="scam">
+<h2>🚨 BEWARE OF SCAMMERS - CHENJERANI!</h2>
+<p style="font-weight:900;margin:6px 0">PIN Yako? Chinsinsi Chako!</p>
+<div class="icons"><div class="icon">🚫<small>PIN</small></div><div class="icon">🚫<small>PASSWORD</small></div><div class="icon">🚫<small>OTP</small></div></div>
+<p><b>Do NOT share your PIN, password or OTP with anyone, even if they claim to be from FinB.</b></p>
+<p style="margin-top:8px">Usagawane PIN, password kapena OTP yako ndi aliyense, ngakhale akunena kuti ndi ochokera ku FinB.</p>
+<p style="margin-top:8px;background:#ffe4e6;padding:8px;border-radius:8px;color:#be123c;font-weight:800">If someone asks for your PIN — It's a SCAM! Report: 0990 061 603</p>
+</div>
+
+<div class="card"><h2>💱 Live Exchange Rates - MWK</h2><p style="font-size:12px;color:#777">Live • Updates every 3 seconds</p><div class="rates" id="rates"></div></div>
+<div class="card"><h2>Quick Actions</h2><div class="grid">
+<div class="service" onclick="openModal('accModal')">🏦 Open Account</div>
+<div class="service" onclick="openModal('sendModal')">💸 Send Money</div>
+<div class="service" onclick="openModal('accModal')">💰 Deposit</div>
+<div class="service" onclick="openModal('sendModal')">🔄 Transfer</div>
+<div class="service" onclick="alert('Pay Bills: ESCOM, Water Board, DSTv, School Fees - Ask FINB on WhatsApp')">🧾 Pay Bills</div>
+<div class="service" onclick="alert('Airtime & Data: All networks - Ask FINB on WhatsApp')">📱 Airtime</div></div></div>
+<div class="card"><h2>💰 Accounts</h2>
+<p><b style="color:#5b2d8e">Kwacha Account:</b> Book Balance K20,000 • Save, Send, Borrow in MWK</p><br>
+<p><b style="color:#5b2d8e">Dollar Account:</b> Book Balance $20 • Save in USD, for diaspora & business. Convert at live rate.</p><br>
+<button class="btn" onclick="openModal('accModal')">Open MWK or USD Account →</button></div>
+<div class="card"><h2>🛡️ Protect & Save</h2>
+<p><b style="color:#5b2d8e">Savings:</b> Save from K1,000. Earn interest. Withdraw anytime.</p><br>
+<p><b style="color:#5b2d8e">Medical Aid:</b> Cover for you & family. Hospital, pharmacy, clinic.</p><br>
+<p><b style="color:#5b2d8e">Funeral Cover:</b> From K2,000/month. Payout within 24hrs. Dignity for your family.</p></div>
+<div class="card"><h2>💳 Loans</h2>
+<div class="loan"><h3>🎓 School Fees Loan</h3><p>Up to K2,000,000 • 5% / month • 3-12 months</p><p><b>Requirements:</b> National ID, Member 3+ months, School Invoice, Payslip, 1 Guarantor</p></div>
+<div class="loan"><h3>🎓 University / College Loan</h3><p>Up to K5,000,000 • 5% / month</p><p><b>Requirements:</b> National ID, Student ID, Admission Letter, Fee Structure, 1 Guarantor, Face Photo</p><p style="font-size:13px;color:#666">Colleges: UNIMA, MUBAS, LUANAR, MUST, KUHeS, MZUNI, DMI, Exploits, NRC, Livingstonia</p></div>
+<div class="loan"><h3>💼 Business Loan</h3><p>Up to K10,000,000 • 4% / month • 6-24 months</p><p><b>Requirements:</b> National ID, Business Certificate, 6 Months Bank / Mobile Money Statement, Business Plan, Collateral or 2 Guarantors, Member 6+ months</p></div>
+<div class="loan"><h3>🚨 Emergency Loan</h3><p>Up to K500,000 • 6% / month • Same day approval</p><p><b>Requirements:</b> National ID, Active Member, 1 Guarantor</p></div>
+<button class="btn" onclick="openModal('loanModal')">Apply For Loan →</button></div>
+<div class="card"><h2>🧮 Loan Calculator - Changes Automatically</h2>
+<label>Loan Type</label><select id="type" onchange="calc()"><option value="0.05">School Fees / University - 5% / month</option><option value="0.04">Business - 4% / month</option><option value="0.06">Emergency - 6% / month</option></select>
+<label>Amount: <b id="amtLabel">K500,000</b></label><input type="range" id="amt" min="50000" max="10000000" step="50000" value="500000" oninput="calc()">
+<label>Months: <b id="monLabel">6 months</b></label><input type="range" id="mon" min="1" max="24" step="1" value="6" oninput="calc()">
+<div class="calc-result"><div>Monthly Repayment</div><b id="monthly">K108,333</b><div style="margin-top:8px;font-size:14px">Interest: <span id="interest">K150,000</span> • Total To Pay: <span id="total">K650,000</span></div></div></div>
+<div class="card"><h2>📞 Contact FinB SACCO</h2><div class="contactBox">
+<b style="color:#5b2d8e">Head Office:</b> Blantyre, Malawi<br><br>
+<b style="color:#5b2d8e">WhatsApp / Call:</b> 0990061603<br>
+<b style="color:#5b2d8e">Airtel Money:</b> 0990061603<br>
+<b style="color:#5b2d8e">TNM Mpamba:</b> 0896352252<br>
+<b style="color:#5b2d8e">National Bank:</b> 1013041357 - FINB SACCO<br><span style="font-size:12px;color:#888">(Account holder: Deborah Denga - for bank verification)</span><br><br>
+<b style="color:#5b2d8e">General:</b> info@finbsacco.com<br>
+<b style="color:#5b2d8e">Loans:</b> loans@finbsacco.com<br>
+<b style="color:#5b2d8e">Manager:</b> manager@finb.co.mw<br>
+<b style="color:#5b2d8e">Website:</b> www.finb.co.mw<br><br>
+<a class="waBtn" href="https://wa.me/265990061603?text=Hello%20FinB%20SACCO">💬 Chat on WhatsApp Now</a>
+</div></div>
+<div id="sendModal" class="modal"><div class="modalBox">
+<h2 style="color:#5b2d8e">💸 Send Money</h2><p style="font-size:13px;color:#777">FINB will send in 10 minutes. Fast & Secure.</p>
+<p style="background:#fff1f2;color:#be123c;padding:8px;border-radius:8px;font-weight:700;font-size:13px">⚠️ NEVER share your PIN with anyone. FinB will NEVER ask for it.</p>
+<label>Send To:</label>
+<div class="opt"><div id="sFinb" class="active" onclick="setSend('finb')">FINB Account<br><small>FREE</small></div><div id="sAirtel" onclick="setSend('airtel')">Airtel Money</div><div id="sMpamba" onclick="setSend('mpamba')">TNM Mpamba</div><div id="sBank" onclick="setSend('bank')">Bank</div></div>
+<div id="sendFinbBox"><input placeholder="Receiver FINB Account Number e.g. FINB-2026-..."><input placeholder="Receiver Name"></div>
+<div id="sendMobileBox" class="hidden"><input placeholder="Receiver Phone e.g. 099..."><input placeholder="Receiver Name"></div>
+<div id="sendBankBox" class="hidden"><label>Choose Bank</label><select><option>National Bank</option><option>NBS Bank</option><option>Standard Bank</option><option>EcoBank</option></select><input placeholder="Bank Account Number"><input placeholder="Account Name"></div>
+<label>Amount (MWK)</label><input type="number" id="sendAmt" placeholder="e.g. 50000" oninput="calcFee()">
+<div class="feeBox" id="feeBox">Enter amount to see fee automatically.<br>FINB to FINB = FREE</div>
+<label>Your FINB PIN</label><input placeholder="4-digit PIN" type="password" maxlength="4">
+<button class="btn" onclick="doSend()">Send Money →</button>
+<div id="sendResult"></div>
+<button onclick="closeModal('sendModal')" style="background:none;border:none;color:#888;margin-top:10px;width:100%">Close</button>
+</div></div>
+<div id="accModal" class="modal"><div class="modalBox">
+<h2 style="color:#5b2d8e">🏦 Open FinB Account</h2><p style="font-size:13px;color:#777">Account = <b>PENDING</b> until FinB verifies your payment. No one can cheat - FinB checks real payment.</p>
+<label>Choose Account Currency</label>
+<div class="opt"><div id="accMWK" class="active" onclick="setAcc('mwk')">🇲🇼 MWK Account<br><small>Book Balance K20,000</small></div><div id="accUSD" onclick="setAcc('usd')">🇺🇸 Dollar Account<br><small>Book Balance $20</small></div></div>
+<input id="fullName" placeholder="Full Name *">
+<input placeholder="Phone Number *">
+<input placeholder="Home Address / District *">
+<input placeholder="Next of Kin Name & Phone *">
+<label>Choose ID Type *</label>
+<div class="opt"><div id="idNat" class="active" onclick="setID('nat')">🪪 National ID</div><div id="idPass" onclick="setID('pass')">🛂 Passport</div><div id="idLic" onclick="setID('lic')">🚗 Licence</div></div>
+<input id="idNumber" placeholder="Enter National ID Number *">
+<label id="idUploadLabel">📸 Scan / Upload National ID Photo *</label><input type="file" accept="image/*" capture="environment">
+<label>🤳 Face Photo - Selfie Holding Your ID *</label><input type="file" accept="image/*" capture="user">
+<p style="font-size:12px;color:#777">For safety: Hold ID next to face so FinB can see Face = ID Face.</p>
+<label>Account Type</label><select><option>Savings Account</option><option>Business Account</option></select>
+<h3 style="color:#5b2d8e;margin-top:12px">STEP 2 - PAY BOOK BALANCE</h3>
+<div class="opt"><div id="payAirtel" class="active" onclick="setPay('airtel')">Airtel Money</div><div id="payTnm" onclick="setPay('tnm')">TNM Mpamba</div><div id="payBank" onclick="setPay('bank')">National Bank</div></div>
+<div id="payAirtelBox" class="payBox"><b>Airtel Money</b><br>Send <b id="payAmtAirtel">K20,000</b> to: <b style="color:#5b2d8e;font-size:18px">0990061603</b><br>Name: FinB SACCO</div>
+<div id="payTnmBox" class="payBox hidden"><b>TNM Mpamba</b><br>Send <b id="payAmtMpamba">K20,000</b> to: <b style="color:#5b2d8e;font-size:18px">0896352252</b><br>Name: FinB SACCO</div>
+<div id="payBankBox" class="payBox hidden"><b>National Bank Transfer</b><br>Account Name: <b>FinB SACCO</b><br><span style="font-size:12px;color:#888">(Account holder: Deborah Denga)</span><br>Account Number: <b style="color:#5b2d8e;font-size:18px">1013041357</b><br>Bank: National Bank<br>Amount: <b id="payAmtBank">K20,000</b><br>Use your Full Name as Reference.</div>
+<input id="txid" placeholder="Enter Transaction ID / Bank Reference *">
+<button class="btn" onclick="submitAccount()">Submit For Approval →</button>
+<div id="accResult"></div>
+<button onclick="closeModal('accModal')" style="background:none;border:none;color:#888;margin-top:10px;width:100%">Close</button>
+</div></div>
+<div id="loanModal" class="modal"><div class="modalBox">
+<h2 style="color:#5b2d8e">💳 Choose Loan Type</h2>
+<label>Loan Type</label><select id="loanType" onchange="showLoan()"><option value="school">🎓 School Fees Loan</option><option value="uni">🎓 University / College Loan</option><option value="business">💼 Business Loan</option><option value="emergency">🚨 Emergency Loan</option></select>
+<div id="schoolF"><p><b>Requirements:</b> National ID, Member 3+ months, School Invoice, Payslip, 1 Guarantor</p><input placeholder="School Name"><input placeholder="Child Name & Class / Form"><input placeholder="Amount Needed"></div>
+<div id="uniF" class="hidden"><p><b>Requirements:</b> National ID, Student ID, Admission Letter, Fee Structure, 1 Guarantor, Face Photo</p><label>College / University in Malawi</label><select><option>UNIMA - University of Malawi</option><option>MUBAS - Polytechnic</option><option>LUANAR</option><option>MUST</option><option>KUHeS - College of Medicine</option><option>MZUNI - Mzuzu University</option><option>DMI - DMI St John The Baptist</option><option>Exploits University</option><option>NRC - Natural Resources College</option><option>University of Livingstonia</option><option>Other College</option></select><input placeholder="Student ID Number *"><input placeholder="Course / Programme"><input placeholder="Year of Study"><label>Upload Admission Letter</label><input type="file"><label>Upload Student ID Card</label><input type="file"></div>
+<div id="busF" class="hidden"><p><b>Requirements:</b> National ID, Business Certificate, 6 Months Statement, Business Plan, Collateral or 2 Guarantors, Member 6+ months</p><input placeholder="Business Name"><input placeholder="Business Location"><label>Upload Business Certificate *</label><input type="file"><label>Upload National ID *</label><input type="file"><label>Upload Face Photo (Face ID) *</label><input type="file" accept="image/*"><input placeholder="Loan Amount Needed"></div>
+<div id="emerF" class="hidden"><p><b>Requirements:</b> National ID, Active Member, 1 Guarantor</p><input placeholder="Amount Needed"><input placeholder="Reason for Emergency"></div>
+<p style="font-size:12px;color:#777;margin-top:10px">Questions? Email loans@finbsacco.com or WhatsApp 0990061603</p>
+<button class="btn" onclick="alert('Loan application submitted as PENDING. FinB will review & call you.')">Submit Loan Application →</button>
+<button onclick="closeModal('loanModal')" style="background:none;border:none;color:#888;margin-top:10px;width:100%">Close</button>
+</div></div>
+<footer>© 2026 FinB SACCO Malawi • Head Office: Blantyre, Malawi • www.finb.co.mw • finbsacco.com<br>info@finbsacco.com • loans@finbsacco.com • manager@finb.co.mw<br><b style="color:#facc15">PIN Yako? Chinsinsi Chako! FinB will NEVER ask for your PIN.</b></footer>
+<script>
+let rates={USD:1745,GBP:2210,EUR:1890,ZAR:96.5,ZMW:68.2};
+function renderRates(){let h='';for(let k in rates){let ch=(Math.random()*4-2).toFixed(1);let a=ch>=0?'▲':'▼';let c=ch>=0?'up':'down';h+=`<div class="rate"><div>${k}/MWK</div><b>${rates[k].toFixed(1)}</b><div class="${c}">${a} ${Math.abs(ch)}%</div></div>`}document.getElementById('rates').innerHTML=h}
+renderRates();setInterval(()=>{for(let k in rates)rates[k]+=(Math.random()-0.5)*3;renderRates()},3000);
+function calc(){let amt=+document.getElementById('amt').value;let mon=+document.getElementById('mon').value;let r=+document.getElementById('type').value;document.getElementById('amtLabel').innerText='K'+amt.toLocaleString();document.getElementById('monLabel').innerText=mon+' months';let interest=amt*r*mon;let total=amt+interest;document.getElementById('monthly').innerText='K'+Math.round(total/mon).toLocaleString();document.getElementById('interest').innerText='K'+Math.round(interest).toLocaleString();document.getElementById('total').innerText='K'+Math.round(total).toLocaleString()}
+calc();
+function openModal(id){document.getElementById(id).style.display='block'}
+function closeModal(id){document.getElementById(id).style.display='none'}
+let sendType='finb';let accType='mwk';
+function setSend(t){sendType=t;['sFinb','sAirtel','sMpamba','sBank'].forEach(id=>document.getElementById(id).classList.remove('active'));if(t=='finb')document.getElementById('sFinb').classList.add('active');if(t=='airtel')document.getElementById('sAirtel').classList.add('active');if(t=='mpamba')document.getElementById('sMpamba').classList.add('active');if(t=='bank')document.getElementById('sBank').classList.add('active');document.getElementById('sendFinbBox').classList.toggle('hidden',t!=='finb');document.getElementById('sendMobileBox').classList.toggle('hidden',!(t=='airtel'||t=='mpamba'));document.getElementById('sendBankBox').classList.toggle('hidden',t!=='bank');calcFee()}
+function calcFee(){let amt=+document.getElementById('sendAmt').value||0;let fee=0;let label='';if(sendType=='finb'){fee=0;label='FINB to FINB = FREE'}else if(sendType=='airtel'||sendType=='mpamba'){if(amt<=10000)fee=100;else if(amt<=100000)fee=500;else if(amt<=500000)fee=1000;else fee=1500;label=(sendType=='airtel'?'Airtel Money':'TNM Mpamba')+' Fee'}else{if(amt<=100000)fee=1000;else if(amt<=500000)fee=1500;else fee=2000;label='Bank Fee'}let total=amt+fee;document.getElementById('feeBox').innerHTML=`Amount: <b>K${amt.toLocaleString()}</b> • ${label}: <b>K${fee.toLocaleString()}</b><br>Total from you: <b>K${total.toLocaleString()}</b><br>Receiver gets: <b>K${amt.toLocaleString()}</b>`}
+function doSend(){let amt=+document.getElementById('sendAmt').value||0;if(!amt){alert('Enter amount');return}let fee=0;if(sendType!=='finb'){if(sendType=='airtel'||sendType=='mpamba'){if(amt<=10000)fee=100;else if(amt<=100000)fee=500;else if(amt<=500000)fee=1000;else fee=1500}else{if(amt<=100000)fee=1000;else if(amt<=500000)fee=1500;else fee=2000}}let dest=sendType=='finb'?'FINB Account':sendType=='airtel'?'Airtel Money':sendType=='mpamba'?'TNM Mpamba':'Bank (National / NBS / Standard / EcoBank)';document.getElementById('sendResult').innerHTML=`<div class="pending"><span class="badge">⏳ FINB IS PROCESSING</span><br><br>Sending <b>K${amt.toLocaleString()}</b> to <b>${dest}</b><br>Fee: <b>K${fee.toLocaleString()}</b> • Total: <b>K${(amt+fee).toLocaleString()}</b><br><br><b>FINB will send in 10 minutes.</b><br>You will get SMS when sent.</div>`}
+function setAcc(t){accType=t;document.getElementById('accMWK').classList.toggle('active',t=='mwk');document.getElementById('accUSD').classList.toggle('active',t=='usd');let bal=t=='mwk'?'K20,000':'$20';document.getElementById('payAmtAirtel').innerText=bal;document.getElementById('payAmtMpamba').innerText=bal;document.getElementById('payAmtBank').innerText=bal}
+function setID(t){['idNat','idPass','idLic'].forEach(id=>document.getElementById(id).classList.remove('active'));if(t=='nat'){document.getElementById('idNat').classList.add('active');document.getElementById('idNumber').placeholder='Enter National ID Number *';document.getElementById('idUploadLabel').innerText='📸 Scan / Upload National ID Photo *'}if(t=='pass'){document.getElementById('idPass').classList.add('active');document.getElementById('idNumber').placeholder='Enter Passport Number *';document.getElementById('idUploadLabel').innerText='📸 Scan / Upload Passport Photo *'}if(t=='lic'){document.getElementById('idLic').classList.add('active');document.getElementById('idNumber').placeholder='Enter Driver Licence Number *';document.getElementById('idUploadLabel').innerText='📸 Scan / Upload Driver Licence Photo *'}}
+function setPay(p){['payAirtel','payTnm','payBank'].forEach(id=>document.getElementById(id).classList.remove('active'));['payAirtelBox','payTnmBox','payBankBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));if(p=='airtel'){document.getElementById('payAirtel').classList.add('active');document.getElementById('payAirtelBox').classList.remove('hidden')}if(p=='tnm'){document.getElementById('payTnm').classList.add('active');document.getElementById('payTnmBox').classList.remove('hidden')}if(p=='bank'){document.getElementById('payBank').classList.add('active');document.getElementById('payBankBox').classList.remove('hidden')}}
+function showLoan(){let v=document.getElementById('loanType').value;['schoolF','uniF','busF','emerF'].forEach(id=>document.getElementById(id).classList.add('hidden'));if(v=='school')document.getElementById('schoolF').classList.remove('hidden');if(v=='uni')document.getElementById('uniF').classList.remove('hidden');if(v=='business')document.getElementById('busF').classList.remove('hidden');if(v=='emergency')document.getElementById('emerF').classList.remove('hidden')}
+function submitAccount(){let name=document.getElementById('fullName').value;let tx=document.getElementById('txid').value;let idNum=document.getElementById('idNumber').value;if(!name||!tx||!idNum){alert('Please fill Name, ID Number and Transaction ID');return}let payName='Airtel Money 0990061603';let num='FINB-2026-'+Math.floor(100000+Math.random()*899999);let bal=accType=='mwk'?'K20,000':'$20';document.getElementById('accResult').innerHTML=`<div class="pending"><span class="badge">⏳ PENDING - FINB WILL REVIEW</span><br><br><b>Hi ${name},</b><br>Application received.<br><br>Temporary Account: <b style="color:#5b2d8e">${num}</b><br>Account Type: <b>${accType=='mwk'?'MWK Account':'Dollar Account'}</b><br>Book Balance to verify: <b>${bal}</b><br>Reference: <b>${tx}</b><br><br>FinB will verify payment in ${payName} / Bank. If real, FinB will approve. Wait for SMS/WhatsApp from Head Office Blantyre.</div>`}
+</script></body></html>
