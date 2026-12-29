@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FinB Money — Send, Save, Borrow | Malawi</title><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#f7f5f0;color:#14101f}
+.top{background:linear-gradient(135deg,#0f0522,#1a0b2e 55%,#7a1010);color:#fff;padding:18px 16px 20px;text-align:center}
+.top h1{font-size:34px;letter-spacing:1px}.top h1 span{color:#f5d76e}.top p{font-size:12px;letter-spacing:2px;color:#ffe9a8;margin-top:4px}
+.ticker{background:#0f0522;color:#fff;overflow:hidden;white-space:nowrap;border-bottom:3px solid #d4af37}.ticker div{display:inline-block;padding:7px 0;font-size:12px;font-weight:700;animation:tick 16s linear infinite}.ticker b{color:#f5d76e}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{max-width:680px;margin:0 auto;padding:14px}
+#greet{font-size:21px;font-weight:800;text-align:center;margin:10px 0;transition:opacity .5s}.fade{opacity:0}
+.hero{background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.07);border:1px solid #eee}
+.hero h2{font-size:26px;line-height:1.2}.hero h2 em{color:#b8962e;font-style:normal}.hero p{color:#666;font-size:13px;margin-top:8px;line-height:1.6}
+.tabs{display:flex;gap:8px;margin:14px 0}.tabs div{flex:1;text-align:center;padding:13px;border-radius:14px;background:#fff;border:1.5px solid #eee;font-weight:800;cursor:pointer;font-size:14px}.tabs div.active{background:#1a0b2e;color:#fff}
+.calc{background:#fff;border-radius:18px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.06);border:1px solid #eee}
+label{font-size:11px;font-weight:800;color:#666;letter-spacing:.5px}select,input{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:6px 0 12px;font-size:15px;background:#fff}
+.opt{border:1.5px solid #eee;padding:12px;border-radius:12px;text-align:center;cursor:pointer;font-weight:700;font-size:13px;background:#fffdf8}.opt.active{border-color:#c8102e;background:#fff0f0;color:#c8102e}
+.go{background:#c8102e;color:#fff;border:none;padding:14px;border-radius:12px;width:100%;font-weight:800;font-size:15px;cursor:pointer}.goDark{background:#1a0b2e}
+.result{background:#fff8dc;border:1.5px solid #d4af37;padding:13px;border-radius:12px;margin-top:10px;line-height:1.7;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.cardBtn{background:#fff;border:1.5px solid #eee;border-radius:16px;padding:16px;text-align:center;cursor:pointer}.cardBtn span{font-size:28px;display:block}.cardBtn b{display:block;margin-top:6px}.cardBtn small{color:#666;font-weight:400}
+.rateRow{display:flex;justify-content:space-between;background:#fffdf0;border:1px solid #f0e6c8;padding:10px 12px;border-radius:10px;margin-top:8px;font-size:13px}
+.modal{display:none;position:fixed;inset:0;background:rgba(10,5,20,.65);z-index:99;overflow-y:auto}.box{background:#fff;margin:12px auto 30px;max-width:600px;border-radius:20px;padding:18px}
+.back{background:#f6f2e9;border:1px solid #eee;padding:8px 12px;border-radius:99px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.loan{border:1.5px solid #f0e6c8;background:#fffdf0;padding:13px;border-radius:12px;margin:8px 0;cursor:pointer}.loan b{color:#1a0b2e}
+.lock{background:#fff0f0;border:1.5px solid #e11d48;padding:12px;border-radius:12px;margin:10px 0;line-height:1.6;font-size:13px}
+footer{background:#0f0522;color:#fff;text-align:center;padding:22px 14px;font-size:13px;line-height:1.7;margin-top:16px}
+.pwBar{height:8px;background:#eee;border-radius:99px;overflow:hidden}.pwBar div{height:100%;width:0;transition:width .3s}
+</style></head><body>
+<div class="ticker"><div>USD/MWK <b>4,208.5 ▲</b> &nbsp; USD Dollar Account <b>4,350.0 ▲ HIGHER RATE</b> &nbsp; GBP <b>5,452.0 ▲</b> &nbsp; EUR <b>4,752.5 ▼</b> &nbsp; ZAR <b>226.4 ▲</b> &nbsp; ZMW <b>165.8 ▼</b> &nbsp; USD/MWK <b>4,208.5 ▲</b> &nbsp; USD Dollar Account <b>4,350.0 ▲ HIGHER RATE</b> &nbsp; GBP <b>5,452.0 ▲</b> &nbsp; EUR <b>4,752.5 ▼</b> &nbsp; ZAR <b>226.4 ▲</b> &nbsp; ZMW <b>165.8 ▼</b> &nbsp;</div></div>
+<div class="top"><h1>FinB <span>MONEY</span></h1><p>MALAWI • SEND • SAVE • BORROW • PROTECT</p><p style="margin-top:10px;font-size:14px;letter-spacing:0">Send money home. Save for tomorrow. Borrow when you need it.</p></div>
+<div class="wrap">
+<div id="greet">Good Morning</div>
+<div class="hero"><h2>Banking That Works<br>For You. <em>Malawi.</em></h2><p>Trusted • Secure • Built for Malawi. Open an account to send, save and borrow. <b>No account = No transfer.</b> Your money is protected with FinB SACCO.</p><button class="go goDark" style="margin-top:12px" onclick="openM('acc')">Open Account — It's Free to Start →</button><p style="font-size:11px;text-align:center;margin-top:8px">ACCOUNT STATUS: <b id="accStatus">❌ No Account Yet — Open to Unlock Transfer</b></p></div>
+
+<div class="tabs"><div id="tabSend" class="active" onclick="switchTab('send')">Send Money</div><div id="tabTrack" onclick="switchTab('track')">Track / Receive</div><div id="tabRate" onclick="switchTab('rate')">Live Rates</div></div>
+
+<!-- SEND -->
+<div id="sendBox" class="calc"><h2>Send Money</h2><p style="color:#666;font-size:13px">Estimate your transfer. See exactly what they receive.</p>
+<label>Send From</label><select id="fromC" onchange="calc()"><option value="ZAR">🇿🇦 South Africa — ZAR</option><option value="AED">🇦🇪 UAE / Dubai — AED</option><option value="GBP">🇬🇧 United Kingdom — GBP</option><option value="USD">🇺🇸 USA — USD</option><option value="EUR">🇪🇺 Europe — EUR</option><option value="AUD">🇦🇺 Australia — AUD</option></select>
+<label>Send To</label><select><option>🇲🇼 Malawi — MWK</option><option>🇿🇲 Zambia — ZMW</option><option>🇲🇿 Mozambique — MZN</option><option>🇿🇼 Zimbabwe — ZiG</option></select>
+<label>You Send</label><input type="number" id="amt" value="1000" oninput="calc()">
+<label>How Will They Receive?</label><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px"><div id="rCash" class="opt active" onclick="setRec('cash')">💵 Cash Pickup<br><small>Minutes</small></div><div id="rBank" class="opt" onclick="setRec('bank')">🏦 Bank<br><small>1-3 Days</small></div><div id="rWallet" class="opt" onclick="setRec('wallet')">📱 Mobile Wallet<br><small>Airtel / Mpamba</small></div></div>
+<div id="calcOut" class="result"></div>
+<button class="go" onclick="trySend()">Continue to Send →</button><div id="sendRes"></div></div>
+
+<!-- TRACK -->
+<div id="trackBox" class="calc" style="display:none"><h2>Track / Receive</h2><p style="color:#666;font-size:13px">Enter your 8-digit Reference Number.</p><input id="refIn" placeholder="e.g. 12345678"><button class="go" onclick="track()">Track Transfer →</button><div id="trackRes"></div><hr style="margin:14px 0"><h3>Cash Pickup — What to Bring</h3><p style="color:#666;font-size:13px;line-height:1.6">Reference Number + Valid ID (National ID / Passport). Name must match exactly.</p></div>
+
+<!-- RATES -->
+<div id="rateBox" class="calc" style="display:none"><h2>Live Exchange Rates <span style="color:#16a34a;font-size:12px">● LIVE • <span id="clock">3:04:22 PM</span></span></h2><p style="color:#666;font-size:13px">Dollar Account members get <b style="color:#c8102e">HIGHER rate</b> — USD 4,350.0 vs Normal 4,208.5</p><div id="rates"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><select id="convFrom"><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="ZAR">ZAR</option></select><input type="number" id="convAmt" value="100" oninput="convert()"></div><div id="convResult" style="font-weight:800;margin-top:8px"></div></div>
+
+<!-- MAIN BANK MENU -->
+<div class="grid">
+<div class="cardBtn" onclick="openM('acc')"><span>👤</span><b>Open Account</b><small>Private • Savings • Business • Dollar</small></div>
+<div class="cardBtn" onclick="openM('dep')"><span>➕</span><b>Deposit</b><small>Add Money with TXID</small></div>
+<div class="cardBtn" onclick="openM('sav')"><span>💰</span><b>Savings</b><small>Save • Target • Fixed Deposit</small></div>
+<div class="cardBtn" onclick="openM('loanMenu')" style="background:#1a0b2e;color:#fff"><span>🏦</span><b>Apply Loan</b><small style="color:#ffe9a8">PayDay • Business • Personal • University • Civil</small></div>
+<div class="cardBtn" onclick="openM('bills')"><span>🧾</span><b>Pay Bills</b><small>ESCOM • Airtime • DSTV • Water</small></div>
+<div class="cardBtn" onclick="trySend()"><span>💸</span><b>Transfer</b><small>FinB • Airtel • Mpamba • Bank</small></div>
+<div class="cardBtn" onclick="openM('protect')"><span>🛡️</span><b>Medical & Funeral</b><small>Medical Care • Funeral Cover</small></div>
+<div class="cardBtn" onclick="openM('with')"><span>💵</span><b>Withdraw</b><small>To Airtel • Mpamba • Bank</small></div>
+</div>
+
+<div class="calc" style="margin-top:12px"><h3>Why FinB?</h3><p style="color:#666;font-size:13px;line-height:1.7">⭐ 4.8 / 5 — 12,000+ members<br>✅ Higher Dollar Rate for Dollar Account members<br>✅ Cash Pickup in Minutes in Blantyre, Lilongwe, Mzuzu, Zomba<br>✅ Every TXID checked by FinB before approval</p><button class="go goDark" onclick="window.open('https://wa.me/265990061603?text=Hello%20FinB','_blank')">Chat on WhatsApp →</button></div>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div id="acc" class="modal"><div class="box"><button class="back" onclick="closeM('acc')">← Back</button><h2>Open FinB Account</h2><p style="color:#666;font-size:13px">Complete ALL requirements. Account stays <b>PENDING</b> until FinB approves TXID + ID.</p>
+<label>Choose Account Type *</label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div id="aPriv" class="opt active" onclick="setAcc('Private')">Private Banking<br><small>Min K500,000 • 8% / yr</small></div><div id="aSav" class="opt" onclick="setAcc('Savings')">Savings / Personal<br><small>K20,000 • 6% / yr</small></div><div id="aBus" class="opt" onclick="setAcc('Business')">Business<br><small>K100,000 • 7% / yr</small></div><div id="aDol" class="opt" onclick="setAcc('Dollar')">Dollar Account ★<br><small>$20 • HIGHER Rate • 8% / yr</small></div></div>
+<div id="accInfo" class="result">Private Banking — Min Balance K500,000 — Dedicated Manager</div>
+<input id="fullName" placeholder="Full Name *"><select id="cc"><option value="+265">Malawi +265</option><option value="+27">South Africa +27</option><option value="+260">Zambia +260</option><option value="+971">UAE +971</option><option value="+44">UK +44</option><option value="+1">USA +1</option></select><input placeholder="Phone Number *"><input placeholder="Home Address / District *"><input placeholder="Next of Kin Name & Phone *">
+<label>Create Strong Password *</label><input type="password" id="pw" placeholder="8+ chars, letters + numbers" oninput="checkPw()"><div class="pwBar"><div id="pwFill"></div></div><p id="pwText" style="font-size:12px;color:#666">Strength shows here</p>
+<label>ID Type *</label><select id="idType"><option>National ID</option><option>Passport</option><option>Driving Licence</option></select><input placeholder="ID Number *"><label>Upload ID Photo *</label><input type="file"><label>Selfie Holding Your ID *</label><input type="file">
+<div id="busExtra" style="display:none;background:#fff8dc;border:1.5px solid #d4af37;padding:10px;border-radius:10px"><b>Business Account Extra</b><input placeholder="Business Name *"><input placeholder="Business TPN *"><label>Business Certificate *</label><input type="file"><label>TPN Document *</label><input type="file"></div>
+<h3 style="margin-top:10px">Pay Opening Balance</h3><p style="font-size:12px;color:#666" id="payNote">Airtel 0990061603 / Mpamba 0896352252 / Bank 1013041357 — FinB SACCO</p><input id="txid" placeholder="Enter REAL Transaction ID *"><button class="go" onclick="submitAcc()">Submit For Approval →</button><div id="accRes"></div></div></div>
+
+<!-- DEPOSIT -->
+<div id="dep" class="modal"><div class="box"><button class="back" onclick="closeM('dep')">← Back</button><h2>Deposit</h2><p style="font-size:13px;color:#666">1. Send to FinB Airtel <b>0990061603</b> / Mpamba <b>0896352252</b> / Bank <b>1013041357</b><br>2. Enter TXID</p><input placeholder="Amount You Sent *"><input placeholder="Enter REAL TXID *"><button class="go" onclick="show('depRes','✅ Deposit Sent! FinB will check TXID and add in 10-30 mins.')">I Have Sent →</button><div id="depRes"></div></div></div>
+
+<!-- SAVINGS -->
+<div id="sav" class="modal"><div class="box"><button class="back" onclick="closeM('sav')">← Back</button><h2>Savings</h2><div class="loan"><b>Regular Savings — 6% / yr</b><br><small>Save any amount, anytime</small></div><div class="loan"><b>Fixed Deposit — 8% / yr</b><br><small>Lock for 6 / 12 months, earn more</small></div><div class="loan"><b>Target Savings — Nkhoma Club</b><br><small>K200,000 / K500,000 — 40% — Save together</small></div><input placeholder="Amount to Save"><button class="go" onclick="show('savRes','✅ Added to Savings! FinB will confirm.')">Add to Savings →</button><div id="savRes"></div></div></div>
+
+<!-- LOAN MENU -->
+<div id="loanMenu" class="modal"><div class="box"><button class="back" onclick="closeM('loanMenu')">← Back</button><h2>Apply Loan</h2><p style="color:#666;font-size:13px">Choose a loan:</p>
+<div class="loan" onclick="openLoan('PayDay Loan','Up to K500,000 • 8% • Repay on Payday • For Salaried Workers')"><b>PayDay Loan →</b><br><small>Up to K500,000 • 8% • Same Day</small></div>
+<div class="loan" onclick="openLoan('Business Loan','Up to K10,000,000 • 4% / month • 24 months')"><b>Business Loan →</b><br><small>Up to K10,000,000 • 4%</small></div>
+<div class="loan" onclick="openLoan('Personal Loan','Up to K2,000,000 • 5% / month • 12 months')"><b>Personal Loan →</b><br><small>Up to K2,000,000 • 5%</small></div>
+<div class="loan" onclick="openLoan('University / College Fees Loan','Up to K5,000,000 • 5% • FinB pays DIRECT to University')"><b>University / College Fees Loan →</b><br><small>Up to K5,000,000 • 5% • Direct to School</small></div>
+<div class="loan" onclick="openLoan('Civil Servant Loan','Up to K5,000,000 • 4.5% • Teachers, Nurses, Police, Govt')"><b>Civil Servant Loan →</b><br><small>Teachers • Nurses • Police • Govt • 4.5%</small></div>
+</div></div>
+
+<!-- LOAN FORM -->
+<div id="loanForm" class="modal"><div class="box"><button class="back" onclick="closeM('loanForm')">← Back to Loans</button><h2 id="loanTitle">Loan</h2><p id="loanSub" style="color:#666;font-size:13px"></p>
+<div id="uniExtra" style="display:none;background:#fff8dc;border:1.5px solid #d4af37;padding:10px;border-radius:10px"><b>University / College</b><select><option>UNIMA</option><option>MUBAS</option><option>LUANAR</option><option>MUST</option><option>KUHeS</option><option>MZUNI</option><option>Other</option></select><input placeholder="University Account Number *"><input placeholder="Student ID *"><input type="file"><small>Admission Letter</small></div>
+<div id="payExtra" style="display:none;background:#fff8dc;border:1.5px solid #d4af37;padding:10px;border-radius:10px"><b>PayDay / Civil Servant</b><input placeholder="Employer / Ministry *"><input placeholder="Monthly Salary *"><input type="file"><small>Payslip</small></div>
+<input placeholder="Full Name *"><input placeholder="Phone *"><input placeholder="Amount You Need *"><input placeholder="District *"><input type="file"><small>National ID</small><input placeholder="Guarantor Name & Phone"><button class="go" onclick="show('loanRes','✅ Loan Application Sent! FinB will call you in 24hrs.')">Submit Loan →</button><div id="loanRes"></div></div></div>
+
+<!-- BILLS -->
+<div id="bills" class="modal"><div class="box"><button class="back" onclick="closeM('bills')">← Back</button><h2>Pay Bills</h2><select id="billT"><option>ESCOM Prepaid</option><option>Airtime — Airtel / TNM</option><option>Data Bundles</option><option>DSTV</option><option>GOtv</option><option>Water — Lilongwe / Blantyre</option><option>School / University Fees</option></select><input placeholder="Meter / Phone / Smartcard *"><input placeholder="Amount (MWK) *"><input placeholder="Your FINB PIN *" type="password"><button class="go" onclick="show('billRes','⏳ Bill Processing... FinB will confirm in 10 mins.')">Pay Bill →</button><div id="billRes"></div></div></div>
+
+<!-- PROTECT -->
+<div id="protect" class="modal"><div class="box"><button class="back" onclick="closeM('protect')">← Back</button><h2>Medical Care & Funeral Cover</h2><div class="loan"><b>Medical Care — From K100,000</b><br><small>Hospital • Pharmacy • Clinic • Cover up to K5,000,000</small></div><div class="loan"><b>Funeral Cover — From K5,000 / month</b><br><small>Cover up to K2,500,000 • Payout in 24hrs • You + Spouse + 4 Children</small></div><input placeholder="Full Name *"><input placeholder="Phone *"><button class="go" onclick="show('protRes','✅ Enquiry Sent! FinB will call you about this plan.')">Enquire →</button><div id="protRes"></div></div></div>
+
+<!-- WITHDRAW -->
+<div id="with" class="modal"><div class="box"><button class="back" onclick="closeM('with')">← Back</button><h2>Withdraw</h2><select><option>To Airtel Money</option><option>To TNM Mpamba</option><option>To Bank Account</option></select><input placeholder="Phone / Bank Number *"><input placeholder="Amount *"><input placeholder="Your FINB PIN *" type="password"><button class="go" onclick="show('withRes','⏳ Withdrawal Processing... FinB will send in 10-30 mins.')">Withdraw →</button><div id="withRes"></div></div></div>
+
+<!-- TRANSFER -->
+<div id="transfer" class="modal"><div class="box"><button class="back" onclick="closeM('transfer')">← Back</button><h2>Transfer Money</h2><div id="transferLock"></div><div id="transferForm" style="display:none"><select><option>To FINB Account — FREE</option><option>To Airtel Money</option><option>To TNM Mpamba</option><option>To Bank</option></select><input placeholder="Receiver Name / Number *"><input placeholder="Amount *"><input placeholder="Your FINB PIN *" type="password"><button class="go" onclick="show('transRes','⏳ Checking PIN... Transfer processing. FinB will confirm in 10 mins.')">Transfer →</button><div id="transRes"></div></div></div></div>
+
+<footer><h3>FinB <span style="color:#f5d76e">MONEY • SACCO MALAWI</span></h3><p>Head Office: Blantyre, Malawi • Phone: 0990 061 603<br>info@finbsacco.com • www.finb.co.mw<br>© 2026 FinB SACCO Malawi. All Rights Reserved.</p></footer>
+
+<script>
+let greetings=["Good Morning","Mwadzuka Bwanji","Mwapoka Uli","Muli Bwanji","Moni"];let gi=0;setInterval(()=>{let g=document.getElementById('greet');g.classList.add('fade');setTimeout(()=>{gi=(gi+1)%greetings.length;g.textContent=greetings[gi];g.classList.remove('fade')},500)},2000)
+let rates={USD:4208.5,USD_DOLLAR:4350.0,GBP:5452.0,EUR:4752.5,ZAR:226.4,ZMW:165.8,AUD:2751.0};let rec='cash',hasAcc=false;
+function switchTab(t){['tabSend','tabTrack','tabRate'].forEach(id=>document.getElementById(id).classList.remove('active'));if(t=='send')document.getElementById('tabSend').classList.add('active');if(t=='track')document.getElementById('tabTrack').classList.add('active');if(t=='rate')document.getElementById('tabRate').classList.add('active');document.getElementById('sendBox').style.display=t=='send'?'block':'none';document.getElementById('trackBox').style.display=t=='track'?'block':'none';document.getElementById('rateBox').style.display=t=='rate'?'block':'none'}
+function setRec(t){rec=t;['rCash','rBank','rWallet'].forEach(id=>document.getElementById(id).classList.remove('active'));if(t=='cash')document.getElementById('rCash').classList.add('active');if(t=='bank')document.getElementById('rBank').classList.add('active');if(t=='wallet')document.getElementById('rWallet').classList.add('active');calc()}
+function calc(){let f=document.getElementById('fromC').value,a=parseFloat(document.getElementById('amt').value)||0;let r=rates[f];let fee=Math.max(5,Math.round(a*0.03));document.getElementById('calcOut').innerHTML='Rate: <b>1 '+f+' = K'+r.toLocaleString()+'</b><br>Fee: <b>K'+(fee*r).toLocaleString()+'</b><br>Receiver Gets: <b style=color:#c8102e;font-size:18px>K'+(a*r).toLocaleString()+'</b><br><small>'+(rec=='cash'?'Cash Pickup — Minutes':rec=='bank'?'Bank — 1-3 Days':'Mobile Wallet — Instant')+' • Dollar Account members get HIGHER rate</small>'}calc()
+function openM(id){document.getElementById(id).style.display='block'}function closeM(id){document.getElementById(id).style.display='none'}
+function show(id,msg){document.getElementById(id).innerHTML='<div class=result>'+msg+'</div>'}
+function setAcc(t){['aPriv','aSav','aBus','aDol'].forEach(id=>document.getElementById(id).classList.remove('active'));if(t=='Private')document.getElementById('aPriv').classList.add('active');if(t=='Savings')document.getElementById('aSav').classList.add('active');if(t=='Business')document.getElementById('aBus').classList.add('active');if(t=='Dollar')document.getElementById('aDol').classList.add('active');document.getElementById('accInfo').innerHTML=t=='Private'?'Private Banking — Min K500,000 — Dedicated Manager — 8% / yr':t=='Savings'?'Savings / Personal — K20,000 — 6% / yr':t=='Business'?'Business — K100,000 — 7% / yr — Till + Loans':t=='Dollar'?'Dollar Account ★ — $20 — HIGHER Exchange Rate 4,350.0 — Bank Only — 8% / yr':'';document.getElementById('busExtra').style.display=t=='Business'?'block':'none';document.getElementById('payNote').textContent=t=='Dollar'?'Dollar: Bank ONLY — No Airtel / Mpamba. Send $20 to Bank 1013041357':'Airtel 0990061603 / Mpamba 0896352252 / Bank 1013041357 — FinB SACCO'}
+function checkPw(){let p=document.getElementById('pw').value,f=document.getElementById('pwFill'),t=document.getElementById('pwText');let s=0;if(p.length>=8)s+=25;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s+=25;if(/\d/.test(p))s+=25;if(/[^A-Za-z0-9]/.test(p))s+=25;f.style.width=s+'%';f.style.background=s<50?'#e11d48':s<75?'#f59e0b':'#16a34a';t.textContent=s<50?'Weak':s<75?'Medium':'Strong ✅'}
+function submitAcc(){let tx=document.getElementById('txid').value,name=document.getElementById('fullName').value||'Member';if(!tx){show('accRes','❌ Enter REAL TXID');return}hasAcc=true;document.getElementById('accStatus').innerHTML='✅ Account Submitted — PENDING Approval (TXID: '+tx+')';show('accRes','✅ Thank you '+name+'! STATUS: PENDING — FinB will check TXID + ID + Selfie, approve in 24hrs. You can now try Transfer — PIN must match your approved account.')}
+function trySend(){if(!hasAcc){openM('transfer');document.getElementById('transferLock').innerHTML='<div class=lock>🔒 <b>You must open an account first!</b><br>No account = No transfer.<br><button class=go style=margin-top:8px onclick=closeM(\'transfer\');openM(\'acc\')>Open Account Now →</button></div>';document.getElementById('transferForm').style.display='none';return}openM('transfer');document.getElementById('transferLock').innerHTML='<div class=result>✅ Account Found — You can transfer now.</div>';document.getElementById('transferForm').style.display='block'}
+function track(){let r=document.getElementById('refIn').value;if(!r||r.length<8){show('trackRes','❌ Enter 8-digit Reference');return}show('trackRes','✅ Found! Ref: '+r+'<br>Status: <b style=color:green>Ready for Pickup</b><br>Bring Reference + ID to FinB Agent.')}
+function openLoan(name,sub){closeM('loanMenu');document.getElementById('loanTitle').textContent=name;document.getElementById('loanSub').textContent=sub;document.getElementById('uniExtra').style.display=name.includes('University')?'block':'none';document.getElementById('payExtra').style.display=(name.includes('PayDay')||name.includes('Civil'))?'block':'none';openM('loanForm')}
+function convert(){let f=document.getElementById('convFrom').value,a=parseFloat(document.getElementById('convAmt').value)||0;document.getElementById('convResult').innerHTML=a+' '+f+' = K'+(a*rates[f]).toLocaleString()+' • Dollar Account: K'+(a*4350).toLocaleString()+' (if USD)'}convert()
+function renderRates(){let h='';for(let c in rates){if(c=='USD_DOLLAR')continue;h+='<div class=rateRow><span><b>'+c+'</b> / MWK</span><span><b>'+rates[c].toLocaleString()+'</b> ▲</span></div>'}h+='<div class=rateRow style=border-color:#c8102e;background:#fff0f0><span><b>USD Dollar Account ★</b> / MWK</span><span><b>4,350.0</b> ▲ HIGHER</span></div>';document.getElementById('rates').innerHTML=h}renderRates()
+setInterval(()=>{let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'})},1000)
+window.onclick=e=>{if(e.target.classList.contains('modal'))e.target.style.display='none'}
+</script></body></html>
