@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINB SACCO — Your Money. Your Moves.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,-apple-system,sans-serif}
+body{background:#0a0613;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:rgba(10,6,19,.85);backdrop-filter:blur(12px);border-bottom:1px solid #2a1a4a}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.5px}.logo span{color:#b7ff2e}
+.btn-lime{background:#b7ff2e;color:#000;padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;border:0;cursor:pointer}
+.btn-ghost{border:1px solid #3a2a5e;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px}
+.hero{padding:38px 20px 10px;position:relative}
+.badge{display:inline-block;background:#241340;border:1px solid #6b3df0;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#d6c7ff}
+h1{font-size:44px;line-height:.95;letter-spacing:-2px;margin:16px 0 12px;animation:fadeUp .8s ease both}
+h1 i{font-style:normal;background:linear-gradient(90deg,#b7ff2e,#c86bff,#ff6ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h1 em{font-style:normal;color:#b7ff2e}
+.hero p{color:#b8aee0;font-size:16px;line-height:1.5;max-width:480px}
+.hero-cta{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.card{background:linear-gradient(145deg,#1a0f2e,#120a22);border:1px solid #3a2a5e;border-radius:24px;padding:20px;margin:18px 20px}
+.balance{font-size:13px;color:#b8aee0}.amount{font-size:38px;font-weight:900;letter-spacing:-1px;margin:6px 0}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{background:#2a1a4a;padding:9px 13px;border-radius:999px;font-size:13px;font-weight:700}
+.pill.active{background:#b7ff2e;color:#000}
+.goals{margin:22px 20px}
+.goals h2,.section h2{font-size:28px;letter-spacing:-1px;margin-bottom:12px}
+.goal{background:#171029;border:1px solid #2a1a4a;border-radius:18px;padding:16px;margin-bottom:12px;animation:float 5s ease-in-out infinite}
+.goal-top{display:flex;justify-content:space-between;font-weight:800;font-size:15px}
+.goal small{color:#b8aee0;font-weight:600}
+.bar{height:10px;background:#2a1a4a;border-radius:999px;margin-top:12px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#b7ff2e,#c86bff);width:0;transition:width 1.2s ease}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 20px}
+.tile{background:#171029;border:1px solid #2a1a4a;border-radius:20px;padding:18px;min-height:130px}
+.tile b{font-size:17px;display:block;margin:10px 0 6px}.tile p{font-size:13px;color:#b8aee0;line-height:1.4}
+.tile.lime{background:#b7ff2e;color:#000;border-color:#b7ff2e}.tile.lime p{color:#2a3a00}
+.stats{display:flex;gap:10px;margin:22px 20px;text-align:center}
+.stat{flex:1;background:#171029;border:1px solid #2a1a4a;border-radius:18px;padding:14px 6px}
+.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:#b8aee0}
+.calc{margin:22px 20px;background:linear-gradient(135deg,#6b3df0,#ff6ec7);border-radius:24px;padding:22px}
+.calc h2{font-size:26px;line-height:1.05}.calc p{font-size:14px;opacity:.9;margin:8px 0 14px}
+.calc input{width:100%;padding:14px;border-radius:12px;border:0;font-size:16px;font-weight:700;margin:6px 0}
+.calc-result{background:rgba(0,0,0,.25);border-radius:14px;padding:14px;margin-top:12px;font-weight:800}
+.marquee{white-space:nowrap;overflow:hidden;padding:14px 0;border-top:1px solid #2a1a4a;border-bottom:1px solid #2a1a4a;color:#d6c7ff;font-weight:800}
+.marquee span{display:inline-block;animation:slide 18s linear infinite;padding-right:20px}
+.steps{margin:22px 20px}.step{display:flex;gap:12px;background:#171029;border:1px solid #2a1a4a;border-radius:18px;padding:16px;margin-bottom:10px}
+.num{width:36px;height:36px;min-width:36px;border-radius:50%;background:#b7ff2e;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.footer{padding:28px 20px 60px;color:#b8aee0;font-size:13px;line-height:1.6;text-align:center}
+.footer b{color:#fff;font-size:18px}
+@media(min-width:700px){.hero,.card,.goals,.grid,.stats,.calc,.steps{max-width:680px;margin-left:auto;margin-right:auto}h1{font-size:64px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">FINB<span>.</span></div><div style="display:flex;gap:8px"><a class="btn-ghost" href="#join">Log in</a><a class="btn-lime" href="#join">Join in 2 mins</a></div></div>
+
+<div class="hero">
+<div class="badge">✦ FINB SACCO • MADE FOR GEN Z IN MALAWI</div>
+<h1>Your money.<br><i>Your moves.</i><br><em>Your future.</em></h1>
+<p>Save for what you love. Borrow in minutes. Send to Airtel Money & TNM Mpamba. No boring bank. Just FINB.</p>
+<div class="hero-cta"><button class="btn-lime" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">Join FINB →</button><button class="btn-ghost" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})">Check my loan</button></div>
+</div>
+
+<div class="card">
+<div class="balance">TOTAL SAVINGS • THIS MONTH ↑ 18%</div>
+<div class="amount">MK 128,500</div>
+<div class="pill-row"><span class="pill active">Save</span><span class="pill">Borrow</span><span class="pill">Send</span><span class="pill">Pay Bills</span><span class="pill">Goals</span></div>
+</div>
+
+<div class="goals">
+<h2>Your goals, moving 💜</h2>
+<div class="goal"><div class="goal-top"><span>🎓 School Fees</span><span>71%</span></div><small>MK 355,000 of MK 500,000</small><div class="bar"><div class="fill" data-w="71%"></div></div></div>
+<div class="goal"><div class="goal-top"><span>💼 Business Starter</span><span>37%</span></div><small>MK 185,000 of MK 500,000</small><div class="bar"><div class="fill" data-w="37%"></div></div></div>
+<div class="goal"><div class="goal-top"><span>📱 New Phone</span><span>89%</span></div><small>MK 445,000 of MK 500,000</small><div class="bar"><div class="fill" data-w="89%"></div></div></div>
+</div>
+
+<div class="grid">
+<div class="tile lime"><span>💰</span><b>Save & Grow</b><p>Earn dividends. Save daily, weekly, monthly — your way.</p></div>
+<div class="tile"><span>⚡</span><b>Instant Loans</b><p>School, business, emergency. Check in 30 seconds.</p></div>
+<div class="tile"><span>↗</span><b>Send Money</b><p>To Airtel Money, Mpamba & bank in seconds.</p></div>
+<div class="tile"><span>🧾</span><b>Pay Bills</b><p>Water, power, DSTv, WiFi — in one tap.</p></div>
+</div>
+
+<div class="stats">
+<div class="stat"><b><span class="count" data-to="2500">0</span>+</b><span>Young Members</span></div>
+<div class="stat"><b>MK <span class="count" data-to="850">0</span>M+</b><span>Loans Given</span></div>
+<div class="stat"><b><span class="count" data-to="98">0</span>%</b><span>Happy Members</span></div>
+</div>
+
+<div class="marquee"><span>SAVE • BORROW • SEND • GROW • SAVE • BORROW • SEND • GROW • SAVE • BORROW • SEND • GROW •&nbsp;</span><span>SAVE • BORROW • SEND • GROW • SAVE • BORROW • SEND • GROW • SAVE • BORROW • SEND • GROW •&nbsp;</span></div>
+
+<div class="calc" id="calc">
+<h2>How much can you borrow?</h2>
+<p>Move the numbers — see your loan instantly.</p>
+<label style="font-weight:800;font-size:13px">HOW MUCH DO YOU NEED? (MK)</label>
+<input type="number" id="amt" value="500000" oninput="calc()">
+<label style="font-weight:800;font-size:13px">FOR HOW MANY MONTHS?</label>
+<input type="number" id="months" value="12" oninput="calc()">
+<div class="calc-result" id="result">Monthly: MK 44,500 • Total to pay: MK 534,000</div>
+<button class="btn-lime" style="width:100%;margin-top:12px;padding:14px" onclick="alert('Nice! A FINB officer will contact you. Join FINB first if you are not a member yet.')">Apply in 2 mins →</button>
+</div>
+
+<div class="steps" id="join">
+<h2 style="font-size:28px;margin-bottom:12px">Join in 3 steps</h2>
+<div class="step"><div class="num">1</div><div><b>Sign up</b><br><span style="color:#b8aee0;font-size:14px">Name + phone + NRC. 2 minutes, on your phone.</span></div></div>
+<div class="step"><div class="num">2</div><div><b>Save your first MK 5,000</b><br><span style="color:#b8aee0;font-size:14px">Via Airtel Money or Mpamba. That's your shares.</span></div></div>
+<div class="step"><div class="num">3</div><div><b>Unlock everything</b><br><span style="color:#b8aee0;font-size:14px">Goals, loans, sending, bills. Welcome to FINB.</span></div></div>
+<div style="text-align:center;margin-top:16px"><button class="btn-lime" style="padding:16px 28px;font-size:16px" onclick="alert('Join form coming — WhatsApp FINB on +265 999 000 000 to join today!')">Join FINB Now →</button><p style="color:#b8aee0;font-size:13px;margin-top:10px">Lilongwe • Malawi • Trusted SACCO</p></div>
+</div>
+
+<div class="footer"><b>FINB SACCO</b><br>Your money. Your moves. Your future.<br><br>WhatsApp: +265 999 000 000 • Lilongwe, Malawi<br>© 2026 FINB SACCO. Save smart. Borrow smart.</div>
+
+<script>
+function calc(){
+  let a=+document.getElementById('amt').value||0;
+  let m=+document.getElementById('months').value||12;
+  let total=Math.round(a*1.068);
+  let monthly=Math.round(total/m);
+  document.getElementById('result').innerText=`Monthly: MK ${monthly.toLocaleString()} • Total to pay: MK ${total.toLocaleString()} • ${m} months`;
+}
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.fill').forEach(f=>setTimeout(()=>f.style.width=f.dataset.w,300));
+  document.querySelectorAll('.count').forEach(el=>{
+    let to=+el.dataset.to, cur=0, step=Math.ceil(to/60);
+    let t=setInterval(()=>{cur+=step; if(cur>=to){cur=to;clearInterval(t)} el.innerText=cur.toLocaleString()},20);
+  });
+  calc();
+});
+</script>
+</body>
+</html>
