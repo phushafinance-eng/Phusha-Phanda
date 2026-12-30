@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FINB SACCO — Your Money. Your Moves.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:#08040f;color:#fff;overflow-x:hidden}
+button,input,select{font-family:inherit}
+.top{position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(8,4,15,.9);backdrop-filter:blur(14px);border-bottom:1px solid #2a1a4a}
+.logo{font-weight:900;font-size:24px}.logo i{font-style:normal;color:#b7ff2e}
+.btn-lime{background:#b7ff2e;color:#000;padding:12px 20px;border-radius:999px;font-weight:900;border:0;cursor:pointer}
+.btn-ghost{border:1px solid #4a3670;padding:12px 18px;border-radius:999px;font-weight:800;background:transparent;color:#fff;cursor:pointer}
+.wrap{max-width:720px;margin:auto;padding:0 18px}
+.hero{padding:34px 0 10px}.hero h1{font-size:48px;line-height:.92;letter-spacing:-2px;animation:up .7s both}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#b7ff2e,#c86bff,#ff6ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#c5b8e8;margin:14px 0;line-height:1.5}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+.card{background:linear-gradient(145deg,#1c1033,#120a22);border:1px solid #3a2a5e;border-radius:26px;padding:20px;margin:16px 0;animation:float 5s ease-in-out infinite}
+.pill{display:inline-block;background:#2a1a4a;padding:9px 13px;border-radius:999px;font-size:13px;font-weight:800;margin:3px}.pill.on{background:#b7ff2e;color:#000}
+h2{font-size:28px;letter-spacing:-1px;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#171029;border:1px solid #2a2a4a;border-radius:20px;padding:16px;cursor:pointer;transition:.3s}.tile:active{transform:scale(.97);background:#241340}
+.tile b{display:block;margin:8px 0 5px}.tile p{font-size:13px;color:#c5b8e8;line-height:1.4}
+.tile.lime{background:#b7ff2e;color:#000}.tile.lime p{color:#222}
+.bar{height:10px;background:#2a1a4a;border-radius:999px;overflow:hidden;margin-top:10px}.fill{height:100%;background:linear-gradient(90deg,#b7ff2e,#ff6ec7);width:0;transition:width 1.4s}
+.calc{background:linear-gradient(135deg,#6b3df0,#ff6ec7);border-radius:24px;padding:20px;margin:16px 0}
+.calc input,.calc select{width:100%;padding:14px;border-radius:12px;border:0;margin:7px 0;font-weight:800;font-size:15px}
+.calc-res{background:rgba(0,0,0,.28);border-radius:12px;padding:12px;font-weight:800;margin-top:8px;line-height:1.5}
+.loan{background:#171029;border:1px solid #2a2a4a;border-radius:20px;padding:16px;margin-bottom:12px}
+.loan b{font-size:17px}.loan p{font-size:13px;color:#c5b8e8;line-height:1.5;margin-top:5px}.tag{display:inline-block;background:#2a1a4a;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;margin:4px 4px 0 0}
+.reveal{background:#0f081f;border:1px dashed #6b3df0;border-radius:16px;padding:14px;margin:10px 0;display:none}
+.reveal b{font-size:18px;letter-spacing:.5px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:flex-end;justify-content:center;z-index:200}
+.modal.open{display:flex}.box{background:#171029;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:22px;max-height:88vh;overflow:auto}
+.box input,.box select,.box textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #3a2a5e;background:#0f081f;color:#fff;margin:7px 0}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid #2a2a4a;padding:12px 0;font-weight:900;color:#d6c7ff}.marquee div{display:inline-block;animation:marq 16s linear infinite}
+.foot{padding:26px 0 60px;text-align:center;color:#c5b8e8;font-size:13px;line-height:1.7}
+</style></head><body>
+<div class="top"><div class="logo">FINB<i>.</i></div><div><button class="btn-ghost" onclick="openModal('loginModal')">Log in</button> <button class="btn-lime" onclick="openModal('joinModal')">Open Account</button></div></div>
+<div class="wrap">
+<div class="hero"><span style="background:#241340;border:1px solid #6b3df0;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:800;color:#d6c7ff">✦ FINB SACCO • BLANTYRE • MALAWI</span>
+<h1>Your money.<br><em>Your moves.</em><br>Your future.</h1>
+<p>Save. Borrow. Send. Pay bills. Medical & Funeral Cover. All in one place — built for how you really live.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn-lime" onclick="openModal('joinModal')">Open Account →</button><button class="btn-ghost" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})">Loan Calculator</button></div></div>
+
+<div class="card"><div style="color:#c5b8e8;font-size:13px">YOUR FINB DASHBOARD • <span id="loginState">NOT LOGGED IN — Log in to see balance</span></div>
+<div style="font-size:36px;font-weight:900;margin:8px 0">MK 128,500 <span style="font-size:14px;color:#b7ff2e">↑ 18%</span></div>
+<div><span class="pill on" onclick="gate('Save')">Save</span><span class="pill" onclick="gate('Send Money')">Send</span><span class="pill" onclick="gate('Pay Bills')">Pay Bills</span><span class="pill" onclick="openModal('depositModal')">Deposit</span><span class="pill" onclick="openModal('medicalModal')">Medical</span></div>
+<p style="font-size:12px;color:#c5b8e8;margin-top:10px">🔒 Send, Pay Bills & Bank Details require login. Open an account first.</p></div>
+
+<h2>Your goals, moving</h2>
+<div class="card" style="animation:none"><b>🎓 School Fees — 71%</b><br><small style="color:#c5b8e8">MK 355,000 of MK 500,000</small><div class="bar"><div class="fill" data-w="71%"></div></div></div>
+<div class="card" style="animation:none"><b>💼 Business — 37%</b><br><small style="color:#c5b8e8">MK 185,000 of MK 500,000</small><div class="bar"><div class="fill" data-w="37%"></div></div></div>
+
+<h2>What do you want to do?</h2>
+<div class="grid">
+<div class="tile lime" onclick="openModal('joinModal')"><span>🏦</span><b>Open Account</b><p>Savings MK 20,000 • Business MK 30,000 • Dollar $20</p></div>
+<div class="tile" onclick="document.getElementById('loans').scrollIntoView({behavior:'smooth'})"><span>⚡</span><b>Loans</b><p>Payday, Civil Servant, Business, University. 1 Guarantor for all.</p></div>
+<div class="tile" onclick="gate('Send Money')"><span>↗</span><b>Send Money</b><p>Airtel Money, Mpamba, Bank. Login required.</p></div>
+<div class="tile" onclick="gate('Pay Bills')"><span>🧾</span><b>Pay Bills</b><p>Water, power, DSTv, WiFi. Login required.</p></div>
+<div class="tile" onclick="openModal('medicalModal')"><span>🏥</span><b>Medical Cover</b><p>Shortfall up to MK 200,000. Hospital proof required.</p></div>
+<div class="tile" onclick="openModal('funeralModal')"><span>🕊️</span><b>Funeral Cover</b><p>Member MK 500,000 • Relative MK 250,000</p></div>
+</div>
+
+<div class="marquee"><div>SAVE • BORROW • SEND • MEDICAL • FUNERAL • SAVE • BORROW • SEND • MEDICAL • FUNERAL •&nbsp;</div><div>SAVE • BORROW • SEND • MEDICAL • FUNERAL • SAVE • BORROW • SEND • MEDICAL • FUNERAL •&nbsp;</div></div>
+
+<div class="calc" id="calc"><h2 style="margin:0">Loan Calculator — Max 6 Months</h2><p>FINB is small — we lend fast, you repay fast. All loans need 1 Guarantor.</p>
+<label><b>LOAN TYPE</b></label><select id="ltype" onchange="calc()"><option value="payday">Payday — max MK 500,000 / half salary / 1 month</option><option value="uni">University Fees — MK 500,000 to MK 2,000,000 / max 6 months</option><option value="biz">Business — MK 500,000 to MK 20,000,000 / max 6 months even for 10M-20M</option><option value="civil">Civil Servant — deducted from salary / 6 months, 12 months if 5M+</option></select>
+<label><b>HOW MUCH? (MK) — Minimum MK 500,000 for Business / University / Civil Servant</b></label><input id="amt" type="number" value="500000" oninput="calc()">
+<label><b>YOUR MONTHLY SALARY / INCOME (MK)</b></label><input id="sal" type="number" value="800000" oninput="calc()">
+<label><b>MONTHS</b></label><select id="mon" onchange="calc()"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months — Civil Servant 5M+ only</option></select>
+<div class="calc-res" id="res"></div>
+<button class="btn-lime" style="width:100%;margin-top:10px;padding:14px" onclick="openModal('loanModal')">Apply For This Loan →</button></div>
+
+<h2 id="loans">Loans — 1 Guarantor for all</h2>
+<div class="loan"><b>⚡ Payday Loan</b><span class="tag">MAX MK 500,000</span><span class="tag">MAX HALF SALARY</span><span class="tag">1 MONTH</span><p>Small quick loan until payday. Repay when salary comes. Requirements: National ID / Passport + Payslip + Proof of Employment + Employment Number + 1 Guarantor.</p><button class="btn-lime" onclick="openModal('loanModal')">Apply</button></div>
+<div class="loan"><b>👔 Civil Servant Loan</b><span class="tag">DEDUCTED FROM SALARY</span><span class="tag">6 MONTHS / 12 MONTHS IF 5M+</span><span class="tag">1 GUARANTOR</span><p>For teachers, nurses, police & government workers. Under MK 5M = max 6 months. MK 5M and above = up to 12 months max. Requirements: National ID / Passport + Payslip + Proof of Employment + Employment Number + 1 Guarantor.</p><button class="btn-lime" onclick="openModal('loanModal')">Apply</button></div>
+<div class="loan"><b>🎓 University / School Fees Loan</b><span class="tag">MK 500,000 — MK 2,000,000</span><span class="tag">MAX 6 MONTHS</span><span class="tag">1 GUARANTOR</span><p>Requirements: Admission Letter + Fee Structure + National ID / Passport + Payslip / Proof of Income + 1 Guarantor.<br><b>Universities:</b> UNIMA, Mzuzu University, MUST, LUANAR, KUHES, MUBAS + others in Malawi.</p><button class="btn-lime" onclick="openModal('loanModal')">Apply</button></div>
+<div class="loan"><b>💼 Business Loan</b><span class="tag">MK 500,000 — MK 20,000,000</span><span class="tag">MAX 6 MONTHS — EVEN 10M-20M</span><span class="tag">1 GUARANTOR</span><p>Requirements: Business Certificate + TPIN + National ID / Passport + Business Proof / Cash Flow + 1 Guarantor.</p><button class="btn-lime" onclick="openModal('loanModal')">Apply</button></div>
+
+<h2>Deposit / Save With Us — 3 equal options</h2>
+<p style="color:#c5b8e8;font-size:14px;line-height:1.5">We respect the bank. Save via Bank, Mpamba or Airtel Money — all equal. After you send, enter Transaction Number for approval. <b>Details are NOT public — login + tap to reveal only.</b></p>
+<div class="card" style="animation:none">
+<button class="btn-ghost" style="width:100%;margin:4px 0" onclick="toggleReveal('r1')">🏦 Tap to reveal — NATIONAL BANK</button><div class="reveal" id="r1">Account Name: <b>Deborah Denga — FINB SACCO</b><br>Account No: <b>1013041357</b><br>Bank: National Bank of Malawi<br><small>When you send, you will see "Deborah Denga" — that is correct, that is FINB's account. Use your Name + Phone as reference.</small></div>
+<button class="btn-ghost" style="width:100%;margin:4px 0" onclick="toggleReveal('r2')">📱 Tap to reveal — TNM MPAMBA</button><div class="reveal" id="r2">Mpamba No: <b>0896352252</b><br>Name shown: <b>Deborah Denga — FINB SACCO</b><br><small>When you send, you will see "Deborah Denga" — that is correct.</small></div>
+<button class="btn-ghost" style="width:100%;margin:4px 0" onclick="toggleReveal('r3')">📱 Tap to reveal — AIRTEL MONEY</button><div class="reveal" id="r3">Airtel Money: <b>+265 990 061 603</b><br>Name shown: <b>Deborah Denga — FINB SACCO</b><br><small>When you send, you will see "Deborah Denga" — that is correct.</small></div>
+<button class="btn-lime" style="width:100%;margin-top:10px" onclick="openModal('txnModal')">I Have Sent — Enter Transaction Number →</button>
+</div>
+
+<h2>Medical & Funeral Cover</h2>
+<div class="loan"><b>🏥 Medical Cover — Shortfall up to MK 200,000</b><p>If hospital bill has a shortfall, FINB covers up to MK 200,000. You must show proof of hospital: hospital name, bill, admission. Private hospitals: Queen Elizabeth Central, Mwaiwathu Private Hospital, Blantyre Adventist Hospital & other private hospitals in Malawi.</p><button class="btn-lime" onclick="openModal('medicalModal')">Request Medical Cover</button></div>
+<div class="loan"><b>🕊️ Funeral Cover</b><p>Member dies: up to <b>MK 500,000</b>. Close relative dies: up to <b>MK 250,000</b>. Proof: death certificate / burial proof + ID + membership proof.</p><button class="btn-lime" onclick="openModal('funeralModal')">Request Funeral Cover</button></div>
+
+<div class="foot"><b style="color:#fff;font-size:20px">FINB SACCO</b><br>Head Office: Blantyre, CBD, Malawi<br>Phone / WhatsApp: +265 990 061 603<br>Email: loans@finbsacco.com<br><br>© 2026 FINB SACCO. Save smart. Borrow smart. • 1 Guarantor for all loans.</div>
+</div>
+
+<div class="modal" id="joinModal"><div class="box"><h2 style="margin:0">Open Account — Serious Check</h2><p style="color:#c5b8e8;font-size:14px">ID + ID Photo required. Not free.</p>
+<select id="accType"><option>Savings Account — MK 20,000 to open</option><option>Business Account — MK 30,000 to open</option><option>Dollar Account — $20 to open</option></select>
+<input placeholder="Full Name"><input placeholder="Phone — e.g. +265..."><input placeholder="National ID / Passport Number">
+<input type="file" accept="image/*"><small style="color:#c5b8e8">Upload: Photo of your ID (front) + Your photo holding ID</small>
+<input type="file" accept="image/*"><small style="color:#c5b8e8">Upload: Passport-size photo</small>
+<button class="btn-lime" style="width:100%;margin-top:10px" onclick="alert('Application received! Pay opening fee via Bank / Mpamba / Airtel, then send Transaction Number for approval. FINB will contact you.')">Submit Application →</button>
+<button class="btn-ghost" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+
+<div class="modal" id="loginModal"><div class="box"><h2 style="margin:0">Log In</h2><p style="color:#c5b8e8;font-size:14px">Login required for Send, Pay Bills & Bank Details.</p><input placeholder="Phone / Member Number"><input type="password" placeholder="PIN / Password"><button class="btn-lime" style="width:100%" onclick="doLogin()">Log In</button><button class="btn-ghost" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button><p style="font-size:13px;color:#c5b8e8;margin-top:10px">No account? <a href="#" onclick="closeModals();openModal('joinModal')" style="color:#b7ff2e;font-weight:800">Open Account</a></p></div></div>
+
+<div class="modal" id="loanModal"><div class="box"><h2 style="margin:0">Apply For Loan</h2><p style="color:#c5b8e8;font-size:14px">All loans need 1 Guarantor. Attach required docs.</p><select><option>Payday Loan</option><option>Civil Servant Loan</option><option>University Fees Loan</option><option>Business Loan</option></select><input placeholder="Amount wanted (MK) — Min MK 500,000 except Payday"><input placeholder="Monthly Salary / Income (MK)"><input placeholder="Employment Number (if civil servant)"><input placeholder="University + Course (if university loan)"><input placeholder="Guarantor Name"><input placeholder="Guarantor Phone"><input type="file"><small style="color:#c5b8e8">Upload: ID + Payslip + Admission / Business Certificate + Guarantor ID</small><button class="btn-lime" style="width:100%;margin-top:10px" onclick="alert('Loan application received! FINB will check your docs + guarantor and contact you.')">Submit Loan Application →</button><button class="btn-ghost" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+
+<div class="modal" id="txnModal"><div class="box"><h2 style="margin:0">Confirm Your Payment</h2><p style="color:#c5b8e8;font-size:14px">Sent via Bank / Mpamba / Airtel? Enter Transaction Number for approval.</p><select><option>Sent via National Bank</option><option>Sent via TNM Mpamba</option><option>Sent via Airtel Money</option></select><input placeholder="Transaction Number / Reference"><input placeholder="Amount Sent (MK)"><input placeholder="Your Name + Phone"><button class="btn-lime" style="width:100%" onclick="alert('Transaction Number received! FINB will verify and approve. You will get SMS confirmation.')">Send For Approval →</button><button class="btn-ghost" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+
+<div class="modal" id="depositModal"><div class="box"><h2 style="margin:0">Deposit</h2><p style="color:#c5b8e8">Log in, tap to reveal Bank / Mpamba / Airtel, send, then enter Transaction Number.</p><button class="btn-lime" style="width:100%" onclick="closeModals();openModal('txnModal')">Enter Transaction Number</button><button class="btn-ghost" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+<div class="modal" id="medicalModal"><div class="box"><h2 style="margin:0">Medical Cover — Up to MK 200,000 shortfall</h2><input placeholder="Hospital Name — e.g. Mwaiwathu, Adventist, Queens"><input placeholder="Patient Name"><input placeholder="Shortfall Amount (MK)"><input type="file"><small style="color:#c5b8e8">Upload: Hospital proof / Bill</small><button class="btn-lime" style="width:100%;margin-top:10px" onclick="alert('Medical request received. FINB will verify hospital proof.')">Submit Medical Request →</button><button class="btn-ghost" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+<div class="modal" id="funeralModal"><div class="box"><h2 style="margin:0">Funeral Cover</h2><select><option>Member died — up to MK 500,000</option><option>Close relative died — up to MK 250,000</option></select><input placeholder="Deceased Name"><input placeholder="Your Relationship"><input type="file"><small style="color:#c5b8e8">Upload: Death / burial proof + ID</small><button class="btn-lime" style="width:100%;margin-top:10px" onclick="alert('Funeral request received. FINB will verify and contact you.')">Submit Funeral Request →</button><button class="btn-ghost" style="width:100%;margin-top:8px" onclick="closeModals()">Close</button></div></div>
+
+<script>
+let logged=false;
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+function toggleReveal(id){let el=document.getElementById(id); if(!logged){alert('Please log in first to see bank details. Open an account / Log in.');openModal('loginModal');return} el.style.display=el.style.display==='block'?'none':'block'}
+function gate(what){if(!logged){alert(what+' requires login. Please log in or open an account first.');openModal('loginModal');return} alert(what+' — you are logged in. This will open your '+what+' page.')}
+function doLogin(){logged=true;document.getElementById('loginState').innerText='LOGGED IN ✅ — Bank details unlocked';closeModals();alert('Welcome back! You can now Send, Pay Bills & see Bank Details.')}
+function calc(){
+let t=document.getElementById('ltype').value, a=+document.getElementById('amt').value||0, s=+document.getElementById('sal').value||0, m=+document.getElementById('mon').value||1;
+let msg='';
+if(t==='payday'){let max=Math.min(500000, Math.floor(s/2)); let effM=1; document.getElementById('mon').value='1'; msg=`Payday: You asked MK ${a.toLocaleString()}. Max allowed = MK ${max.toLocaleString()} (half salary, max 500k). Repay in 1 month: MK ${Math.round(a*1.1).toLocaleString()}. 1 Guarantor needed.`}
+else if(t==='uni'){if(m>6){m=6;document.getElementById('mon').value='6'} msg=`University: MK ${a.toLocaleString()} — Allowed MK 500,000 to MK 2,000,000. Max 6 months. Monthly ~ MK ${Math.round(a*1.08/m).toLocaleString()} for ${m} months. Needs Admission Letter + Fee Structure + 1 Guarantor.`}
+else if(t==='biz'){if(m>6){m=6;document.getElementById('mon').value='6'} msg=`Business: MK ${a.toLocaleString()} — Allowed MK 500,000 to MK 20,000,000. Max 6 months EVEN for 10M-20M. Monthly ~ MK ${Math.round(a*1.08/m).toLocaleString()} for ${m} months. Needs Business Cert + TPIN + 1 Guarantor.`}
+else{let maxM = a>=5000000 ? 12 : 6; if(m>maxM){m=maxM;document.getElementById('mon').value=String(maxM)} msg=`Civil Servant: MK ${a.toLocaleString()} — Repayment deducted from salary. Max ${maxM} months ${a>=5000000?'(5M+ so 12 months allowed)':'(under 5M so max 6 months)'}. Monthly ~ MK ${Math.round(a*1.08/m).toLocaleString()} for ${m} months. Needs Employment No + Payslip + 1 Guarantor.`}
+document.getElementById('res').innerText=msg;
+}
+window.addEventListener('load',()=>{document.querySelectorAll('.fill').forEach(f=>setTimeout(()=>f.style.width=f.dataset.w,400));calc();});
+</script></body></html>
