@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FINB SACCO — Banking That Really Works For You</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--navy:#0A1931;--navy2:#122A52;--blue:#0B4ED8;--gold:#C9A227;--gold2:#F5D67B;--grey:#5A6B8A;--line:#E2E8F0;--bg:#F7F8FA}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--navy);overflow-x:hidden;padding-bottom:0}
+button{font-family:inherit;border:0;cursor:pointer}
+a{color:var(--blue);font-weight:700;text-decoration:none}
+/* ===== PAGE FADE TRANSITION — SUPER ===== */
+.page{display:none;opacity:0;transform:translateY(18px) scale(.995);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
+.page.active{display:block}
+.page.show{opacity:1;transform:none}
+.page.fade-out{opacity:0;transform:translateY(-12px) scale(.998)}
+/* ===== SCROLL REVEAL — DOWN & UP ===== */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-48px);transition:all .9s cubic-bezier(.22,1,.36,1)}
+.reveal-left.in{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(48px);transition:all .9s cubic-bezier(.22,1,.36,1)}
+.reveal-right.in{opacity:1;transform:none}
+.reveal-zoom{opacity:0;transform:scale(.92);transition:all .9s cubic-bezier(.22,1,.36,1)}
+.reveal-zoom.in{opacity:1;transform:scale(1)}
+/* ===== TOP BAR ===== */
+.topbar{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:9px 16px;font-size:12.5px;font-weight:600}
+.topbar b{color:var(--gold2)} .topbar a{color:#fff;font-weight:700}
+/* ===== HEADER — CORPORATE #1 ===== */
+.header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:14px 16px;box-shadow:0 4px 24px rgba(10,25,49,.06)}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1.2px;line-height:1}.logo span{color:var(--blue)}.logo small{display:block;font-size:9px;letter-spacing:3.5px;color:var(--gold);font-weight:800}
+.nav-desktop{display:none;gap:22px;font-size:13.5px;font-weight:700;color:#33415E}@media(min-width:900px){.nav-desktop{display:flex}.nav-desktop button{background:none;font-weight:700;color:#33415E;font-size:13.5px}.nav-desktop button:hover{color:var(--blue)}}
+.btn-gold{background:linear-gradient(135deg,#D4AF37,#C9A227);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;box-shadow:0 10px 24px rgba(201,162,39,.35);transition:.3s}.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 30px rgba(201,162,39,.45)}
+.btn-navy{background:var(--navy);color:#fff;padding:14px 24px;border-radius:999px;font-weight:800;transition:.3s;box-shadow:0 12px 28px rgba(10,25,49,.28)}.btn-navy:hover{transform:translateY(-2px);background:var(--navy2)}
+.btn-white{background:#fff;color:var(--navy);padding:14px 24px;border-radius:999px;font-weight:800;border:1px solid var(--line);transition:.3s}.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.08)}
+/* ===== TICKER — LIVE EXCHANGE ===== */
+.ticker{background:#fff;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:8px 0;font-size:12px;font-weight:700;color:#33415E}.ticker div{display:inline-block;animation:tick 26s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}.ticker b{color:#0B7A3A}.ticker span{margin:0 20px}
+/* ===== HERO — EXACT #1 ===== */
+.hero{background:#fff;padding:28px 16px 36px;position:relative;overflow:hidden}
+.hero-grid{max-width:1100px;margin:auto;display:grid;gap:26px}@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;padding:28px 0}}
+.eyebrow{color:var(--gold);font-weight:900;letter-spacing:3px;font-size:11px}
+.hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.02;letter-spacing:-1.5px;margin:12px 0}@media(min-width:900px){.hero h1{font-size:64px}}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:var(--grey);font-size:16px;line-height:1.65;max-width:520px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-ticks{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13px;font-weight:700;color:#33415E}
+.hero-img-wrap{position:relative}
+.hero-img{width:100%;height:420px;object-fit:cover;border-radius:22px;box-shadow:0 28px 60px rgba(10,25,49,.22);transform:scale(1);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.hero-img-wrap:hover .hero-img{transform:scale(1.03)}
+.float-card{position:absolute;left:16px;bottom:18px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.18);display:flex;gap:12px;align-items:center;animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-badge{position:absolute;right:16px;top:16px;background:var(--navy);color:#fff;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 12px 24px rgba(0,0,0,.22)}
+/* ===== STATS ===== */
+.stats{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;transition:.35s}.stat:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(10,25,49,.10)}
+.stat b{font-size:26px;color:var(--blue);display:block}.stat span{font-size:12px;color:var(--grey);font-weight:700}
+/* ===== SECTIONS ===== */
+.sec{padding:28px 16px;max-width:1100px;margin:auto}.sec h2{font-family:'Playfair Display',serif;font-size:32px;letter-spacing:-.5px}.sec p.sub{color:var(--grey);font-size:14.5px;margin-top:7px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}@media(min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;cursor:pointer;transition:.45s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(10,25,49,.13);border-color:#CBD5E1}
+.card img{width:100%;height:132px;object-fit:cover;border-radius:14px;transition:transform .8s}.card:hover img{transform:scale(1.06)}
+.card h3{font-size:16px;margin-top:12px}.card p{font-size:13px;color:var(--grey);line-height:1.55;margin-top:5px}.chip{display:inline-block;background:#E8EFFC;color:var(--blue);padding:6px 11px;border-radius:999px;font-size:11px;font-weight:800;margin-top:10px}
+.card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--gold));opacity:0;transition:.4s}.card:hover:before{opacity:1}
+/* ===== CALC — CORPORATE ===== */
+.calc{background:var(--navy);color:#fff;border-radius:24px;padding:22px;position:relative;overflow:hidden}
+.calc:before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(201,162,39,.35),transparent 70%)}
+input,select{width:100%;padding:15px;border-radius:12px;border:1px solid var(--line);background:#fff;margin:7px 0;font-size:15px;font-weight:600;color:var(--navy);transition:.3s}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,78,216,.12)}
+.calc input,.calc select{border:0}.calc-res{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px;font-weight:700;line-height:1.55;margin-top:8px;backdrop-filter:blur(8px)}
+.goal{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;cursor:pointer;transition:.4s}.goal:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(10,25,49,.10)}
+.bar{height:10px;background:#E8EFFC;border-radius:999px;overflow:hidden;margin-top:9px}.fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));width:0;transition:width 1.6s cubic-bezier(.22,1,.36,1)}
+.steps{display:grid;gap:12px;margin-top:16px}@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;transition:.4s}.step:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(10,25,49,.10)}
+.step b{font-size:38px;color:var(--gold);font-family:'Playfair Display',serif}
+/* ===== BOTTOM NAV ===== */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:99;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+.nav{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#8A9AB8;background:none}.nav.on{color:var(--blue)}.center{width:58px;height:58px;border-radius:50%;background:var(--navy);color:#fff;font-size:26px;margin-top:-30px;box-shadow:0 14px 30px rgba(10,25,49,.35);transition:.3s}.center:active{transform:scale(.92)}
+.wa{position:fixed;right:16px;bottom:96px;z-index:120;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 14px 32px rgba(37,211,102,.5);animation:floaty 3.5s ease-in-out infinite}
+.footer{background:var(--navy);color:#CBD5E1;padding:28px 16px;text-align:center;font-size:13px;line-height:1.9}
+/* ===== POPUPS — HEAVY ===== */
+.modal{position:fixed;inset:0;background:rgba(10,25,49,.62);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:200;opacity:0;transition:opacity .35s}
+.modal.open{display:flex;opacity:1}.sheet{background:#fff;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:24px;max-height:88vh;overflow:auto;transform:translateY(60px) scale(.98);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.modal.open .sheet{transform:none}
+.opt{background:#fff;border:2px solid var(--line);border-radius:18px;padding:15px;margin:9px 0;cursor:pointer;transition:.3s}.opt:hover{border-color:var(--blue);transform:translateY(-2px)}.opt.sel{border-color:var(--blue);background:#E8EFFC;box-shadow:0 10px 24px rgba(11,78,216,.12)}
+.rev{background:#F7F8FA;border:1px dashed var(--blue);border-radius:14px;padding:14px;margin:8px 0;display:none}
+.btn-ghost{border:1px solid var(--line);background:#fff;padding:14px;border-radius:999px;font-weight:800;width:100%}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:13px 18px;border-radius:999px;font-weight:700;font-size:13px;z-index:300;opacity:0;pointer-events:none;transition:.4s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style></head><body>
+
+<div class="topbar"><span>📞 <b>+265 990 061 603</b> &nbsp;|&nbsp; ✉️ info@finbsacco.com</span><span><a href="#" onclick="showPage('login');return false">Log In</a> &nbsp;•&nbsp; <a href="#" onclick="showPage('account');return false">Open Account</a></span></div>
+
+<div class="header"><div class="logo">FINB<span>.</span><small>FINB SACCO</small></div>
+<div class="nav-desktop"><button onclick="showPage('account')">Savings Account</button><button onclick="showPage('loans')">Personal Loans</button><button onclick="showPage('loans')">Business Loans</button><button onclick="showPage('loans')">Agriculture Loans</button><button onclick="showPage('office')">About</button><button onclick="showPage('office')">Contact</button></div>
+<button class="btn-gold" onclick="showPage('account')">Open Account →</button></div>
+
+<div class="ticker"><div><span>💱 LIVE EXCHANGE <b>USD/MWK 1,745.20 ↓</b></span><span><b>GBP/MWK 2,210.50 ↓</b></span><span><b>EUR/MWK 1,890.30 ↓</b></span><span><b>ZAR/MWK 96.40 ↓</b></span><span>💱 LIVE EXCHANGE <b>USD/MWK 1,745.20 ↓</b></span><span><b>GBP/MWK 2,210.50 ↓</b></span><span><b>EUR/MWK 1,890.30 ↓</b></span><span><b>ZAR/MWK 96.40 ↓</b></span></div></div>
+
+<!-- ===== PAGE: HOME — EXACT #1 ===== -->
+<div class="page active show" id="page-home">
+<div class="hero"><div class="hero-grid">
+<div class="reveal-left in"><div class="eyebrow">✦ FINB SACCO</div><h1>Banking That<br><em>Really Works</em><br>For You.</h1><p>Save. Borrow. Send. Medical & Funeral Cover. All in one place — built for how you really live in Malawi.</p><div class="hero-cta"><button class="btn-navy" onclick="showPage('account')">Apply Now →</button><button class="btn-white" onclick="showPage('office')">Learn More</button></div><div class="hero-ticks"><span>✓ No hidden fees</span><span>✓ Fast approval</span><span>✓ Secure</span></div></div>
+<div class="hero-img-wrap reveal-right in"><img class="hero-img" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=900&q=80" alt="Black businessman in suit"><div class="float-badge">FINB SACCO</div><div class="float-card"><div style="width:42px;height:42px;border-radius:50%;background:#E8EFFC;display:flex;align-items:center;justify-content:center;font-size:20px">📈</div><div><b style="font-size:14px">Savings Growing</b><div style="font-size:12px;color:#5A6B8A">Your money is working for you</div></div><b style="color:#0B7A3A">↗</b></div></div>
+</div></div>
+<div class="stats reveal"><div class="stat"><b><span class="count" data-target="100">0</span>+</b><span>Members</span></div><div class="stat"><b><span class="count" data-target="4.8" data-dec="1">0</span> ★</b><span>Rating</span></div><div class="stat"><b>6 Months</b><span>Max Loan Term</span></div><div class="stat"><b>24 Hours</b><span>Fast Approval</span></div></div>
+
+<div class="sec"><h2 class="reveal">What do you want to do?</h2><p class="sub reveal">Tap a card — goes to its own full page. Same corporate style.</p><div class="grid">
+<div class="card reveal" onclick="showPage('account')"><div style="height:132px;border-radius:14px;background:linear-gradient(135deg,#0A1931,#0B4ED8);display:flex;align-items:center;justify-content:center;font-size:48px">💰</div><h3>Savings Account</h3><p>Save with FINB — Bank, Mpamba, Airtel. No people, icon only.</p><span class="chip">OPEN PAGE →</span></div>
+<div class="card reveal" onclick="showPage('loans')"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&q=80"><h3>Personal Loans</h3><p>Payday • Civil Servant • University. Tap for details.</p><span class="chip">OPEN PAGE →</span></div>
+<div class="card reveal" onclick="showPage('loans')"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80"><h3>Business Loans</h3><p>MK 500,000 to MK 20,000,000 • Max 6 months.</p><span class="chip">OPEN PAGE →</span></div>
+<div class="card reveal" onclick="showPage('loans')"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80"><h3>Agriculture Loans</h3><p>For farmers — inputs, harvest, equipment. Max 6 months.</p><span class="chip">OPEN PAGE →</span></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px"><button class="btn-navy" onclick="showPage('send')">↗ Send Money →</button><button class="btn-white" onclick="showPage('bills')">🧾 Pay Bills →</button></div></div>
+
+<div class="sec"><h2 class="reveal">Loan Calculator</h2><p class="sub reveal">FINB is small — we lend fast, you repay fast.</p><div class="calc reveal-zoom"><b>Calculate Your Loan</b><select id="ltype" onchange="calc()"><option value="payday">Payday — 1 month</option><option value="uni">University Fees</option><option value="biz">Business</option><option value="agri">Agriculture</option><option value="civil">Civil Servant</option></select><input id="amt" type="number" value="500000" oninput="calc()"><input id="sal" type="number" value="800000" oninput="calc()" placeholder="Salary / Income MK"><select id="mon" onchange="calc()"><option value="1">1 month</option><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months — Civil 5M+ only</option></select><div class="calc-res" id="res"></div><button class="btn-gold" style="margin-top:12px" onclick="showPage('loans')">Apply For This Loan →</button></div></div>
+
+<div class="sec"><h2 class="reveal">Your Goals — Tap To Open</h2>
+<div class="goal reveal" onclick="showPage('save')"><div style="display:flex;justify-content:space-between"><b>🎓 School Fees Goal — Tap →</b><b style="color:#0B4ED8">71%</b></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#5A6B8A;margin-top:6px"><span>MK 355,000 saved</span><span>Target MK 500,000</span></div><div class="bar"><div class="fill" data-w="71%"></div></div></div>
+<div class="goal reveal" onclick="showPage('loans')"><div style="display:flex;justify-content:space-between"><b>💼 Business Goal — Tap →</b><b style="color:#0B4ED8">37%</b></div><div style="display:flex;justify-content:space-between;font-size:12px;color:#5A6B8A;margin-top:6px"><span>MK 185,000 saved</span><span>Target MK 500,000</span></div><div class="bar"><div class="fill" data-w="37%"></div></div></div></div>
+
+<div class="sec"><h2 class="reveal">How It Works — 3 Steps</h2><div class="steps"><div class="step reveal"><b>01</b><h3 style="margin:8px 0">Choose Account</h3><p style="font-size:13px;color:#5A6B8A;line-height:1.6">Savings / Business / Dollar. Tap to see requirements.</p></div><div class="step reveal"><b>02</b><h3 style="margin:8px 0">Pay To Activate</h3><p style="font-size:13px;color:#5A6B8A;line-height:1.6">Pay opening fee via Bank / Mpamba / Airtel. Tap to reveal. Send Transaction Number.</p></div><div class="step reveal"><b>03</b><h3 style="margin:8px 0">FINB Approves</h3><p style="font-size:13px;color:#5A6B8A;line-height:1.6">Account opens after FINB approves payment. Then borrow & get cover.</p></div></div></div>
+
+<div class="sec"><h2 class="reveal">Medical & Funeral Cover</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px"><div class="card reveal" onclick="showPage('medical')"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80"><h3>🏥 Medical Cover</h3><p>Shortfall up to MK 200,000. Hospital proof.</p><span class="chip">OPEN PAGE →</span></div><div class="card reveal" onclick="showPage('funeral')"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=600&q=80"><h3>🕊️ Funeral Cover</h3><p>Member up to 500k • Relative up to 250k.</p><span class="chip">OPEN PAGE →</span></div></div></div>
+
+<div class="footer"><b style="color:#fff;font-size:18px">FINB SACCO</b><br>Head Office: Blantyre CBD<br>WhatsApp: +265 990 061 603 • info@finbsacco.com • loans@finbsacco.com<br>© 2026 FINB SACCO — Banking That Really Works For You</div>
+</div>
+
+<!-- ===== PAGE: LOANS ===== -->
+<div class="page" id="page-loans"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">Loans — Full Page</h2><p class="sub">Tap loan for POPUP details.</p>
+<div class="opt" onclick="openPopup('Payday Loan','Max MK 500,000 • Max half salary • Repay 1 month\nNeeds: National ID + Payslip + Proof of Employment + Employment Number + 1 Guarantor')"><b>⚡ Payday Loan — Tap For Popup</b></div>
+<div class="opt" onclick="openPopup('Civil Servant Loan','Under MK 5M = Max 6 months • MK 5M+ = Up to 12 months • Deducted from salary\nNeeds: ID + Payslip + Proof + Employment No + 1 Guarantor')"><b>👔 Civil Servant Loan — Tap For Popup</b></div>
+<div class="opt" onclick="openPopup('University Fees Loan','MK 500,000 to MK 2,000,000 • Max 6 months\nNeeds: Admission Letter + Fee Structure + ID + Payslip + 1 Guarantor\nUNIMA, Mzuzu, MUST, LUANAR, KUHES, MUBAS')"><b>🎓 University Fees Loan — Tap For Popup</b></div>
+<div class="opt" onclick="openPopup('Business Loan','MK 500,000 to MK 20,000,000 • Max 6 months EVEN 10M-20M\nNeeds: Business Cert + TPIN + ID + Business Proof + 1 Guarantor')"><b>💼 Business Loan — Tap For Popup</b></div>
+<div class="opt" onclick="openPopup('Agriculture Loan','MK 500,000 to MK 10,000,000 • Max 6 months\nNeeds: Farm Proof / Cooperative + ID + 1 Guarantor')"><b>🌾 Agriculture Loan — Tap For Popup</b></div>
+<h3 style="margin-top:14px">Apply</h3><input id="aAmt" placeholder="Amount wanted MK"><input id="aGua" placeholder="Guarantor Name"><input id="aPhone" placeholder="Guarantor Phone"><input type="file"><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="applyLoan()">Apply For Loan →</button><p id="loanMsg" style="font-weight:800;margin-top:10px;color:#C00"></p></div></div>
+
+<!-- ===== PAGE: ACCOUNT ===== -->
+<div class="page" id="page-account"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">Open Account — Full Page</h2><p class="sub">Choose first — requirements show after. Account opens ONLY after you pay + FINB approves.</p>
+<div class="opt" id="o1" onclick="selAcc('sav')"><b>🏦 Savings Account</b><p style="font-size:13px;color:#5A6B8A">Tap to see requirements</p></div>
+<div class="opt" id="o2" onclick="selAcc('biz')"><b>💼 Business Account</b><p style="font-size:13px;color:#5A6B8A">Tap to see requirements</p></div>
+<div class="opt" id="o3" onclick="selAcc('dol')"><b>💵 Dollar Account</b><p style="font-size:13px;color:#5A6B8A">Tap to see requirements</p></div>
+<div id="accDet" style="background:#fff;border-radius:14px;padding:14px;display:none;line-height:1.6;font-size:14px;border:1px solid #E2E8F0"></div>
+<div id="accForm" style="display:none"><input id="fName" placeholder="Full Name"><input id="fPhone" placeholder="Phone +265..."><input id="fId" placeholder="National ID / Passport No"><input type="file"><small>Photo of ID + Photo holding ID</small><input type="file"><small>Passport-size photo</small><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="goPay()">Pay Opening Fee To Activate →</button><p id="accMsg" style="color:#C00;font-weight:800;margin-top:10px"></p></div></div></div>
+
+<!-- ===== PAGE: SAVE ===== -->
+<div class="page" id="page-save"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">💰 Save / Top Up — Full Page</h2><p class="sub">Bank, Mpamba, Airtel — all equal. No people, icon only.</p>
+<div style="background:linear-gradient(135deg,#0A1931,#0B4ED8);color:#fff;border-radius:20px;padding:20px;margin:14px 0;text-align:center;font-size:36px">💰<br><span style="font-size:15px;font-weight:800">SAVE WITH FINB</span></div>
+<button class="btn-white" onclick="toggleReveal('r1')">🏦 Tap to reveal — NATIONAL BANK</button><div class="rev" id="r1">Account Name: <b>Deborah Denga — FINB SACCO</b><br>Account No: <b>1013041357</b></div>
+<button class="btn-white" onclick="toggleReveal('r2')">📱 Tap to reveal — TNM MPAMBA</button><div class="rev" id="r2">Mpamba: <b>0896352252</b><br>Name: <b>Deborah Denga — FINB SACCO</b></div>
+<button class="btn-white" onclick="toggleReveal('r3')">📱 Tap to reveal — AIRTEL MONEY</button><div class="rev" id="r3">Airtel: <b>+265 990 061 603</b><br>Name: <b>Deborah Denga — FINB SACCO</b></div>
+<input id="txn" placeholder="Transaction Number"><input id="depAmt" placeholder="Amount Sent MK"><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="sendTxn()">Send For Approval →</button><p id="txnMsg" style="font-weight:800;margin-top:10px;color:#C00"></p></div></div>
+
+<!-- ===== PAGE: SEND ===== -->
+<div class="page" id="page-send"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">↗ Send Money — Full Page</h2><select id="sendType"><option>Send to Airtel Money</option><option>Send to TNM Mpamba</option><option>Send to Bank</option><option>Send to FINB Member</option></select><input id="sendNum" placeholder="Receiver Number / Account"><input id="sendAmt" placeholder="Amount MK"><input id="sendPin" type="password" placeholder="PIN"><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="sendMoney()">Send Money →</button><p id="sendMsg" style="font-weight:800;margin-top:10px;color:#C00"></p></div></div>
+
+<!-- ===== PAGE: BILLS ===== -->
+<div class="page" id="page-bills"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">🧾 Pay Bills — Full Page</h2><p class="sub">Tap a bill — form opens.</p>
+<div class="opt" onclick="setBill('ESCOM Power')"><b>⚡ ESCOM — Power</b></div>
+<div class="opt" onclick="setBill('Water Board')"><b>💧 Water Board</b></div>
+<div class="opt" onclick="setBill('DSTv / GOtv')"><b>📺 DSTv / GOtv</b></div>
+<div class="opt" onclick="setBill('WiFi')"><b>📶 WiFi</b></div>
+<div class="opt" onclick="setBill('Airtime Top Up')"><b>📱 Airtime Top Up — Airtel / TNM</b></div>
+<div class="opt" onclick="setBill('Data Bundle')"><b>📦 Data Bundle — Airtel / TNM</b></div>
+<h3 id="billTitle" style="margin-top:14px">Choose a bill above</h3><input id="billNum" placeholder="Account / Phone Number"><input id="billAmt" placeholder="Amount MK"><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="payBill()">Pay Bill →</button><p id="billMsg" style="font-weight:800;margin-top:10px;color:#C00"></p></div></div>
+
+<!-- ===== PAGE: MEDICAL ===== -->
+<div class="page" id="page-medical"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">🏥 Medical Cover — Full Page</h2><p class="sub">Shortfall up to MK 200,000. Hospital proof required. Queens, Mwaiwathu, Adventist & others.</p><input id="medH" placeholder="Hospital Name"><input id="medP" placeholder="Patient Name"><input id="medA" placeholder="Shortfall MK"><input type="file"><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="medGo()">Submit →</button><p id="medMsg" style="font-weight:800;margin-top:10px;color:#C00"></p></div></div>
+
+<!-- ===== PAGE: FUNERAL ===== -->
+<div class="page" id="page-funeral"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">🕊️ Funeral Cover — Full Page</h2><p class="sub">Member up to MK 500,000 • Relative up to MK 250,000. Proof required.</p><select><option>Member died — up to 500k</option><option>Relative died — up to 250k</option></select><input id="funD" placeholder="Deceased Name"><input id="funR" placeholder="Relationship"><input type="file"><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="funGo()">Submit →</button><p id="funMsg" style="font-weight:800;margin-top:10px;color:#C00"></p></div></div>
+
+<!-- ===== PAGE: LOGIN ===== -->
+<div class="page" id="page-login"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">Log In — Full Page</h2><p class="sub">Required for Send, Bills & Bank Details.</p><input id="logPhone" placeholder="Phone / Member Number"><input id="logPin" type="password" placeholder="PIN / Password"><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="doLogin()">Log In →</button><p id="logMsg" style="font-weight:800;margin-top:10px;color:#C00"></p><p style="margin-top:12px">No account? <a href="#" onclick="showPage('account');return false">Open Account</a></p></div></div>
+
+<!-- ===== PAGE: OFFICE ===== -->
+<div class="page" id="page-office"><div class="sec"><button class="btn-white" onclick="showPage('home')">← Back Home</button><h2 style="margin-top:14px">FINB SACCO — About & Contact</h2><div class="opt"><b>📍 Head Office</b><p style="color:#5A6B8A;margin-top:6px;line-height:1.6">Blantyre CBD<br>WhatsApp / Live Chat: +265 990 061 603<br>Email: info@finbsacco.com • loans@finbsacco.com</p><a href="https://wa.me/265990061603?text=Hello%20FINB" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;margin-top:10px;font-weight:900">💬 Live Chat on WhatsApp →</a></div><div class="opt"><b>How It Works</b><p style="color:#5A6B8A;margin-top:6px;line-height:1.6">1. Choose Account → 2. Pay To Activate → 3. FINB Approves → 4. Account Opens → 5. Save, Borrow, Send, Pay Bills, Get Cover</p></div></div></div>
+
+<!-- ===== POPUP MODAL ===== -->
+<div class="modal" id="popup"><div class="sheet"><h2 id="popTitle" style="font-family:'Playfair Display',serif"></h2><p id="popBody" style="color:#5A6B8A;line-height:1.7;margin:12px 0;white-space:pre-line"></p><button class="btn-navy" style="width:100%;padding:15px;border-radius:999px" onclick="closePopup();showPage('loans')">Apply For This Loan →</button><button class="btn-ghost" style="margin-top:8px" onclick="closePopup()">Close Popup</button></div></div>
+
+<a class="wa" href="https://wa.me/265990061603?text=Hello%20FINB%20SACCO" target="_blank">💬</a>
+<div class="toast" id="toast"></div>
+<div class="bottom"><button class="nav on" onclick="showPage('home')">🏠<span>Home</span></button><button class="nav" onclick="showPage('save')">💰<span>Save</span></button><button class="center" onclick="showPage('loans')">⚡</button><button class="nav" onclick="showPage('medical')">🏥<span>Cover</span></button><button class="nav" onclick="showPage('login')">👤<span>Me</span></button></div>
+
+<script>
+let logged=localStorage.getItem('finb_login')==='1';
+let current='home';
+function toast(msg){let t=document.getElementById('toast');t.innerText=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+// SUPER FADE PAGE TRANSITION
+function showPage(name){
+ if(name===current && name!=='home'){window.scrollTo({top:0,behavior:'smooth'});return}
+ let curEl=document.getElementById('page-'+current);
+ if(curEl){curEl.classList.add('fade-out');curEl.classList.remove('show')}
+ setTimeout(()=>{
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active','show','fade-out')});
+  let el=document.getElementById('page-'+name);el.classList.add('active');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('show')));
+  current=name;window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
+  // re-trigger scroll reveals for new page
+  setTimeout(()=>{document.querySelectorAll('#page-'+name+' .reveal, #page-'+name+' .reveal-left, #page-'+name+' .reveal-right, #page-'+name+' .reveal-zoom').forEach(e=>e.classList.add('in'))},80);
+  document.querySelectorAll('#page-'+name+' .fill').forEach(f=>setTimeout(()=>f.style.width=f.dataset.w,400));
+  calc();
+  document.querySelectorAll('.bottom .nav').forEach(n=>n.classList.remove('on'));
+ },320);
+}
+// POPUPS
+function openPopup(title,body){document.getElementById('popTitle').innerText=title;document.getElementById('popBody').innerText=body;document.getElementById('popup').classList.add('open')}
+function closePopup(){document.getElementById('popup').classList.remove('open')}
+document.getElementById('popup').addEventListener('click',e=>{if(e.target.id==='popup')closePopup()});
+// SCROLL ANIMATIONS — DOWN & UP
+let io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('in');else if(en.boundingClientRect.top>window.innerHeight)en.target.classList.remove('in')})},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-zoom').forEach(e=>io.observe(e));
+function toggleReveal(id){let e=document.getElementById(id);if(!logged){toast('Log in first to see bank details');showPage('login');return}e.style.display=e.style.display==='block'?'none':'block'}
+function doLogin(){let ph=document.getElementById('logPhone').value,pi=document.getElementById('logPin').value,m=document.getElementById('logMsg');if(!ph||!pi){m.innerText='❌ LOGIN FAILED: Enter Phone + PIN. No welcome without details.';toast('❌ Login failed — enter Phone + PIN');return}if(pi.length<4){m.innerText='❌ LOGIN FAILED: Wrong Phone or PIN.';toast('❌ Wrong Phone or PIN');return}logged=true;localStorage.setItem('finb_login','1');m.style.color='green';m.innerText='✅ Welcome! Bank details unlocked.';toast('✅ Welcome! Logged in');setTimeout(()=>showPage('home'),900)}
+function selAcc(t){document.querySelectorAll('#page-account .opt').forEach(e=>e.classList.remove('sel'));let d=document.getElementById('accDet');d.style.display='block';document.getElementById('accForm').style.display='block';
+if(t==='sav'){document.getElementById('o1').classList.add('sel');d.innerHTML='<b>Savings — MK 20,000 to activate</b><br>Needs: National ID / Passport + Photo of ID + Photo holding ID + Passport photo'}
+if(t==='biz'){document.getElementById('o2').classList.add('sel');d.innerHTML='<b>Business — MK 30,000 to activate</b><br>Needs: Business Cert + TPIN + National ID + Photo of ID + Passport photo'}
+if(t==='dol'){document.getElementById('o3').classList.add('sel');d.innerHTML='<b>Dollar — $20 to activate</b><br>Needs: Passport / National ID + Photo of ID + Passport photo'}}
+function goPay(){let n=document.getElementById('fName').value,p=document.getElementById('fPhone').value,i=document.getElementById('fId').value,m=document.getElementById('accMsg');if(!n||!p||!i){m.innerText='❌ REJECTED: Fill Name + Phone + ID. NOT sent.';toast('❌ Fill Name + Phone + ID');return}toast('✅ Details ok — Pay to Activate');showPage('save')}
+function applyLoan(){let a=document.getElementById('aAmt').value,g=document.getElementById('aGua').value,p=document.getElementById('aPhone').value,m=document.getElementById('loanMsg');if(!a||!g||!p){m.innerText='❌ REJECTED: Fill Amount + Guarantor Name + Guarantor Phone. NOT sent.';toast('❌ Fill all loan fields');return}m.style.color='green';m.innerText='✅ Application received! FINB will check docs + guarantor.';toast('✅ Loan application received')}
+function sendTxn(){let t=document.getElementById('txn').value,a=document.getElementById('depAmt').value,m=document.getElementById('txnMsg');if(!t||!a){m.innerText='❌ REJECTED: Enter Transaction Number + Amount.';return}m.style.color='green';m.innerText='✅ Transaction received! FINB will verify & approve.';toast('✅ Transaction received')}
+function sendMoney(){let n=document.getElementById('sendNum').value,a=document.getElementById('sendAmt').value,p=document.getElementById('sendPin').value,m=document.getElementById('sendMsg');if(!n||!a||!p){m.innerText='❌ REJECTED: Fill Number + Amount + PIN.';return}m.style.color='green';m.innerText='✅ Send request received!';toast('✅ Send request received')}
+let curBill='';function setBill(b){curBill=b;document.getElementById('billTitle').innerText='Paying: '+b;toast('Bill: '+b)}
+function payBill(){let n=document.getElementById('billNum').value,a=document.getElementById('billAmt').value,m=document.getElementById('billMsg');if(!curBill||!n||!a){m.innerText='❌ REJECTED: Choose bill + Fill Number + Amount.';return}m.style.color='green';m.innerText='✅ '+curBill+' payment received!';toast('✅ Bill payment received')}
+function medGo(){let h=document.getElementById('medH').value,p=document.getElementById('medP').value,a=document.getElementById('medA').value,m=document.getElementById('medMsg');if(!h||!p||!a){m.innerText='❌ REJECTED: Fill Hospital + Patient + Amount.';return}m.style.color='green';m.innerText='✅ Medical request received!';toast('✅ Medical request received')}
+function funGo(){let d=document.getElementById('funD').value,r=document.getElementById('funR').value,m=document.getElementById('funMsg');if(!d||!r){m.innerText='❌ REJECTED: Fill Deceased Name + Relationship.';return}m.style.color='green';m.innerText='✅ Funeral request received!';toast('✅ Funeral request received')}
+function calc(){let t=document.getElementById('ltype').value,a=+document.getElementById('amt').value||0,s=+document.getElementById('sal').value||0,mm=+document.getElementById('mon').value||1,msg='';
+if(t==='payday'){let max=Math.min(500000,Math.floor(s/2));document.getElementById('mon').value='1';msg=`Payday: Max ${max.toLocaleString()}. Repay 1 month: ${Math.round(a*1.1).toLocaleString()}.`}
+else if(t==='uni'){if(mm>6){mm=6;document.getElementById('mon').value='6'}msg=`University: ${a.toLocaleString()} — Max 6 months. Monthly ~ ${Math.round(a*1.08/mm).toLocaleString()}.`}
+else if(t==='biz'||t==='agri'){if(mm>6){mm=6;document.getElementById('mon').value='6'}msg=`${t==='biz'?'Business':'Agriculture'}: ${a.toLocaleString()} — Max 6 months EVEN 10M+. Monthly ~ ${Math.round(a*1.08/mm).toLocaleString()}.`}
+else{let mx=a>=5000000?12:6;if(mm>mx){mm=mx;document.getElementById('mon').value=String(mx)}msg=`Civil: ${a.toLocaleString()} — Max ${mx} months. Monthly ~ ${Math.round(a*1.08/mm).toLocaleString()}.`}
+document.getElementById('res').innerText=msg}
+window.addEventListener('load',()=>{document.querySelectorAll('.fill').forEach(f=>setTimeout(()=>f.style.width=f.dataset.w,600));calc();document.querySelectorAll('.count').forEach(c=>{let tg=parseFloat(c.dataset.target),dc=parseInt(c.dataset.dec||0),v=0,st=tg/60,ti=setInterval(()=>{v+=st;if(v>=tg){v=tg;clearInterval(ti)}c.innerText=v.toFixed(dc)},25)})});
+</script></body></html>
