@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINB SACCO Malawi - Need a Loan? Get It In 48 Hours</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#F3EFFA;color:#1A0B2E;max-width:480px;margin:0 auto}
+a{text-decoration:none}
+.top{background:#2D0A5E;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px;line-height:1}
+.logo span{font-size:10px;letter-spacing:3px;color:#D4AF37;display:block}
+.top-btns{display:flex;gap:8px}
+.btn-outline{border:1.5px solid #fff;color:#fff;padding:7px 14px;border-radius:20px;font-size:12px;font-weight:700}
+.btn-gold{background:#D4AF37;color:#1A0B2E;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:800}
+.nav{background:#3B117A;color:#fff;display:flex;gap:18px;padding:10px 16px;font-size:13px;overflow-x:auto;white-space:nowrap}
+.nav b{border-bottom:2px solid #D4AF37;padding-bottom:2px}
+.hero{padding:22px 16px 10px;background:#fff}
+.hero h1{font-size:32px;line-height:1.1}
+.hero h1 i{color:#5B1FA8;font-style:normal}
+.hero p{color:#666;margin:10px 0 16px;font-size:14px}
+.btn-purple{display:block;background:#5B1FA8;color:#fff;text-align:center;padding:15px;border-radius:10px;font-weight:800;margin-bottom:10px}
+.btn-gold-big{display:block;background:linear-gradient(90deg,#C9A227,#E6C25A);color:#1A0B2E;text-align:center;padding:15px;border-radius:10px;font-weight:800;margin-bottom:14px}
+.trust{display:flex;justify-content:space-between;font-size:11px;color:#333;border-top:1px solid #eee;padding-top:12px}
+.loans{padding:18px 16px;background:#fff;margin-top:8px}
+.loans h2{font-size:22px}
+.loans .sub{color:#777;font-size:13px;margin:4px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid #EDE6F7;border-radius:12px;padding:14px;background:#FFFBFE}
+.card .icon{font-size:26px}
+.card h3{font-size:15px;margin:8px 0 3px}
+.card p{font-size:12px;color:#777}
+.card button{border:none;background:none;color:#5B1FA8;font-weight:700;font-size:12px;margin-top:8px;cursor:pointer}
+.how{padding:20px 16px;text-align:center}
+.how h2{font-size:20px;margin-bottom:16px}
+.steps{display:flex;justify-content:space-between}
+.step{width:30%}
+.num{background:#5B1FA8;color:#fff;width:28px;height:28px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.step:nth-child(2) .num{background:#D4AF37;color:#000}
+.step b{font-size:13px}
+.step p{font-size:11px;color:#777;margin-top:4px}
+.safe{background:#2D0A5E;color:#fff;border-radius:10px;padding:14px;margin:18px 0 0;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.safe b{font-size:13px}
+.safe small{font-size:11px;opacity:.8}
+.safe span{border:1px solid #fff;border-radius:20px;padding:6px 10px;font-size:11px;white-space:nowrap}
+footer{background:#2D0A5E;color:#fff;padding:20px 16px;font-size:13px}
+footer .f-row{display:flex;justify-content:space-between;gap:12px}
+footer a{color:#fff}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;align-items:flex-end}
+.modal.open{display:flex}
+.sheet{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:22px;max-height:85vh;overflow:auto}
+.sheet h3{font-size:20px;margin-bottom:8px}
+.sheet p,.sheet li{font-size:14px;line-height:1.6;color:#444}
+input,select{width:100%;padding:13px;border:1.5px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px}
+.close{float:right;font-size:22px;cursor:pointer}
+.note{background:#FFF8D6;padding:12px;border-radius:10px;font-size:13px;margin:10px 0}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="logo">FINB<span>SACCO MALAWI</span></div>
+  <div class="top-btns">
+    <a class="btn-outline" href="#" onclick="openSheet('login')">LOGIN</a>
+    <a class="btn-gold" href="#" onclick="openSheet('join')">JOIN</a>
+  </div>
+</div>
+
+<div class="nav"><b>Home</b><span>Loans</span><span>Savings</span><span>About Us</span></div>
+
+<div class="hero">
+  <h1>Need a Loan?<br>Get It In <i>48 Hours.</i></h1>
+  <p>No office visit. Apply on your phone.</p>
+  <a class="btn-purple" href="#" onclick="openSheet('apply')">APPLY FOR LOAN →</a>
+  <a class="btn-gold-big" href="#" onclick="openSheet('join')">JOIN SACCO - K10,000 →</a>
+  <div class="trust"><span>✓ Trusted in Malawi</span><span>◷ 48-Hour Payout</span><span>📞 100% On Your Phone</span></div>
+</div>
+
+<div class="loans">
+  <h2>Our Loans</h2><p class="sub">Simple, affordable loans for you.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">👮</div><h3>Civil Servant Loan</h3><p>For government employees.</p><button onclick="showLoan('Civil Servant Loan','Up to K20,000,000','Government workers, Police, Nurses, Teachers. Need: National ID + Payslip.')">View Details →</button></div>
+    <div class="card"><div class="icon">🏪</div><h3>Business Loan</h3><p>Grow your business.</p><button onclick="showLoan('Business Loan','Up to K20,000,000','Business owners. Need: National ID + Business Proof.')">View Details →</button></div>
+    <div class="card"><div class="icon">🎓</div><h3>University Fees Loan</h3><p>School fees, made easy.</p><button onclick="showLoan('University Fees Loan','Up to K5,000,000','Need: National ID + Fee Structure / Admission Letter.')">View Details →</button></div>
+    <div class="card"><div class="icon">💳</div><h3>Payday Loan</h3><p>Quick help before payday.</p><button onclick="showLoan('Payday Loan','Up to K500,000 OR Half Your Salary - whichever is smaller. Example: Salary K600,000 = Max K300,000','Need: National ID + Payslip. Repay next payday.')">View Details →</button></div>
+  </div>
+</div>
+
+<div class="how">
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><b>Join</b><p>Become a member in minutes.</p></div>
+    <div class="step"><div class="num">2</div><b>Apply</b><p>Fill the form on your phone.</p></div>
+    <div class="step"><div class="num">3</div><b>Get Money</b><p>Received in 48 hours.</p></div>
+  </div>
+  <div class="safe"><div><b>Your money is safe with FINB SACCO</b><br><small>Licensed & regulated in Malawi.</small></div><span>Learn More →</span></div>
+</div>
+
+<footer>
+  <div class="f-row">
+    <div><b style="font-size:20px">FINB</b><br><small>SACCO MALAWI</small><br><small>Serving Malawians with trusted financial services.</small></div>
+    <div><a href="tel:0990061603">📞 0990061603</a><br><a href="mailto:loan@finbsacco.com">✉️ loan@finbsacco.com</a><br>📍 Head Office Blantyre Malawi</div>
+  </div>
+  <p style="text-align:center;margin-top:16px;font-size:11px;opacity:.7">© 2025 FINB SACCO Malawi. All rights reserved.<br>www.finbsacco.com | Terms & Conditions Apply</p>
+</footer>
+
+<div id="modal" class="modal" onclick="if(event.target==this)closeSheet()">
+  <div class="sheet">
+    <span class="close" onclick="closeSheet()">×</span>
+    <div id="sheetContent"></div>
+  </div>
+</div>
+
+<script>
+function openSheet(type){
+  let h='';
+  if(type=='join'){h=`<h3>Join FINB SACCO - K10,000</h3><p>Become a member in 2 minutes.</p><input placeholder="Full Name"><input placeholder="Phone Number e.g. 0990..."><input placeholder="National ID Number"><input placeholder="Create 4-Digit PIN" type="password" maxlength="4"><div class="note">You will pay <b>K10,000</b> joining fee via Airtel Money / TNM Mpamba. After payment you can apply for loan.</div><a class="btn-purple" href="#" onclick="alert('Thank you! We will SMS you payment details.');closeSheet()">CREATE ACCOUNT →</a>`}
+  if(type=='login'){h=`<h3>Welcome Back</h3><p>Login with Phone + PIN like Airtel Money.</p><input placeholder="Phone Number"><input placeholder="4-Digit PIN" type="password" maxlength="4"><a class="btn-purple" href="#" onclick="alert('Welcome! This is demo - your developer will connect real login.')">LOGIN →</a><p style="margin-top:10px"><a href="#">Forgot PIN?</a></p>`}
+  if(type=='apply'){h=`<h3>Apply For Loan - 2 Minutes</h3><select><option>Civil Servant Loan - Up to K20M</option><option>Business Loan - Up to K20M</option><option>University Fees Loan - Up to K5M</option><option>Payday Loan - Max K500k or Half Salary</option></select><input placeholder="How much do you want? K ___"><input placeholder="Full Name"><input placeholder="Phone Number"><input placeholder="Where do you work / What business?"><p>Upload: ID + Payslip / Business Proof (photo)</p><input type="file"><label><input type="checkbox" style="width:auto"> I Agree to Terms & Conditions</label><a class="btn-purple" href="#" onclick="alert('Thank you! We will check and SMS you within 48 hours.')">SUBMIT APPLICATION →</a>`}
+  document.getElementById('sheetContent').innerHTML=h;
+  document.getElementById('modal').classList.add('open');
+}
+function showLoan(title,amount,desc){
+  document.getElementById('sheetContent').innerHTML=`<h3>${title}</h3><div class="note"><b>${amount}</b><br>${desc}</div><a class="btn-purple" href="#" onclick="openSheet('apply')">APPLY FOR THIS LOAN →</a><a class="btn-gold-big" href="#" onclick="openSheet('join')">JOIN FIRST - K10,000</a>`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeSheet(){document.getElementById('modal').classList.remove('open')}
+</script>
+</body>
+</html>
